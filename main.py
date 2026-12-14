@@ -210,6 +210,14 @@ def dedupe_sites(sites):
     return out
 
 
+def site_blocked(site, exclude_keywords):
+    """站点名称/标识/地址含任意关键词则过滤。"""
+    if not exclude_keywords:
+        return False
+    haystack = " ".join(str(site.get(f, "") or "") for f in ("name", "key", "api", "type")).lower()
+    return any(str(k).lower() in haystack for k in exclude_keywords)
+
+
 # ---------------------------------------------------------------- 测活
 
 def probe_one(item, cfg, accel_cfg, state):
@@ -324,11 +332,16 @@ def generate_outputs(results, cfg, accel_cfg, state):
     # 2) 纯文本地址列表
     save_text(os.path.join(out_dir, "urls.txt"), "\n".join(r["url"] for r in alive) + "\n")
 
-    # 3) 单仓配置 tvbox.json —— 把各源 sites 合并去重，靠前优先
+    # 3) 单仓配置 tvbox.json —— 把各源 sites 合并去重，靠前优先，并应用关键词过滤
+    exclude_kw = cfg.get("filter", {}).get("exclude_keywords", [])
     sites = []
     seen_api = set()
+    filtered_count = 0
     for r in alive:
         for site in dedupe_sites(r["payload"]):
+            if site_blocked(site, exclude_kw):
+                filtered_count += 1
+                continue
             api = str(site.get("api") or "").strip()
             if api and api in seen_api:
                 continue
@@ -344,7 +357,8 @@ def generate_outputs(results, cfg, accel_cfg, state):
         "",
         f"- 生成时间：{now_iso()}",
         f"- 配置源总数：{len(results)}，可用：{len(alive)}，失效：{len(results) - len(alive)}",
-        f"- 合并站点数（去重后）：{len(sites)}",
+        f"- 合并站点数（去重+过滤后）：{len(sites)}",
+        f"- 关键词过滤掉：{filtered_count} 个（过滤词：{'、'.join(exclude_kw) if exclude_kw else '无'}）",
         f"- 当前加速前缀：`{state.get('preferred_prefix') or accel_cfg.get('prefix', '')}`",
         "",
         "## 可用性列表（按健康分排序）",
@@ -382,6 +396,8 @@ def generate_outputs(results, cfg, accel_cfg, state):
         "alive": len(alive),
         "dead": len(results) - len(alive),
         "sites": len(sites),
+        "filtered_sites": filtered_count,
+        "exclude_keywords": exclude_kw,
         "preferred_prefix": state.get("preferred_prefix") or accel_cfg.get("prefix", ""),
         "prefix_wins": dict(prefix_wins),
         "sources": [{

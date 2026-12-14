@@ -139,6 +139,10 @@
     "max_fails_before_dead": 3,
     "_说明": "timeout 单请求超时；workers 并发数；min_bytes 小于此大小视为无效；连续失败 N 次降级垫底并标记失效但不删除"
   },
+  "filter": {
+    "exclude_keywords": ["少儿", "儿童", "虎牙", "斗鱼", "教育", "音乐", "体育", "看球"],
+    "_说明": "站点名称、标识或地址中含任意关键词的会被过滤，不进入最终配置。想恢复某类就删掉对应词；想加新词直接往数组里加。"
+  },
   "pages": {
     "owner": "devatvmo",
     "repo": "tvbox-subscription",
