@@ -7,6 +7,15 @@ on:
     # 每月 1 号 UTC 03:17 = 北京时间 11:17：GitHub 低峰，成人苹果CMS接口采集
     - cron: '17 3 1 * *'
   workflow_dispatch:
+    inputs:
+      mode:
+        description: '运行模式：daily=常规更新，adult=成人采集'
+        required: false
+        default: 'daily'
+        type: choice
+        options:
+          - daily
+          - adult
 
 permissions:
   contents: write
@@ -34,9 +43,10 @@ jobs:
         id: which
         run: |
           CRON="${{ github.event.schedule }}"
-          if [ "$CRON" = "17 3 1 * *" ]; then
+          INPUT="${{ inputs.mode }}"
+          if [ "$CRON" = "17 3 1 * *" ] || [ "$INPUT" = "adult" ]; then
             echo "mode=adult" >> "$GITHUB_OUTPUT"
-            echo "本次：每月成人苹果CMS采集"
+            echo "本次：成人苹果CMS采集（自动或手动）"
           else
             echo "mode=daily" >> "$GITHUB_OUTPUT"
             echo "本次：每日主订阅更新"

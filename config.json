@@ -47,12 +47,12 @@
   },
   "adult": {
     "enabled": true,
-    "max_sites": 100,
+    "max_sites": 500,
     "timeout_seconds": 9,
-    "workers": 12,
-    "max_seed_configs": 80,
-    "max_expand": 40,
-    "expand_depth": 2,
+    "workers": 16,
+    "max_seed_configs": 200,
+    "max_expand": 400,
+    "expand_depth": 4,
     "only_cms": true,
     "seeds": [
       "https://raw.githubusercontent.com/scovis/TVBox/main/R18.json",
@@ -74,15 +74,25 @@
       "https://raw.githubusercontent.com/kukuqi666/TVboxOSC/main/website/tvbox-config/18.json",
       "https://raw.githubusercontent.com/xiongjian83/TvBox/main/18CR.json",
       "https://raw.githubusercontent.com/hd9211/Tvbox1/main/cr.json",
-      "https://raw.githubusercontent.com/shichuanenhui/TvBox/main/flc.json"
-    ],
+    "https://raw.githubusercontent.com/shichuanenhui/TvBox/main/flc.json",
+    "https://raw.githubusercontent.com/13174771/TV-1/main/dc",
+    "https://raw.githubusercontent.com/2hacc/TVBox/main/h/h.json",
+    "https://raw.githubusercontent.com/ljh6427/002/main/chengren.txt",
+    "https://raw.githubusercontent.com/tvbw/js/main/18_BK.json",
+    "https://raw.githubusercontent.com/tvbw/js/main/cr倉.js",
+    "https://raw.githubusercontent.com/xsluck/xsluck.github.io/main/996688.txt"
+  ],
     "github_queries": [
       "filename:R18.json extension:json",
       "filename:adult.json extension:json tvbox",
       "filename:18+.json extension:json",
-      "tvbox R18 sites in:file extension:json"
+      "tvbox R18 sites in:file extension:json",
+      "filename:r18.json extension:json sites",
+      "filename:18.json extension:json tvbox",
+      "tvbox adult sites in:file extension:json",
+      "filename:fuli.json extension:json tvbox"
     ],
-    "_说明": "每月1号 UTC 03:17（北京时间11:17，GitHub 低峰）由 Actions 自动跑：种子入口+GitHub 代码搜索发现配置→递归展开多仓→只保留苹果CMS接口(type0/1 且 API 符合 CMS 特征)→套用与主订阅相同的过滤规则→测活去重→按耗时取前 max_sites 个，输出 adult_cms.json 并发布。需要 GITHUB_TOKEN 才能用代码搜索；无 token 时仅用种子列表。"
+    "_说明": "每月1号 UTC 03:17（北京时间11:17，GitHub 低峰）由 Actions 自动跑：种子入口+GitHub 代码搜索发现配置→递归展开多仓→只保留苹果CMS接口(type0/1 且 API 符合 CMS 特征)→套用与主订阅相同的过滤规则→测活去重→按耗时取前 max_sites 个，输出 adult_cms.json 并发布。输出为单个 adult_cms.json（单仓 sites 数组），上限 500 个接口。加速前缀只用于 GitHub/GitLab 域名的配置入口抓取，苹果CMS接口本身是普通网站域名，不加前缀（加了反而打不开）。需要 GITHUB_TOKEN 才能用代码搜索；无 token 时仅用种子列表。"
   },
   "pages": {
     "owner": "devatvmo",

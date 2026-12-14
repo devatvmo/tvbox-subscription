@@ -176,7 +176,7 @@ def generate_adult_outputs(alive, cfg, accel_cfg, stats, token):
         f"- 生成时间：{now_iso()}",
         f"- 配置入口：{stats['entries']} 个；递归展开多仓：{stats['expanded']} 个",
         f"- 抽取站点：{stats['raw_sites']} 个 → CMS过滤后 {stats['cms']} → 规则过滤后 {stats['after_filter']} → 去重后 {stats['dedup']}",
-        f"- 测活可用：{stats['alive']} 个；最终保留：{len(sites)} 个（上限 {acfg.get('max_sites', 100)}）",
+        f"- 测活可用：{stats['alive']} 个；最终保留：{len(sites)} 个（上限 {acfg.get('max_sites', 500)}）",
         f"- GitHub 代码搜索：{'已启用' if token else '未启用（无 GITHUB_TOKEN）'}",
         f"- 只保留苹果CMS接口（type 0/1 + CMS API 特征），不含 Spider 爬虫/JAR/JS",
         "",
@@ -198,7 +198,7 @@ def generate_adult_outputs(alive, cfg, accel_cfg, stats, token):
         "raw_sites": stats["raw_sites"], "cms": stats["cms"],
         "after_filter": stats["after_filter"], "dedup": stats["dedup"],
         "alive": stats["alive"], "kept": len(sites),
-        "max_sites": acfg.get("max_sites", 100),
+        "max_sites": acfg.get("max_sites", 500),
         "github_search": bool(token),
         "only_cms": acfg.get("only_cms", True),
     }
@@ -270,7 +270,7 @@ def main():
     stats["alive"] = len(alive)
 
     alive.sort(key=lambda x: (x[1], str(x[0].get("name", ""))))
-    alive = alive[:int(acfg.get("max_sites", 100))]
+    alive = alive[:int(acfg.get("max_sites", 500))]
     generate_adult_outputs(alive, cfg, accel_cfg, stats, token)
     return 0
 

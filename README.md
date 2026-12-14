@@ -41,10 +41,11 @@ Pages 站点是公开可访问的——盒子不需要 GitHub 账号、不需要
 ## 成人向苹果CMS接口 · 每月自动采集
 
 - 由 Actions 在**每月 1 号北京时间 11:17**（GitHub 低峰时段）自动运行 `adult_collect.py`，无需人工干预。
-- 流程：种子入口 + GitHub 代码搜索发现成人配置 → 递归展开多仓入口（最多 2 层）→ 只保留苹果CMS接口（type 0/1 且 API 符合 CMS 特征，剔除 Spider/JAR/JS 爬虫）→ 套用与主订阅相同的排除词和网盘白名单规则 → 并发测活、去重 → 按耗时取前 100 个。
-- 产物：`adult_cms.json`（单仓配置）+ `adult_report.md`（报告）+ `adult_status.json`（状态），同步到 Pages。
+- 流程：种子入口 + GitHub 代码搜索发现成人配置 → 递归展开多仓入口（最多 4 层）→ 只保留苹果CMS接口（type 0/1 且 API 符合 CMS 特征，剔除 Spider/JAR/JS 爬虫）→ 套用与主订阅相同的排除词和网盘白名单规则 → 并发测活、去重 → 按耗时取前 500 个。
+- 产物：`adult_cms.json`（**单个文件、单仓 sites 数组，可直接填给盒子**）+ `adult_report.md`（报告）+ `adult_status.json`（状态），同步到 Pages。
+- 加速前缀只用于 GitHub/GitLab 域名的配置入口抓取；苹果CMS接口本身是普通网站域名，不加前缀（加了反而打不开）。
 - 想改上限、种子、搜索词、超时，编辑 `config.json` 的 `adult` 段。GitHub 代码搜索需要仓库内的 `GITHUB_TOKEN`（Actions 自动提供），本地运行没 token 时只用种子列表。
-- 手动触发：Actions → 「订阅源自动更新」→ Run workflow（手动运行默认走每日主更新）。
+- 手动重采：Actions → 「订阅源自动更新」→ Run workflow → 模式选 **adult**（选 daily 则走常规更新）。
 
 ## 一次性设置（建库后只做一次）
 
@@ -91,7 +92,10 @@ python main.py
 
 ## 手动触发更新
 
-GitHub 仓库 → Actions → 「每日更新订阅源」→ Run workflow。
+GitHub 仓库 → Actions → 「订阅源自动更新」→ Run workflow：
+
+- 模式选 **daily**：立即更新常规订阅（和每天零点自动跑的一样）。
+- 模式选 **adult**：立即重采成人苹果CMS接口（和每月 1 号自动跑的一样）。
 
 ## 项目结构
 
