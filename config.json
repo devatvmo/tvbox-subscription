@@ -51,8 +51,8 @@
     "timeout_seconds": 9,
     "workers": 16,
     "max_seed_configs": 200,
-    "max_expand": 400,
-    "expand_depth": 4,
+    "max_expand": 1000,
+    "expand_depth": 5,
     "only_cms": true,
     "seeds": [
       "https://raw.githubusercontent.com/scovis/TVBox/main/R18.json",
