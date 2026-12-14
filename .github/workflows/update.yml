@@ -1,9 +1,11 @@
-name: 每日更新订阅源
+name: 订阅源自动更新（每日 + 每月成人采集）
 
 on:
   schedule:
-    # UTC 时间每天 16:00 = 北京时间次日 00:00
+    # 每日 UTC 16:00 = 北京时间次日 00:00：主订阅常规更新
     - cron: '0 16 * * *'
+    # 每月 1 号 UTC 03:17 = 北京时间 11:17：GitHub 低峰，成人苹果CMS接口采集
+    - cron: '17 3 1 * *'
   workflow_dispatch:
 
 permissions:
@@ -18,7 +20,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - name: 检出仓库
         uses: actions/checkout@v4
@@ -28,8 +30,27 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: 运行聚合脚本
+      - name: 判定本次任务类型
+        id: which
+        run: |
+          CRON="${{ github.event.schedule }}"
+          if [ "$CRON" = "17 3 1 * *" ]; then
+            echo "mode=adult" >> "$GITHUB_OUTPUT"
+            echo "本次：每月成人苹果CMS采集"
+          else
+            echo "mode=daily" >> "$GITHUB_OUTPUT"
+            echo "本次：每日主订阅更新"
+          fi
+
+      - name: 每日主聚合
+        if: steps.which.outputs.mode == 'daily'
         run: python main.py
+
+      - name: 每月成人苹果CMS采集
+        if: steps.which.outputs.mode == 'adult'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python adult_collect.py
 
       - name: 提交生成的文件
         run: |
@@ -39,7 +60,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "无变更，跳过提交"
           else
-            git commit -m "自动更新订阅源 $(date -u +%Y-%m-%dT%H:%MZ)"
+            git commit -m "自动更新订阅源 $(date -u +%Y-%m-%dT%H:%MZ) [${{ steps.which.outputs.mode }}]"
             git push
           fi
 

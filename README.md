@@ -19,6 +19,7 @@ https://devatvmo.github.io/tvbox-subscription/
 | 多仓配置（推荐，影视仓等支持多仓的客户端） | `https://devatvmo.github.io/tvbox-subscription/urls.json` |
 | 单仓配置（只支持单仓的客户端） | `https://devatvmo.github.io/tvbox-subscription/tvbox.json` |
 | 纯地址列表 | `https://devatvmo.github.io/tvbox-subscription/urls.txt` |
+| 成人向·苹果CMS接口集合（每月更新，仅苹果CMS接口） | `https://devatvmo.github.io/tvbox-subscription/adult_cms.json` |
 
 Pages 站点是公开可访问的——盒子不需要 GitHub 账号、不需要登录，这正是能拉到链接的原因。私有仓库的 `raw.githubusercontent.com` 需要认证，所以不用它。
 
@@ -31,6 +32,19 @@ Pages 站点是公开可访问的——盒子不需要 GitHub 账号、不需要
 5. 中文域名自动转 punycode（如 `肥猫.net`）
 6. 连续失败的源降级垫底并标记，但不删除，便于恢复后自动回到前列
 7. 生成订阅文件，同步到 `docs/`，由 GitHub Actions 每日 00:00（北京时间）自动更新并部署到 Pages
+
+## 自动筛选规则（改配置后自动生效）
+
+- **内容排除**：`filter.exclude_keywords` 里的词（少儿、儿童、音乐、体育、B站等）命中站点名称/标识/地址就被过滤。成人内容不在此列，不做过滤。
+- **网盘搜索白名单**：`filter.netdisk_search` —— 网盘/网盘搜索类站点只保留 **百度、阿里、夸克、移动、UC**，其余（115、迅雷、天翼、PikPak、Samba、TG、Alist 等）自动过滤。要调整品牌或识别词，改 `keep_brands` / `detect_keywords` 即可。
+
+## 成人向苹果CMS接口 · 每月自动采集
+
+- 由 Actions 在**每月 1 号北京时间 11:17**（GitHub 低峰时段）自动运行 `adult_collect.py`，无需人工干预。
+- 流程：种子入口 + GitHub 代码搜索发现成人配置 → 递归展开多仓入口（最多 2 层）→ 只保留苹果CMS接口（type 0/1 且 API 符合 CMS 特征，剔除 Spider/JAR/JS 爬虫）→ 套用与主订阅相同的排除词和网盘白名单规则 → 并发测活、去重 → 按耗时取前 100 个。
+- 产物：`adult_cms.json`（单仓配置）+ `adult_report.md`（报告）+ `adult_status.json`（状态），同步到 Pages。
+- 想改上限、种子、搜索词、超时，编辑 `config.json` 的 `adult` 段。GitHub 代码搜索需要仓库内的 `GITHUB_TOKEN`（Actions 自动提供），本地运行没 token 时只用种子列表。
+- 手动触发：Actions → 「订阅源自动更新」→ Run workflow（手动运行默认走每日主更新）。
 
 ## 一次性设置（建库后只做一次）
 
@@ -83,15 +97,17 @@ GitHub 仓库 → Actions → 「每日更新订阅源」→ Run workflow。
 
 ```
 .
-├── config.json                    # 源清单、Pages 账号、运行参数
-├── main.py                        # 聚合脚本，零依赖
+├── config.json                    # 源清单、过滤规则、成人采集参数、Pages 账号
+├── main.py                        # 主聚合脚本，零依赖
+├── adult_collect.py               # 成人苹果CMS接口每月采集脚本，零依赖
 ├── health_state.json              # 运行状态（自动生成）
 ├── output/                        # 生成结果（自动更新）
 │   ├── urls.json / urls.txt / tvbox.json
 │   ├── report.md / status.json
+│   ├── adult_cms.json / adult_report.md / adult_status.json
 ├── docs/                          # Pages 发布目录（自动生成）
 │   ├── index.html                 # 可复制地址的首页
 │   ├── .nojekyll
 │   └── （上述订阅文件的副本）
-└── .github/workflows/update.yml   # 每日更新 + Pages 部署
+└── .github/workflows/update.yml   # 每日主更新 + 每月成人采集 + Pages 部署
 ```

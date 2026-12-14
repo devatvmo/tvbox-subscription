@@ -186,10 +186,16 @@ def parse_config_text(text):
                 data = json.loads(m.group(0))
             except Exception:
                 continue
-        if isinstance(data, dict) and isinstance(data.get("sites"), list):
-            return "sites", data["sites"]
+        if isinstance(data, dict):
+            if isinstance(data.get("sites"), list):
+                return "sites", data["sites"]
+            # 多仓常见包装：{"urls":[...]}，元素为字符串或 {url,name}
+            if isinstance(data.get("urls"), list):
+                urls = [x for x in data["urls"] if isinstance(x, str) or (isinstance(x, dict) and x.get("url"))]
+                if urls:
+                    return "multi", urls
         if isinstance(data, list) and data:
-            urls = [x.get("url") for x in data if isinstance(x, dict) and x.get("url")]
+            urls = [x for x in data if isinstance(x, str) or (isinstance(x, dict) and x.get("url"))]
             if urls:
                 return "multi", urls
     return "unknown", []
@@ -216,6 +222,37 @@ def site_blocked(site, exclude_keywords):
         return False
     haystack = " ".join(str(site.get(f, "") or "") for f in ("name", "key", "api", "type")).lower()
     return any(str(k).lower() in haystack for k in exclude_keywords)
+
+
+def is_cms_site(site):
+    """是否苹果CMS接口：type 0/1，且 api 是 CMS 形态（含 api.php/provide/vod 或 inc/api.php 等），排除 Spider(jar/js/插件)。"""
+    if int(site.get("type", -1) or -1) not in (0, 1):
+        return False
+    api = str(site.get("api", "") or "").strip().lower()
+    if not api.startswith(("http://", "https://")):
+        return False
+    # 明显是 Spider 插件/脚本的，直接排除
+    if any(x in api for x in (".js", ".jar", "drpy", "catvod", "spider", "csp_", "/ext/", "/lib/")):
+        return False
+    # 苹果CMS 典型 API 路径特征
+    cms_marks = ("api.php/provide/vod", "api.php/provide", "inc/api.php",
+                 "apijson_vod", "api/xml.php", "api/vod.php", "inc/sapi.php",
+                 "cjapi/", "api.php?ac=", "api.php/provide/vod/?ac=list")
+    return any(m in api for m in cms_marks)
+
+
+def netdisk_blocked(site, nd_cfg):
+    """网盘/网盘搜索类站点白名单：命中 detect 关键词但不含任一 keep 品牌则过滤。"""
+    if not nd_cfg or not nd_cfg.get("enabled", True):
+        return False
+    name = str(site.get("name", "") or "")
+    key = str(site.get("key", "") or "")
+    haystack = f"{name} {key}".lower()
+    detect = [str(k).lower() for k in nd_cfg.get("detect_keywords", [])]
+    if not any(d in haystack for d in detect):
+        return False
+    keep = [str(k).lower() for k in nd_cfg.get("keep_brands", [])]
+    return not any(k in haystack for k in keep)
 
 
 # ---------------------------------------------------------------- 测活
@@ -333,14 +370,23 @@ def generate_outputs(results, cfg, accel_cfg, state):
     save_text(os.path.join(out_dir, "urls.txt"), "\n".join(r["url"] for r in alive) + "\n")
 
     # 3) 单仓配置 tvbox.json —— 把各源 sites 合并去重，靠前优先，并应用关键词过滤
-    exclude_kw = cfg.get("filter", {}).get("exclude_keywords", [])
+    filter_cfg = cfg.get("filter", {})
+    exclude_kw = filter_cfg.get("exclude_keywords", [])
+    nd_cfg = filter_cfg.get("netdisk_search", {})
     sites = []
     seen_api = set()
     filtered_count = 0
+    netdisk_filtered = 0
     for r in alive:
+        # 多仓入口的子地址不是站点，主输出不展开（成人采集脚本才递归展开）
+        if r.get("kind") != "sites":
+            continue
         for site in dedupe_sites(r["payload"]):
             if site_blocked(site, exclude_kw):
                 filtered_count += 1
+                continue
+            if netdisk_blocked(site, nd_cfg):
+                netdisk_filtered += 1
                 continue
             api = str(site.get("api") or "").strip()
             if api and api in seen_api:
@@ -359,6 +405,7 @@ def generate_outputs(results, cfg, accel_cfg, state):
         f"- 配置源总数：{len(results)}，可用：{len(alive)}，失效：{len(results) - len(alive)}",
         f"- 合并站点数（去重+过滤后）：{len(sites)}",
         f"- 关键词过滤掉：{filtered_count} 个（过滤词：{'、'.join(exclude_kw) if exclude_kw else '无'}）",
+        f"- 网盘搜索过滤掉：{netdisk_filtered} 个（{'、'.join(nd_cfg.get('keep_brands', [])) if nd_cfg.get('enabled', True) else '未启用'}）",
         f"- 当前加速前缀：`{state.get('preferred_prefix') or accel_cfg.get('prefix', '')}`",
         "",
         "## 可用性列表（按健康分排序）",
@@ -397,6 +444,7 @@ def generate_outputs(results, cfg, accel_cfg, state):
         "dead": len(results) - len(alive),
         "sites": len(sites),
         "filtered_sites": filtered_count,
+        "netdisk_filtered": netdisk_filtered,
         "exclude_keywords": exclude_kw,
         "preferred_prefix": state.get("preferred_prefix") or accel_cfg.get("prefix", ""),
         "prefix_wins": dict(prefix_wins),
@@ -420,8 +468,9 @@ def publish_pages(cfg, summary):
     docs_dir = os.path.join(BASE_DIR, out_cfg.get("pages_dir", "docs"))
     os.makedirs(docs_dir, exist_ok=True)
 
-    # 同步订阅文件到 docs/
-    for name in ["urls.json", "urls.txt", "tvbox.json", "report.md", "status.json"]:
+    # 同步订阅文件到 docs/（含成人采集产物，若已生成）
+    for name in ["urls.json", "urls.txt", "tvbox.json", "report.md", "status.json",
+                 "adult_cms.json", "adult_report.md", "adult_status.json"]:
         src = os.path.join(src_dir, name)
         if os.path.exists(src):
             with open(src, "r", encoding="utf-8") as f:
@@ -476,10 +525,18 @@ button{{cursor:pointer;border:1px solid #d4d4d8;background:#fff;border-radius:6p
 <button onclick="cp('a3')">复制</button>
 </div>
 
+<h2>成人向 · 苹果CMS接口集合（每月自动更新）</h2>
+<div class="card">
+<span class="label">成人苹果CMS单仓（adult_cms.json，仅苹果CMS接口，最多100个）</span>
+<span class="val" id="a4">{addr('adult_cms.json')}</span>
+<button onclick="cp('a4')">复制</button>
+</div>
+
 <h2>其他</h2>
 <ul>
 <li><a href="report.md">可用性报告</a></li>
 <li><a href="status.json">状态数据</a></li>
+<li><a href="adult_report.md">成人采集报告</a></li>
 </ul>
 <p class="meta">本页由 GitHub Actions 每日自动更新。仅聚合公开分享的链接，不托管任何内容。</p>
 

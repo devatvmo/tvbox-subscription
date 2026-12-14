@@ -1,0 +1,15 @@
+{
+  "generated_at": "2026-12-14T14:39:19+08:00",
+  "enabled": true,
+  "entries": 20,
+  "expanded": 40,
+  "raw_sites": 1364,
+  "cms": 185,
+  "after_filter": 185,
+  "dedup": 124,
+  "alive": 13,
+  "kept": 13,
+  "max_sites": 100,
+  "github_search": false,
+  "only_cms": true
+}
