@@ -1,0 +1,153 @@
+{
+  "_说明": "TVBox 订阅源聚合配置。sources 为公开分享的配置接口地址，可自行增删。仅聚合公开链接，不托管任何内容。",
+  "sources": [
+    {
+      "name": "小盒子多仓",
+      "url": "http://xhztv.top/dc",
+      "enabled": true,
+      "note": "多仓，需影视仓等支持多仓的客户端"
+    },
+    {
+      "name": "小盒子单仓",
+      "url": "http://xhztv.top/xhz/",
+      "enabled": true,
+      "note": "单仓"
+    },
+    {
+      "name": "老刘备",
+      "url": "https://raw.liucn.cc/box/m.json",
+      "enabled": true,
+      "note": "站点较全"
+    },
+    {
+      "name": "OK影视",
+      "url": "https://cdn.jsdelivr.net/gh/2hacc/TVBox@main/oktv.json",
+      "enabled": true,
+      "note": "jsDelivr CDN"
+    },
+    {
+      "name": "高天流云",
+      "url": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/js.json",
+      "enabled": true,
+      "note": "GitHub 源，自动加加速前缀"
+    },
+    {
+      "name": "道长",
+      "url": "https://gitlab.com/duomv/dzhipy/-/raw/main/index.json",
+      "enabled": true,
+      "note": "GitLab 源"
+    },
+    {
+      "name": "拾光多仓",
+      "url": "http://xmbjm.fh4u.org/dc.txt",
+      "enabled": true,
+      "note": "文本多仓"
+    },
+    {
+      "name": "王二小",
+      "url": "https://9280.kstore.vip/newwex.json",
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "name": "FM影视",
+      "url": "http://fmys.top/fmys.json",
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "name": "肥猫",
+      "url": "http://肥猫.net/",
+      "enabled": true,
+      "note": "中文域名，脚本自动 IDNA 编码"
+    },
+    {
+      "name": "小马",
+      "url": "https://szyyds.cn/tv/x.json",
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "name": "饭太硬",
+      "url": "http://www.饭太硬.net/tv",
+      "enabled": true,
+      "note": "波动较大，测活会自动降级"
+    },
+    {
+      "name": "真心 FongMi",
+      "url": "https://tvbox.catvod.com/FongMi.json",
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "name": "无名 fish",
+      "url": "https://6800.kstore.vip/fish.json",
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "name": "jinenge",
+      "url": "https://jinenge.us.kg/app/tvbox/tvbox.json",
+      "enabled": true,
+      "note": ""
+    },
+    {
+      "name": "无邪多仓",
+      "url": "https://raw.githubusercontent.com/wxrjck/-YSC-/refs/heads/main/wx.json",
+      "enabled": true,
+      "note": "GitHub 源"
+    },
+    {
+      "name": "XYQTVBox",
+      "url": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQTVBox.json",
+      "enabled": true,
+      "note": "GitHub 源"
+    },
+    {
+      "name": "Tomorrow 单仓",
+      "url": "https://raw.githubusercontent.com/tushen6/Tomorrow/master/tvbox.json",
+      "enabled": true,
+      "note": "GitHub 源"
+    },
+    {
+      "name": "道长 GitLab 镜像",
+      "url": "https://gitlab.com/duomv/dzhipy/-/raw/main/index.json",
+      "enabled": false,
+      "note": "与上面道长重复，默认关闭用于演示去重"
+    }
+  ],
+  "accelerate": {
+    "enabled": true,
+    "prefix": "https://gh-proxy.com/",
+    "backup_prefixes": [
+      "https://ghproxy.net/",
+      "https://github.catvod.com/",
+      "https://gh.llkk.cc/"
+    ],
+    "apply_to_hosts": [
+      "github.com",
+      "raw.githubusercontent.com",
+      "gist.githubusercontent.com",
+      "gitlab.com"
+    ],
+    "_说明": "只对 apply_to_hosts 内的域名加前缀；gh-proxy 等前缀本身也会测活，失效自动切换备用前缀"
+  },
+  "check": {
+    "timeout_seconds": 12,
+    "workers": 10,
+    "min_bytes": 128,
+    "max_fails_before_dead": 3,
+    "_说明": "timeout 单请求超时；workers 并发数；min_bytes 小于此大小视为无效；连续失败 N 次降级垫底并标记失效但不删除"
+  },
+  "pages": {
+    "owner": "devatvmo",
+    "repo": "tvbox-subscription",
+    "_说明": "用于生成 github.io 访问地址。仓库设为 Public 后，https://devatvmo.github.io/tvbox-subscription/urls.json 即可被盒子直接拉取"
+  },
+  "output": {
+    "dir": "output",
+    "pages_dir": "docs",
+    "keep_history_days": 30,
+    "_说明": "pages_dir 是 Pages 发布目录，由 workflow 上传到 Actions 部署。脚本会把订阅文件和首页写进这里，盒子访问 github.io 地址即可，无需登录"
+  }
+}

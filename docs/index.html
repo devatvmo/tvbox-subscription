@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TVBox 订阅源</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;max-width:860px;margin:40px auto;padding:0 20px;line-height:1.7;color:#222}
+h1{font-size:24px} h2{font-size:18px;margin-top:32px}
+code{background:#f4f4f5;padding:2px 6px;border-radius:4px;word-break:break-all}
+.card{border:1px solid #e4e4e7;border-radius:8px;padding:14px 18px;margin:12px 0}
+.label{font-weight:600;color:#52525b;font-size:14px}
+.val{font-family:monospace;font-size:13px;color:#0f172a;display:block;margin-top:6px;word-break:break-all}
+button{cursor:pointer;border:1px solid #d4d4d8;background:#fff;border-radius:6px;padding:4px 10px;margin-left:8px;font-size:12px}
+.meta{color:#71717a;font-size:13px}
+</style>
+</head>
+<body>
+<h1>TVBox / 影视仓 订阅源</h1>
+<p class="meta">自动生成时间：2026-12-14T12:05:53+08:00 ｜ 可用线路 15/18 ｜ 合并站点 284 个</p>
+<p>复制下面地址，填进 TVBox / 影视仓的「配置地址」。多仓客户端优先用第 1 条。</p>
+
+<div class="card">
+<span class="label">多仓配置（urls.json，推荐）</span>
+<span class="val" id="a1">https://devatvmo.github.io/tvbox-subscription/urls.json</span>
+<button onclick="cp('a1')">复制</button>
+</div>
+
+<div class="card">
+<span class="label">单仓配置（tvbox.json，不支持多仓的客户端用）</span>
+<span class="val" id="a2">https://devatvmo.github.io/tvbox-subscription/tvbox.json</span>
+<button onclick="cp('a2')">复制</button>
+</div>
+
+<div class="card">
+<span class="label">纯地址列表（urls.txt）</span>
+<span class="val" id="a3">https://devatvmo.github.io/tvbox-subscription/urls.txt</span>
+<button onclick="cp('a3')">复制</button>
+</div>
+
+<h2>其他</h2>
+<ul>
+<li><a href="report.md">可用性报告</a></li>
+<li><a href="status.json">状态数据</a></li>
+</ul>
+<p class="meta">本页由 GitHub Actions 每日自动更新。仅聚合公开分享的链接，不托管任何内容。</p>
+
+<script>
+function cp(id){var t=document.getElementById(id).textContent;navigator.clipboard.writeText(t).then(function(){event.target.textContent='已复制';setTimeout(function(){event.target.textContent='复制'},1500)})}
+</script>
+</body>
+</html>
