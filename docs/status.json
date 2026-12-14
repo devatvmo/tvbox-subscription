@@ -1,99 +1,19 @@
 {
-  "generated_at": "2026-12-14T12:05:53+08:00",
+  "generated_at": "2026-12-14T12:25:03+08:00",
   "total": 18,
-  "alive": 15,
-  "dead": 3,
-  "sites": 284,
+  "alive": 16,
+  "dead": 2,
+  "sites": 307,
   "preferred_prefix": "https://gh-proxy.com/",
   "prefix_wins": {
     "https://gh-proxy.com/": 4
   },
   "sources": [
     {
-      "name": "小马",
-      "url": "https://szyyds.cn/tv/x.json",
+      "name": "OK影视",
+      "url": "https://cdn.jsdelivr.net/gh/2hacc/TVBox@main/oktv.json",
       "ok": true,
-      "latency_ms": 117,
-      "kind": "sites",
-      "error": ""
-    },
-    {
-      "name": "无名 fish",
-      "url": "https://6800.kstore.vip/fish.json",
-      "ok": true,
-      "latency_ms": 195,
-      "kind": "sites",
-      "error": ""
-    },
-    {
-      "name": "王二小",
-      "url": "https://9280.kstore.vip/newwex.json",
-      "ok": true,
-      "latency_ms": 284,
-      "kind": "sites",
-      "error": ""
-    },
-    {
-      "name": "饭太硬",
-      "url": "http://www.xn--sss604efuw.net/tv",
-      "ok": true,
-      "latency_ms": 527,
-      "kind": "unknown",
-      "error": ""
-    },
-    {
-      "name": "老刘备",
-      "url": "https://raw.liucn.cc/box/m.json",
-      "ok": true,
-      "latency_ms": 690,
-      "kind": "unknown",
-      "error": ""
-    },
-    {
-      "name": "拾光多仓",
-      "url": "http://xmbjm.fh4u.org/dc.txt",
-      "ok": true,
-      "latency_ms": 642,
-      "kind": "unknown",
-      "error": ""
-    },
-    {
-      "name": "小盒子单仓",
-      "url": "http://xhztv.top/xhz/",
-      "ok": true,
-      "latency_ms": 639,
-      "kind": "unknown",
-      "error": ""
-    },
-    {
-      "name": "XYQTVBox",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQTVBox.json",
-      "ok": true,
-      "latency_ms": 699,
-      "kind": "unknown",
-      "error": ""
-    },
-    {
-      "name": "高天流云",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/js.json",
-      "ok": true,
-      "latency_ms": 745,
-      "kind": "sites",
-      "error": ""
-    },
-    {
-      "name": "小盒子多仓",
-      "url": "http://xhztv.top/dc",
-      "ok": true,
-      "latency_ms": 892,
-      "kind": "unknown",
-      "error": ""
-    },
-    {
-      "name": "jinenge",
-      "url": "https://jinenge.us.kg/app/tvbox/tvbox.json",
-      "ok": true,
-      "latency_ms": 808,
+      "latency_ms": 197,
       "kind": "sites",
       "error": ""
     },
@@ -101,23 +21,39 @@
       "name": "无邪多仓",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/wxrjck/-YSC-/refs/heads/main/wx.json",
       "ok": true,
-      "latency_ms": 830,
+      "latency_ms": 143,
       "kind": "unknown",
       "error": ""
     },
     {
-      "name": "肥猫",
-      "url": "http://xn--z7x900a.net/",
+      "name": "小盒子单仓",
+      "url": "http://xhztv.top/xhz/",
       "ok": true,
-      "latency_ms": 1184,
+      "latency_ms": 202,
       "kind": "unknown",
       "error": ""
     },
     {
-      "name": "真心 FongMi",
-      "url": "https://tvbox.catvod.com/FongMi.json",
+      "name": "老刘备",
+      "url": "https://raw.liucn.cc/box/m.json",
       "ok": true,
-      "latency_ms": 1102,
+      "latency_ms": 217,
+      "kind": "unknown",
+      "error": ""
+    },
+    {
+      "name": "高天流云",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/js.json",
+      "ok": true,
+      "latency_ms": 213,
+      "kind": "sites",
+      "error": ""
+    },
+    {
+      "name": "XYQTVBox",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQTVBox.json",
+      "ok": true,
+      "latency_ms": 244,
       "kind": "unknown",
       "error": ""
     },
@@ -125,17 +61,81 @@
       "name": "Tomorrow 单仓",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/tushen6/Tomorrow/master/tvbox.json",
       "ok": true,
-      "latency_ms": 1769,
+      "latency_ms": 228,
       "kind": "sites",
       "error": ""
     },
     {
-      "name": "OK影视",
-      "url": "https://cdn.jsdelivr.net/gh/2hacc/TVBox@main/oktv.json",
-      "ok": false,
-      "latency_ms": 0,
+      "name": "小盒子多仓",
+      "url": "http://xhztv.top/dc",
+      "ok": true,
+      "latency_ms": 325,
       "kind": "unknown",
-      "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol ("
+      "error": ""
+    },
+    {
+      "name": "拾光多仓",
+      "url": "http://xmbjm.fh4u.org/dc.txt",
+      "ok": true,
+      "latency_ms": 395,
+      "kind": "unknown",
+      "error": ""
+    },
+    {
+      "name": "无名 fish",
+      "url": "https://6800.kstore.vip/fish.json",
+      "ok": true,
+      "latency_ms": 462,
+      "kind": "sites",
+      "error": ""
+    },
+    {
+      "name": "王二小",
+      "url": "https://9280.kstore.vip/newwex.json",
+      "ok": true,
+      "latency_ms": 658,
+      "kind": "sites",
+      "error": ""
+    },
+    {
+      "name": "真心 FongMi",
+      "url": "https://tvbox.catvod.com/FongMi.json",
+      "ok": true,
+      "latency_ms": 737,
+      "kind": "unknown",
+      "error": ""
+    },
+    {
+      "name": "jinenge",
+      "url": "https://jinenge.us.kg/app/tvbox/tvbox.json",
+      "ok": true,
+      "latency_ms": 1008,
+      "kind": "sites",
+      "error": ""
+    },
+    {
+      "name": "小马",
+      "url": "https://szyyds.cn/tv/x.json",
+      "ok": true,
+      "latency_ms": 1228,
+      "kind": "sites",
+      "error": ""
+    },
+    {
+      "name": "饭太硬",
+      "url": "http://www.xn--sss604efuw.net/tv",
+      "ok": true,
+      "latency_ms": 1466,
+      "kind": "unknown",
+      "error": ""
+    },
+    {
+      "name": "肥猫",
+      "url": "http://xn--z7x900a.net/",
+      "ok": true,
+      "latency_ms": 3145,
+      "kind": "unknown",
+      "error": ""
     },
     {
       "name": "FM影视",
@@ -151,7 +151,7 @@
       "ok": false,
       "latency_ms": 0,
       "kind": "unknown",
-      "error": "URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>"
+      "error": "TimeoutError: The read operation timed out"
     }
   ]
 }
