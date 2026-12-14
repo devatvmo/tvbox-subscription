@@ -21,6 +21,14 @@
 https://devatvmo.github.io/tvbox-subscription/
 ```
 
+若 `github.io` 在国内打不开，可用 CDN 备用地址（把上面文件名换成对应地址，例如多仓）：
+
+```
+https://cdn.jsdmirror.com/gh/devatvmo/tvbox-subscription@main/docs/urls.json
+```
+
+CDN 直接读仓库文件，盒子无需访问 GitHub；首页每个地址下也都列出了备用地址。
+
 ## 筛选规则
 
 在 `config.json` 中配置，脚本运行时自动生效：
