@@ -13,11 +13,15 @@ code{background:#f4f4f5;padding:2px 6px;border-radius:4px;word-break:break-all}
 .val{font-family:monospace;font-size:13px;color:#0f172a;display:block;margin-top:6px;word-break:break-all}
 button{cursor:pointer;border:1px solid #d4d4d8;background:#fff;border-radius:6px;padding:4px 10px;margin-left:8px;font-size:12px}
 .meta{color:#71717a;font-size:13px}
+.cdn{border:1px dashed #d4d4d8;border-radius:8px;padding:10px 14px;margin:8px 0 16px;font-size:13px}
+.cdn summary{cursor:pointer;color:#b45309;font-weight:600}
+.cdn .tag{display:inline-block;background:#fef3c7;color:#92400e;border-radius:4px;padding:0 6px;margin-right:6px;font-size:12px}
+.cdn .val{display:inline;color:#0f172a}
 </style>
 </head>
 <body>
 <h1>TVBox / 影视仓 订阅源</h1>
-<p class="meta">自动生成时间：2026-12-14T14:48:48+08:00 ｜ 可用线路 16/18 ｜ 合并站点 218 个</p>
+<p class="meta">自动生成时间：2026-12-14T16:03:01+08:00 ｜ 可用线路 16/18 ｜ 合并站点 218 个</p>
 <p>复制下面地址，填进 TVBox / 影视仓的「配置地址」。多仓客户端优先用第 1 条。</p>
 
 <div class="card">
@@ -25,25 +29,29 @@ button{cursor:pointer;border:1px solid #d4d4d8;background:#fff;border-radius:6px
 <span class="val" id="a1">https://devatvmo.github.io/tvbox-subscription/urls.json</span>
 <button onclick="cp('a1')">复制</button>
 </div>
+<details class="cdn"><summary>国内备用地址（github.io 打不开时用，多仓）</summary><div><span class="tag">1</span><span class="val" id="curls.json_0">https://cdn.jsdmirror.com/gh/devatvmo/tvbox-subscription@main/docs/urls.json</span><button onclick="cp('curls.json_0')">复制</button></div><div><span class="tag">2</span><span class="val" id="curls.json_1">https://fastly.jsdelivr.net/gh/devatvmo/tvbox-subscription@main/docs/urls.json</span><button onclick="cp('curls.json_1')">复制</button></div><div><span class="tag">3</span><span class="val" id="curls.json_2">https://jsdelivr.b-cdn.net/gh/devatvmo/tvbox-subscription@main/docs/urls.json</span><button onclick="cp('curls.json_2')">复制</button></div></details>
 
 <div class="card">
 <span class="label">单仓配置（tvbox.json，不支持多仓的客户端用）</span>
 <span class="val" id="a2">https://devatvmo.github.io/tvbox-subscription/tvbox.json</span>
 <button onclick="cp('a2')">复制</button>
 </div>
+<details class="cdn"><summary>国内备用地址（github.io 打不开时用，单仓）</summary><div><span class="tag">1</span><span class="val" id="ctvbox.json_0">https://cdn.jsdmirror.com/gh/devatvmo/tvbox-subscription@main/docs/tvbox.json</span><button onclick="cp('ctvbox.json_0')">复制</button></div><div><span class="tag">2</span><span class="val" id="ctvbox.json_1">https://fastly.jsdelivr.net/gh/devatvmo/tvbox-subscription@main/docs/tvbox.json</span><button onclick="cp('ctvbox.json_1')">复制</button></div><div><span class="tag">3</span><span class="val" id="ctvbox.json_2">https://jsdelivr.b-cdn.net/gh/devatvmo/tvbox-subscription@main/docs/tvbox.json</span><button onclick="cp('ctvbox.json_2')">复制</button></div></details>
 
 <div class="card">
 <span class="label">纯地址列表（urls.txt）</span>
 <span class="val" id="a3">https://devatvmo.github.io/tvbox-subscription/urls.txt</span>
 <button onclick="cp('a3')">复制</button>
 </div>
+<details class="cdn"><summary>国内备用地址（github.io 打不开时用，地址列表）</summary><div><span class="tag">1</span><span class="val" id="curls.txt_0">https://cdn.jsdmirror.com/gh/devatvmo/tvbox-subscription@main/docs/urls.txt</span><button onclick="cp('curls.txt_0')">复制</button></div><div><span class="tag">2</span><span class="val" id="curls.txt_1">https://fastly.jsdelivr.net/gh/devatvmo/tvbox-subscription@main/docs/urls.txt</span><button onclick="cp('curls.txt_1')">复制</button></div><div><span class="tag">3</span><span class="val" id="curls.txt_2">https://jsdelivr.b-cdn.net/gh/devatvmo/tvbox-subscription@main/docs/urls.txt</span><button onclick="cp('curls.txt_2')">复制</button></div></details>
 
-<h2>成人向 · 苹果CMS接口集合（每月自动更新）</h2>
+<h2>苹果CMS 接口集合（每月自动更新）</h2>
 <div class="card">
-<span class="label">成人苹果CMS单仓（adult_cms.json，仅苹果CMS接口，最多100个）</span>
+<span class="label">单仓（adult_cms.json，仅苹果CMS接口）</span>
 <span class="val" id="a4">https://devatvmo.github.io/tvbox-subscription/adult_cms.json</span>
 <button onclick="cp('a4')">复制</button>
 </div>
+<details class="cdn"><summary>国内备用地址（github.io 打不开时用，苹果CMS）</summary><div><span class="tag">1</span><span class="val" id="cadult_cms.json_0">https://cdn.jsdmirror.com/gh/devatvmo/tvbox-subscription@main/docs/adult_cms.json</span><button onclick="cp('cadult_cms.json_0')">复制</button></div><div><span class="tag">2</span><span class="val" id="cadult_cms.json_1">https://fastly.jsdelivr.net/gh/devatvmo/tvbox-subscription@main/docs/adult_cms.json</span><button onclick="cp('cadult_cms.json_1')">复制</button></div><div><span class="tag">3</span><span class="val" id="cadult_cms.json_2">https://jsdelivr.b-cdn.net/gh/devatvmo/tvbox-subscription@main/docs/adult_cms.json</span><button onclick="cp('cadult_cms.json_2')">复制</button></div></details>
 
 <h2>其他</h2>
 <ul>
