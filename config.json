@@ -97,7 +97,12 @@
   "pages": {
     "owner": "devatvmo",
     "repo": "tvbox-subscription",
-    "_说明": "用于生成 github.io 访问地址。仓库设为 Public 后，https://devatvmo.github.io/tvbox-subscription/urls.json 即可被盒子直接拉取"
+    "cdn_prefixes": [
+      "https://cdn.jsdmirror.com/gh/devatvmo/tvbox-subscription@main/docs/",
+      "https://fastly.jsdelivr.net/gh/devatvmo/tvbox-subscription@main/docs/",
+      "https://jsdelivr.b-cdn.net/gh/devatvmo/tvbox-subscription@main/docs/"
+    ],
+    "_说明": "cdn_prefixes 为 github.io 不通时的备用链路：CDN 直接读仓库 docs/ 文件，盒子无需访问 github.io。首页会自动列出备用地址。可按需增删镜像。"
   },
   "output": {
     "dir": "output",
