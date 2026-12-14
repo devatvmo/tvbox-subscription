@@ -485,6 +485,19 @@ def publish_pages(cfg, summary):
     def addr(name):
         return f"{base}/{name}"
 
+    cdn_prefixes = [p.rstrip("/") for p in pages_cfg.get("cdn_prefixes", []) if p]
+    def cdn_card(name, label):
+        """github.io 不通时的备用地址（CDN 直读仓库文件）。"""
+        if not cdn_prefixes:
+            return ""
+        rows = "".join(
+            f'<div><span class="tag">{i+1}</span><span class="val" id="c{name}_{i}">{p}/{name}</span>'
+            f'<button onclick="cp(\'c{name}_{i}\')">复制</button></div>'
+            for i, p in enumerate(cdn_prefixes)
+        )
+        return (f'<details class="cdn"><summary>国内备用地址（github.io 打不开时用，{label}）</summary>'
+                f'{rows}</details>')
+
     html = f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -500,6 +513,10 @@ code{{background:#f4f4f5;padding:2px 6px;border-radius:4px;word-break:break-all}
 .val{{font-family:monospace;font-size:13px;color:#0f172a;display:block;margin-top:6px;word-break:break-all}}
 button{{cursor:pointer;border:1px solid #d4d4d8;background:#fff;border-radius:6px;padding:4px 10px;margin-left:8px;font-size:12px}}
 .meta{{color:#71717a;font-size:13px}}
+.cdn{{border:1px dashed #d4d4d8;border-radius:8px;padding:10px 14px;margin:8px 0 16px;font-size:13px}}
+.cdn summary{{cursor:pointer;color:#b45309;font-weight:600}}
+.cdn .tag{{display:inline-block;background:#fef3c7;color:#92400e;border-radius:4px;padding:0 6px;margin-right:6px;font-size:12px}}
+.cdn .val{{display:inline;color:#0f172a}}
 </style>
 </head>
 <body>
@@ -512,25 +529,29 @@ button{{cursor:pointer;border:1px solid #d4d4d8;background:#fff;border-radius:6p
 <span class="val" id="a1">{addr('urls.json')}</span>
 <button onclick="cp('a1')">复制</button>
 </div>
+{cdn_card('urls.json', '多仓')}
 
 <div class="card">
 <span class="label">单仓配置（tvbox.json，不支持多仓的客户端用）</span>
 <span class="val" id="a2">{addr('tvbox.json')}</span>
 <button onclick="cp('a2')">复制</button>
 </div>
+{cdn_card('tvbox.json', '单仓')}
 
 <div class="card">
 <span class="label">纯地址列表（urls.txt）</span>
 <span class="val" id="a3">{addr('urls.txt')}</span>
 <button onclick="cp('a3')">复制</button>
 </div>
+{cdn_card('urls.txt', '地址列表')}
 
-<h2>成人向 · 苹果CMS接口集合（每月自动更新）</h2>
+<h2>苹果CMS 接口集合（每月自动更新）</h2>
 <div class="card">
-<span class="label">成人苹果CMS单仓（adult_cms.json，仅苹果CMS接口，最多100个）</span>
+<span class="label">单仓（adult_cms.json，仅苹果CMS接口）</span>
 <span class="val" id="a4">{addr('adult_cms.json')}</span>
 <button onclick="cp('a4')">复制</button>
 </div>
+{cdn_card('adult_cms.json', '苹果CMS')}
 
 <h2>其他</h2>
 <ul>
