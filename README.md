@@ -35,6 +35,7 @@ CDN 直接读仓库文件，盒子无需访问 GitHub；首页每个地址下也
 
 - **内容排除**：`filter.exclude_keywords` 中的关键词命中站点名称、标识或地址即过滤（少儿、儿童、音乐、体育、B站等）。
 - **网盘搜索白名单**：`filter.netdisk_search` 仅保留百度、阿里、夸克、移动、UC，其余网盘类站点自动过滤。通过 `keep_brands` / `detect_keywords` 调整。
+- **失效恢复**：连续失败的源转入休眠池、不占每轮测活名额，定期复查，恢复后自动回到列表。参数见 `check.revive`。
 
 ## 自动更新
 
@@ -72,7 +73,8 @@ python main.py
 - `sources`：配置源清单，`enabled: false` 可临时停用。
 - `pages.owner` / `pages.repo`：GitHub 账号与仓库名。
 - `accelerate`：加速前缀、备用前缀及适用域名。
-- `check`：超时、并发数、响应体最小字节、失效阈值。
+- `check`：超时、并发数、响应体最小字节、失效阈值、休眠复查（`revive`）。
+- `pages.cdn_purge`：每轮推送后主动清除 CDN 缓存，避免盒子拉到旧数据。
 - `adult`：辅助采集的种子入口、搜索词、上限等参数。
 - `health_state.json` 由脚本自动维护，一般无需修改。
 

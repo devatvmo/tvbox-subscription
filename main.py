@@ -334,21 +334,60 @@ def label_for(name, fails, ok, max_fails):
 def generate_outputs(results, cfg, accel_cfg, state):
     out_dir = os.path.join(BASE_DIR, cfg.get("output", {}).get("dir", "output"))
     os.makedirs(out_dir, exist_ok=True)
-    max_fails = cfg.get("check", {}).get("max_fails_before_dead", 3)
+    check_cfg = cfg.get("check", {})
+    max_fails = check_cfg.get("max_fails_before_dead", 3)
+    revive_cfg = check_cfg.get("revive", {})
+    revive_enabled = bool(revive_cfg.get("enabled", True))
     items_state = state.setdefault("items", {})
+    retired = state.setdefault("retired", {})       # 休眠池：连续失败达阈值的源，隐藏不删除
+    revive_log = state.setdefault("revive_log", [])  # 复活记录
+    revived_now, retired_now, probed_now = [], [], []
 
-    # 更新健康状态
+    # 更新健康状态（含休眠/复活）
     for r in results:
         key = r["canonical"]
-        h = items_state.setdefault(key, {"fails": 0, "ok_count": 0, "last_ok": "", "last_ms": 0})
+        is_probe = bool(r.get("revive_probe"))
+        h = items_state.get(key)
         if r["ok"]:
+            if is_probe and key in retired:
+                old = retired.pop(key)
+                revived_now.append(r["name"])
+                revive_log.insert(0, {
+                    "name": r["name"], "url": r["origin"],
+                    "revived_at": now_iso(), "dormant_since": old.get("retired_at", ""),
+                })
+            if h is None:
+                h = {"fails": 0, "ok_count": 0, "last_ok": "", "last_ms": 0}
+                items_state[key] = h
             h["fails"] = 0
             h["ok_count"] = h.get("ok_count", 0) + 1
             h["last_ok"] = now_iso()
             h["last_ms"] = r["latency_ms"]
+            h["name"] = r["name"]
         else:
-            h["fails"] = h.get("fails", 0) + 1
-        h["name"] = r["name"]
+            if is_probe:
+                # 复测仍失败：留在休眠池，只更新复查时间
+                probed_now.append(r["name"])
+                e = retired.get(key)
+                if e is not None:
+                    e["last_check"] = now_iso()
+                    e["fails"] = e.get("fails", 0) + 1
+                    e["name"] = r["name"]
+            else:
+                if h is None:
+                    h = {"fails": 0, "ok_count": 0, "last_ok": "", "last_ms": 0}
+                    items_state[key] = h
+                h["fails"] = h.get("fails", 0) + 1
+                h["name"] = r["name"]
+                if revive_enabled and h["fails"] >= max_fails and key not in retired:
+                    retired[key] = {
+                        "name": r["name"], "origin": r["origin"],
+                        "note": r.get("note", ""), "fails": h["fails"],
+                        "retired_at": now_iso(), "last_check": now_iso(),
+                    }
+                    items_state.pop(key, None)
+                    retired_now.append(r["name"])
+    del revive_log[50:]  # 只保留最近 50 条复活记录
 
     # 优选加速前缀：按成功次数排序
     prefix_wins = Counter(r["used_prefix"] for r in results if r["ok"] and r["used_prefix"])
@@ -407,6 +446,8 @@ def generate_outputs(results, cfg, accel_cfg, state):
         f"- 关键词过滤掉：{filtered_count} 个（过滤词：{'、'.join(exclude_kw) if exclude_kw else '无'}）",
         f"- 网盘搜索过滤掉：{netdisk_filtered} 个（{'、'.join(nd_cfg.get('keep_brands', [])) if nd_cfg.get('enabled', True) else '未启用'}）",
         f"- 当前加速前缀：`{state.get('preferred_prefix') or accel_cfg.get('prefix', '')}`",
+        f"- 休眠池：{len(retired)} 个（连续失败 {max_fails} 次后隐藏，不占每轮测活名额）",
+        f"- 本轮复活：{len(revived_now)} 个（{'、'.join(revived_now) if revived_now else '无'}）；新休眠：{len(retired_now)} 个（{'、'.join(retired_now) if retired_now else '无'}）",
         "",
         "## 可用性列表（按健康分排序）",
         "",
@@ -425,13 +466,24 @@ def generate_outputs(results, cfg, accel_cfg, state):
             lines.append(f"- **{r['name']}**：{r['error']}（`{r['origin']}`）")
     else:
         lines.append("- 无")
+    lines += ["", "## 休眠池（隐藏待复活）", ""]
+    if retired:
+        lines += [
+            "| 源名称 | 连续失败 | 休眠时间 | 上次复查 | 地址 |",
+            "| --- | ---: | --- | --- | --- |",
+        ]
+        for k, e in sorted(retired.items(), key=lambda kv: kv[1].get("last_check", "")):
+            lines.append(f"| {e.get('name', '')} | {e.get('fails', 0)} | {e.get('retired_at', '')} | "
+                         f"{e.get('last_check', '')} | `{e.get('origin', '')}` |")
+    else:
+        lines.append("- 当前无休眠源")
     lines += [
         "",
         "## 说明",
         "",
         "- 本项目仅聚合公开分享的配置链接，不托管任何内容。",
         "- 测活由 GitHub Actions 在境外执行，部分国内源可能因网络环境显示失效，请以实际盒子访问为准。",
-        "- 连续失败的源会降级垫底并标记，但不会从列表删除，便于后续自动恢复。",
+        "- 连续失败的源只隐藏不删除：移入休眠池、不占每轮测活名额；每轮挑休眠最久的几个复测，恢复后自动回到列表。",
         "",
     ]
     save_text(os.path.join(out_dir, "report.md"), "\n".join(lines))
@@ -446,6 +498,10 @@ def generate_outputs(results, cfg, accel_cfg, state):
         "filtered_sites": filtered_count,
         "netdisk_filtered": netdisk_filtered,
         "exclude_keywords": exclude_kw,
+        "retired_count": len(retired),
+        "revived_this_run": revived_now,
+        "newly_retired": retired_now,
+        "revive_enabled": revive_enabled,
         "preferred_prefix": state.get("preferred_prefix") or accel_cfg.get("prefix", ""),
         "prefix_wins": dict(prefix_wins),
         "sources": [{
@@ -571,6 +627,41 @@ function cp(id){{var t=document.getElementById(id).textContent;navigator.clipboa
     log(f"Pages 文件已同步到 {out_cfg.get('pages_dir', 'docs')}/，首页地址：{base}/")
 
 
+# ---------------------------------------------------------------- CDN 缓存刷新
+
+def purge_cdn(cfg):
+    """推送后主动清除 CDN 缓存，让盒子尽快拿到最新订阅文件。
+    时序要求：必须在 git push 之后调用，否则 CDN 回源读到的还是旧文件。"""
+    pages_cfg = cfg.get("pages", {})
+    purge_cfg = pages_cfg.get("cdn_purge", {})
+    if not purge_cfg.get("enabled", True):
+        log("CDN 缓存刷新已在配置中关闭，跳过")
+        return 0
+    owner = pages_cfg.get("owner", "")
+    repo = pages_cfg.get("repo", "")
+    if not owner or not repo:
+        log("未配置 pages.owner/repo，跳过缓存刷新")
+        return 1
+    docs_dir = cfg.get("output", {}).get("pages_dir", "docs").strip("/")
+    files = purge_cfg.get("files", []) or ["index.html"]
+    ok_n = 0
+    for name in files:
+        target = f"https://purge.jsdelivr.net/gh/{owner}/{repo}@main/{docs_dir}/{name}"
+        try:
+            status, text, elapsed, _ = http_get(target, 15)
+            data = json.loads(text)
+            finished = str(data.get("status", "")).lower() == "finished"
+            if status == 200 and finished:
+                ok_n += 1
+                log(f"[缓存已刷新] {name}（{elapsed}ms）")
+            else:
+                log(f"[缓存刷新异常] {name} status={status} resp={text[:120]}")
+        except Exception as exc:
+            log(f"[缓存刷新失败] {name} {type(exc).__name__}: {str(exc)[:80]}")
+    log(f"CDN 缓存刷新完成：{ok_n}/{len(files)}")
+    return 0 if ok_n else 1
+
+
 # ---------------------------------------------------------------- 主流程
 
 def main():
@@ -603,7 +694,55 @@ def main():
             "note": src.get("note", ""),
         })
 
-    log(f"收集到 {len(collected)} 个去重后的配置源，开始并发测活…")
+    # 休眠/复活：休眠源不占常规测活名额；每轮挑休眠最久的若干个复测
+    revive_cfg = check_cfg.get("revive", {})
+    retired = state.setdefault("retired", {})
+    revive_keys = []
+    if revive_cfg.get("enabled", True) and retired:
+        per_run = max(1, int(revive_cfg.get("per_run", 3)))
+        max_wait = int(revive_cfg.get("max_wait_hours", 720))
+        # last_check 越旧越优先复测
+        ordered_retired = sorted(
+            retired.items(),
+            key=lambda kv: (kv[1].get("last_check") or kv[1].get("retired_at") or ""),
+        )
+        # 休眠超时（默认30天）的强制复查，不受名额限制
+        forced = []
+        for k, e in ordered_retired:
+            stamp = e.get("last_check") or e.get("retired_at") or ""
+            try:
+                age_h = (dt.datetime.now(dt.timezone(dt.timedelta(hours=8)))
+                         - dt.datetime.fromisoformat(stamp)).total_seconds() / 3600
+            except Exception:
+                age_h = 0
+            if age_h >= max_wait:
+                forced.append(k)
+        chosen = forced[:]
+        for k, _ in ordered_retired:
+            if len(chosen) >= max(per_run, len(forced)):
+                break
+            if k not in chosen:
+                chosen.append(k)
+        revive_keys = chosen
+
+    # 已休眠且本轮未轮到复测的源，从常规测活列表剔除
+    collected = [x for x in collected if x["canonical"] not in retired or x["canonical"] in revive_keys]
+    # 休眠源复测项（即使已被用户从 sources 移除，仍给复活机会）
+    for key in revive_keys:
+        if any(x["canonical"] == key for x in collected):
+            continue
+        rec = retired[key]
+        collected.append({
+            "name": rec.get("name") or host_of(rec.get("origin", "")),
+            "origin": rec.get("origin", ""),
+            "canonical": key,
+            "note": rec.get("note", ""),
+            "revive_probe": True,
+        })
+    if revive_keys:
+        log(f"复活复测：本轮复查 {len(revive_keys)} 个休眠源（休眠池共 {len(retired)} 个）")
+
+    log(f"收集到 {len(collected)} 个待测配置源，开始并发测活…")
     workers = max(1, min(32, int(check_cfg.get("workers", 10))))
     results = []
     with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
@@ -628,4 +767,8 @@ def main():
 
 
 if __name__ == "__main__":
+    # --purge 供 workflow 在 git push 之后单独调用；本地日常运行走 main()
+    if "--purge" in sys.argv:
+        cfg = load_json(CONFIG_PATH)
+        sys.exit(purge_cdn(cfg))
     sys.exit(main())

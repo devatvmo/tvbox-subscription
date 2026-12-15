@@ -74,6 +74,10 @@ jobs:
             git push
           fi
 
+      - name: 刷新 CDN 缓存
+        # 必须在 git push 之后：CDN 回源读仓库文件，推早了会缓存到旧内容
+        run: python main.py --purge
+
       - name: 上传 Pages 产物
         uses: actions/upload-pages-artifact@v3
         with:
