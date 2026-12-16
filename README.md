@@ -13,6 +13,7 @@
 | 多仓配置（推荐） | `https://devatvmo.github.io/tvbox-subscription/urls.json` |
 | 单仓配置 | `https://devatvmo.github.io/tvbox-subscription/tvbox.json` |
 | 纯地址列表 | `https://devatvmo.github.io/tvbox-subscription/urls.txt` |
+| 常规苹果CMS 接口（纯影视，跨客户端通用） | `https://devatvmo.github.io/tvbox-subscription/cms.json` |
 | 苹果CMS 接口集合 | `https://devatvmo.github.io/tvbox-subscription/adult_cms.json` |
 
 访问首页可查看并复制全部地址：
@@ -43,8 +44,9 @@ GitHub Actions 按时自动运行并部署到 Pages：
 
 - 每日 00:00（北京时间）：常规订阅聚合。
 - 每月 1 号 11:17（北京时间）：辅助接口采集。
+- 每月 1 号 11:30（北京时间）：常规苹果CMS接口采集。
 
-手动触发：仓库 → Actions → 「订阅源自动更新」→ Run workflow，模式选 `daily`（常规）或 `adult`（辅助采集）。
+手动触发：仓库 → Actions → 「订阅源自动更新」→ Run workflow，模式选 `daily` / `adult` / `cms`。
 
 ## 输出文件
 
@@ -55,6 +57,8 @@ GitHub Actions 按时自动运行并部署到 Pages：
 | `output/tvbox.json` | 单仓配置 |
 | `output/report.md` | 可用性报告 |
 | `output/status.json` | 状态数据 |
+| `output/cms.json` | 常规苹果CMS接口集合 |
+| `output/adult_cms.json` | 苹果CMS接口集合 |
 
 `docs/` 为 Pages 发布目录，由脚本自动生成，无需手动修改。
 
@@ -75,6 +79,7 @@ python main.py
 - `accelerate`：加速前缀、备用前缀及适用域名。
 - `check`：超时、并发数、响应体最小字节、失效阈值、休眠复查（`revive`）。
 - `pages.cdn_purge`：每轮推送后主动清除 CDN 缓存，避免盒子拉到旧数据。
+- `cms`：常规苹果CMS采集的种子入口、搜索词、上限等参数。
 - `adult`：辅助采集的种子入口、搜索词、上限等参数。
 - `health_state.json` 由脚本自动维护，一般无需修改。
 
@@ -84,11 +89,13 @@ python main.py
 .
 ├── config.json                    # 源清单、筛选规则、运行参数
 ├── main.py                        # 主聚合脚本
+├── cms_collect.py                 # 常规苹果CMS采集脚本
 ├── adult_collect.py               # 辅助采集脚本
 ├── health_state.json              # 运行状态（自动生成）
 ├── output/                        # 生成结果（自动更新）
 │   ├── urls.json / urls.txt / tvbox.json
 │   ├── report.md / status.json
+│   ├── cms.json / cms_report.md / cms_status.json
 │   └── adult_cms.json / adult_report.md / adult_status.json
 ├── docs/                          # Pages 发布目录（自动生成）
 │   ├── index.html
