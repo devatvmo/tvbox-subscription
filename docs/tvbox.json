@@ -1971,37 +1971,13 @@
     },
     {
       "key": "DouBan",
-      "name": "免费分享",
+      "name": "🧿²⁰²⁶主页┃推荐",
       "type": 3,
       "api": "csp_DouDouGuard",
       "indexs": 1,
       "searchable": 0,
       "quickSearch": 0,
       "changeable": 0
-    },
-    {
-      "key": "push_agent",
-      "name": "手机┃推送",
-      "type": 3,
-      "api": "csp_AweSomeGuard",
-      "searchable": 0,
-      "filterable": 0,
-      "changeable": 0,
-      "ext": {
-        "sp": "Push"
-      },
-      "timeout": 25
-    },
-    {
-      "key": "dbokutv_key",
-      "name": "🐼｜独播库",
-      "type": 3,
-      "api": "https://files.catbox.moe/gd1tos.js",
-      "style": {
-        "type": "rect",
-        "ratio": 1.33
-      },
-      "changeable": 1
     },
     {
       "key": "电影天堂",
@@ -2256,8 +2232,8 @@
       "key": "AQY",
       "name": "爱奇艺",
       "type": 3,
-      "api": "https://szyyds.cn/js/6F02.js",
-      "ext": "https://szyyds.cn/js/3c16.js"
+      "api": "./lib/6F02.js",
+      "ext": "./lib/3c16.js"
     },
     {
       "key": "玩偶",
@@ -2276,7 +2252,7 @@
       "key": "huban",
       "name": "弹幕|小窗",
       "type": 3,
-      "jar": "https://gitee.com/zj521jj/little-tiger-spot/raw/master/jar/HubanTC.jar",
+      "jar": "./lib/HubanTC.jar",
       "api": "csp_Huban"
     },
     {
@@ -2449,11 +2425,35 @@
       }
     },
     {
+      "key": "push_agent",
+      "name": "手机┃推送",
+      "type": 3,
+      "api": "csp_AweSomeGuard",
+      "searchable": 0,
+      "filterable": 0,
+      "changeable": 0,
+      "ext": {
+        "sp": "Push"
+      },
+      "timeout": 25
+    },
+    {
+      "key": "dbokutv_key",
+      "name": "🐼｜独播库",
+      "type": 3,
+      "api": "https://files.catbox.moe/gd1tos.js",
+      "style": {
+        "type": "rect",
+        "ratio": 1.33
+      },
+      "changeable": 1
+    },
+    {
       "key": "AQY",
       "name": "爱奇艺",
       "type": 3,
-      "api": "./lib/6F02.js",
-      "ext": "./lib/3c16.js"
+      "api": "https://szyyds.cn/js/6F02.js",
+      "ext": "https://szyyds.cn/js/3c16.js"
     }
   ]
 }
