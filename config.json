@@ -42,13 +42,13 @@
     "_说明": "timeout 单请求超时；workers 并发数；min_bytes 小于此大小视为无效；连续失败 N 次降级垫底并标记失效但不删除"
   },
   "filter": {
-    "exclude_keywords": ["少儿", "儿童", "虎牙", "斗鱼", "教育", "音乐", "体育", "看球", "哔哩哔哩", "b站", "bilibili", "电台", "舞曲", "戏曲", "听书", "儿歌", "跳舞", "小学", "中学", "预告片", "课堂", "有声", "壁纸", "ktv", "音悦"],
+    "exclude_keywords": ["少儿", "儿童", "虎牙", "斗鱼", "教育", "音乐", "体育", "看球", "哔哩哔哩", "b站", "bilibili", "电台", "舞曲", "戏曲", "听书", "儿歌", "跳舞", "小学", "中学", "预告片", "课堂", "有声", "壁纸", "ktv", "音悦", "酷狗", "kugou", "youtube", "油管"],
     "netdisk_search": {
       "enabled": true,
       "keep_brands": ["百度", "阿里", "夸克", "移动", "uc"],
       "detect_keywords": ["网盘", "云盘", "盘搜", "云搜", "盘", "pikpak", "alist", "115", "迅雷", "天翼", "磁力", "p2p", "秒搜"],
       "third_party_spider_apis": ["csp_TGYunPanLocal", "csp_QuarkShare", "csp_UCShare", "csp_Gitcafe", "csp_XiaoZhiTiao", "csp_Dovx", "csp_Zhaozy", "csp_PanSou", "csp_UpYun", "csp_Funletu", "csp_QuarkPanso"],
-      "_说明": "命中 detect_keywords 的视为网盘/网盘搜索类；必须同时含 keep_brands 之一才保留，其余自动过滤。third_party_spider_apis 精确按 api 剔除功能重复、易失效的第三方网盘搜索爬虫；官方内置蜘蛛(csp_PanBaidu/PanAli/PanQuark/PanUC)及豆瓣、弹幕、Youtube 等其他功能不受影响。"
+      "_说明": "命中 detect_keywords 的视为网盘/网盘搜索类；必须同时含 keep_brands 之一才保留，其余自动过滤。third_party_spider_apis 精确按 api 剔除功能重复、易失效的第三方网盘搜索爬虫；官方内置蜘蛛(csp_PanBaidu/PanAli/PanQuark/PanUC)及豆瓣、弹幕等其他功能不受影响（酷狗、Youtube 已由 exclude_keywords 单独过滤）。"
     },
     "_说明": "站点名称、标识或地址含 exclude_keywords 任意关键词的会被过滤。想恢复某类就删掉对应词；成人内容不在过滤范围，由用户自行决定。"
   },
