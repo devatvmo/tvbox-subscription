@@ -242,9 +242,15 @@ def is_cms_site(site):
 
 
 def netdisk_blocked(site, nd_cfg):
-    """网盘/网盘搜索类站点白名单：命中 detect 关键词但不含任一 keep 品牌则过滤。"""
+    """网盘/网盘搜索类站点白名单：命中 detect 关键词但不含任一 keep 品牌则过滤。
+    另：third_party_spider_apis 中的第三方网盘搜索爬虫按 api 精确剔除，
+    不影响官方内置蜘蛛及豆瓣/弹幕/Youtube 等其他功能站点。"""
     if not nd_cfg or not nd_cfg.get("enabled", True):
         return False
+    api = str(site.get("api", "") or "").strip()
+    black = {str(x).strip().lower() for x in nd_cfg.get("third_party_spider_apis", [])}
+    if black and api.lower() in black:
+        return True
     name = str(site.get("name", "") or "")
     key = str(site.get("key", "") or "")
     haystack = f"{name} {key}".lower()
