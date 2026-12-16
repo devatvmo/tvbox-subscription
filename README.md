@@ -15,6 +15,7 @@
 | 纯地址列表 | `https://devatvmo.github.io/tvbox-subscription/urls.txt` |
 | 常规苹果CMS 接口（纯影视，跨客户端通用） | `https://devatvmo.github.io/tvbox-subscription/cms.json` |
 | 苹果CMS 接口集合 | `https://devatvmo.github.io/tvbox-subscription/adult_cms.json` |
+| MoonTV 静态配置（手机端导出的完整单仓） | `https://devatvmo.github.io/tvbox-subscription/moontv.json` |
 
 访问首页可查看并复制全部地址：
 
