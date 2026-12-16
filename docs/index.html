@@ -21,7 +21,7 @@ button{cursor:pointer;border:1px solid #d4d4d8;background:#fff;border-radius:6px
 </head>
 <body>
 <h1>TVBox / 影视仓 订阅源</h1>
-<p class="meta">自动生成时间：2026-12-16T12:12:46+08:00 ｜ 可用线路 16/18 ｜ 合并站点 219 个</p>
+<p class="meta">自动生成时间：2026-12-16T15:31:52+08:00 ｜ 可用线路 16/18 ｜ 合并站点 219 个</p>
 <p>复制下面地址，填进 TVBox / 影视仓的「配置地址」。多仓客户端优先用第 1 条。</p>
 
 <div class="card">
@@ -47,7 +47,13 @@ button{cursor:pointer;border:1px solid #d4d4d8;background:#fff;border-radius:6px
 
 <h2>苹果CMS 接口集合（每月自动更新）</h2>
 <div class="card">
-<span class="label">单仓（adult_cms.json，仅苹果CMS接口）</span>
+<span class="label">常规影视 · 单仓（cms.json）</span>
+<span class="val" id="a5">https://devatvmo.github.io/tvbox-subscription/cms.json</span>
+<button onclick="cp('a5')">复制</button>
+</div>
+<details class="cdn"><summary>国内备用地址（github.io 打不开时用，常规CMS）</summary><div><span class="tag">1</span><span class="val" id="ccms.json_0">https://cdn.jsdmirror.com/gh/devatvmo/tvbox-subscription@main/docs/cms.json</span><button onclick="cp('ccms.json_0')">复制</button></div><div><span class="tag">2</span><span class="val" id="ccms.json_1">https://fastly.jsdelivr.net/gh/devatvmo/tvbox-subscription@main/docs/cms.json</span><button onclick="cp('ccms.json_1')">复制</button></div><div><span class="tag">3</span><span class="val" id="ccms.json_2">https://jsdelivr.b-cdn.net/gh/devatvmo/tvbox-subscription@main/docs/cms.json</span><button onclick="cp('ccms.json_2')">复制</button></div></details>
+<div class="card">
+<span class="label">单仓（adult_cms.json）</span>
 <span class="val" id="a4">https://devatvmo.github.io/tvbox-subscription/adult_cms.json</span>
 <button onclick="cp('a4')">复制</button>
 </div>
@@ -57,7 +63,8 @@ button{cursor:pointer;border:1px solid #d4d4d8;background:#fff;border-radius:6px
 <ul>
 <li><a href="report.md">可用性报告</a></li>
 <li><a href="status.json">状态数据</a></li>
-<li><a href="adult_report.md">成人采集报告</a></li>
+<li><a href="cms_report.md">采集报告</a></li>
+<li><a href="adult_report.md">采集报告（adult）</a></li>
 </ul>
 <p class="meta">本页由 GitHub Actions 每日自动更新。仅聚合公开分享的链接，不托管任何内容。</p>
 
