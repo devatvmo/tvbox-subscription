@@ -101,6 +101,57 @@
     ],
     "_说明": "每月1号 UTC 03:17（北京时间11:17，GitHub 低峰）由 Actions 自动跑：种子入口+GitHub 代码搜索发现配置→递归展开多仓→只保留苹果CMS接口(type0/1 且 API 符合 CMS 特征)→套用与主订阅相同的过滤规则→测活去重→按耗时取前 max_sites 个，输出 adult_cms.json 并发布。输出为单个 adult_cms.json（单仓 sites 数组），上限 500 个接口。加速前缀只用于 GitHub/GitLab 域名的配置入口抓取，苹果CMS接口本身是普通网站域名，不加前缀（加了反而打不开）。需要 GITHUB_TOKEN 才能用代码搜索；无 token 时仅用种子列表。"
   },
+  "cms": {
+    "enabled": true,
+    "max_sites": 500,
+    "timeout_seconds": 9,
+    "workers": 16,
+    "max_seed_configs": 200,
+    "max_expand": 1000,
+    "expand_depth": 4,
+    "only_cms": true,
+    "seeds": [
+      "https://raw.githubusercontent.com/liu673cn/box/main/m.json",
+      "https://raw.githubusercontent.com/cyao2q/files/main/m.json",
+      "https://raw.githubusercontent.com/cyao2q/files/main/ok.json",
+      "https://raw.githubusercontent.com/cyao2q/files/main/xs.json",
+      "https://raw.githubusercontent.com/2hacc/Video/main/zy.json",
+      "https://raw.githubusercontent.com/FreeDTV/FreeD/main/box.json",
+      "https://raw.githubusercontent.com/hebijunge/tvbox-config/main/raw/vod/zy.json",
+      "https://raw.githubusercontent.com/hebijunge/tvbox-config/main/raw/vod/uz-all.json",
+      "https://raw.githubusercontent.com/hebijunge/tvbox-config/main/raw/vod/uz-vod.json",
+      "https://raw.githubusercontent.com/fangkuia/XPTV/main/all.json",
+      "https://raw.githubusercontent.com/wlcmc1972/tvbox/main/zy.json",
+      "https://raw.githubusercontent.com/s14685/tv/main/zy.json",
+      "https://raw.githubusercontent.com/yjh800307/yjh800307.github.io/main/zy.json",
+      "https://raw.githubusercontent.com/kcjsd/TVBOXZY/main/app.json",
+      "https://raw.githubusercontent.com/wxz52155/TVBOXZY3/main/app.json",
+      "https://raw.githubusercontent.com/kdxy2233/box-1/main/app.json",
+      "https://raw.githubusercontent.com/jessic01/box1/main/app.json",
+      "https://raw.githubusercontent.com/YuanHsing/freed/main/TVBox/meowcf.json",
+      "https://raw.githubusercontent.com/qist/tvbox/main/jsm.json",
+      "https://raw.githubusercontent.com/cluntop/tvbox/main/jsm.json",
+      "https://raw.githubusercontent.com/guot55/yg/main/jsm.json",
+      "https://raw.githubusercontent.com/alantang1977/pg/main/jsm.json",
+      "https://raw.githubusercontent.com/iuse63/more/main/wzzy.json",
+      "https://raw.githubusercontent.com/dlgt7/TVbox-interface/main/jj.json",
+      "https://raw.githubusercontent.com/1771245847/TvBox/main/catbox.json",
+      "https://raw.githubusercontent.com/gxnas/TvBox/main/9kg.json",
+      "https://raw.githubusercontent.com/wuqi0430/TVBox_code_tvbox-_tvbox-/main/site.json",
+      "https://raw.githubusercontent.com/hd9211/Tvbox1/main/zy.json",
+      "https://raw.githubusercontent.com/xiongjian83/TvBox/main/ZY.json"
+    ],
+    "github_queries": [
+      "filename:zy.json extension:json sites",
+      "filename:vod.json extension:json",
+      "filename:app.json extension:json tvbox",
+      "filename:jsm.json extension:json",
+      "\"api.php/provide/vod\" extension:json sites",
+      "filename:meowcf.json extension:json",
+      "filename:box.json extension:json tvbox"
+    ],
+    "_说明": "常规影视苹果CMS接口采集：与成人采集同一套流水线，但种子与搜索词只针对常规影视配置。递归展开多仓→只保留苹果CMS接口→套用 exclude_keywords 与网盘白名单→测活去重→按耗时取前 max_sites 个，输出 cms.json（单仓 sites 数组）。每月1号低峰由 Actions 自动跑，也可以手动触发 cms 模式。加速前缀只用于抓取 GitHub/GitLab 配置入口，CMS 接口本身不加前缀。"
+  },
   "pages": {
     "owner": "devatvmo",
     "repo": "tvbox-subscription",
@@ -111,7 +162,7 @@
     ],
     "cdn_purge": {
       "enabled": true,
-      "files": ["index.html", "urls.json", "urls.txt", "tvbox.json", "adult_cms.json", "status.json", "adult_status.json", "report.md"],
+      "files": ["index.html", "urls.json", "urls.txt", "tvbox.json", "adult_cms.json", "cms.json", "status.json", "adult_status.json", "cms_status.json", "report.md"],
       "_说明": "每轮推送后主动清除 CDN 缓存，让盒子尽快拿到最新订阅文件，避免 CDN 缓存滞后。设 enabled=false 关闭。"
     },
     "_说明": "cdn_prefixes 为 github.io 不通时的备用链路：CDN 直接读仓库 docs/ 文件，盒子无需访问 github.io。首页会自动列出备用地址。可按需增删镜像。"
