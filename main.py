@@ -530,9 +530,10 @@ def publish_pages(cfg, summary):
     docs_dir = os.path.join(BASE_DIR, out_cfg.get("pages_dir", "docs"))
     os.makedirs(docs_dir, exist_ok=True)
 
-    # 同步订阅文件到 docs/（含成人采集产物，若已生成）
+    # 同步订阅文件到 docs/（含采集产物，若已生成）
     for name in ["urls.json", "urls.txt", "tvbox.json", "report.md", "status.json",
-                 "adult_cms.json", "adult_report.md", "adult_status.json"]:
+                 "adult_cms.json", "adult_report.md", "adult_status.json",
+                 "cms.json", "cms_report.md", "cms_status.json"]:
         src = os.path.join(src_dir, name)
         if os.path.exists(src):
             with open(src, "r", encoding="utf-8") as f:
@@ -609,7 +610,13 @@ button{{cursor:pointer;border:1px solid #d4d4d8;background:#fff;border-radius:6p
 
 <h2>苹果CMS 接口集合（每月自动更新）</h2>
 <div class="card">
-<span class="label">单仓（adult_cms.json，仅苹果CMS接口）</span>
+<span class="label">常规影视 · 单仓（cms.json）</span>
+<span class="val" id="a5">{addr('cms.json')}</span>
+<button onclick="cp('a5')">复制</button>
+</div>
+{cdn_card('cms.json', '常规CMS')}
+<div class="card">
+<span class="label">单仓（adult_cms.json）</span>
 <span class="val" id="a4">{addr('adult_cms.json')}</span>
 <button onclick="cp('a4')">复制</button>
 </div>
@@ -619,7 +626,8 @@ button{{cursor:pointer;border:1px solid #d4d4d8;background:#fff;border-radius:6p
 <ul>
 <li><a href="report.md">可用性报告</a></li>
 <li><a href="status.json">状态数据</a></li>
-<li><a href="adult_report.md">成人采集报告</a></li>
+<li><a href="cms_report.md">采集报告</a></li>
+<li><a href="adult_report.md">采集报告（adult）</a></li>
 </ul>
 <p class="meta">本页由 GitHub Actions 每日自动更新。仅聚合公开分享的链接，不托管任何内容。</p>
 
