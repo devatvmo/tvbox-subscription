@@ -622,6 +622,14 @@ button{{cursor:pointer;border:1px solid #d4d4d8;background:#fff;border-radius:6p
 </div>
 {cdn_card('adult_cms.json', '苹果CMS')}
 
+<h2>MoonTV 静态配置（手机端导出的完整配置）</h2>
+<div class="card">
+<span class="label">完整单仓（moontv.json）</span>
+<span class="val" id="a6">{addr('moontv.json')}</span>
+<button onclick="cp('a6')">复制</button>
+</div>
+{cdn_card('moontv.json', 'MoonTV')}
+
 <h2>其他</h2>
 <ul>
 <li><a href="report.md">可用性报告</a></li>
