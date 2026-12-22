@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T08:21:55+08:00",
+  "generated_at": "2026-12-22T08:37:53+08:00",
   "total": 18,
   "alive": 16,
   "dead": 2,
@@ -37,9 +37,11 @@
     "youtube",
     "油管"
   ],
-  "retired_count": 2,
+  "retired_count": 3,
   "revived_this_run": [],
-  "newly_retired": [],
+  "newly_retired": [
+    "真心 FongMi"
+  ],
   "revive_enabled": true,
   "preferred_prefix": "https://gh-proxy.com/",
   "prefix_wins": {
@@ -51,23 +53,39 @@
       "name": "OK影视",
       "url": "https://cdn.jsdelivr.net/gh/2hacc/TVBox@main/oktv.json",
       "ok": true,
-      "latency_ms": 34,
+      "latency_ms": 33,
       "kind": "sites",
+      "error": ""
+    },
+    {
+      "name": "小盒子单仓",
+      "url": "http://xhztv.top/xhz/",
+      "ok": true,
+      "latency_ms": 70,
+      "kind": "unknown",
       "error": ""
     },
     {
       "name": "高天流云",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/js.json",
       "ok": true,
-      "latency_ms": 86,
+      "latency_ms": 82,
       "kind": "sites",
+      "error": ""
+    },
+    {
+      "name": "小盒子多仓",
+      "url": "http://xhztv.top/dc",
+      "ok": true,
+      "latency_ms": 98,
+      "kind": "multi",
       "error": ""
     },
     {
       "name": "XYQTVBox",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQTVBox.json",
       "ok": true,
-      "latency_ms": 63,
+      "latency_ms": 72,
       "kind": "unknown",
       "error": ""
     },
@@ -75,31 +93,7 @@
       "name": "道长",
       "url": "https://gh.llkk.cc/https://gitlab.com/duomv/dzhipy/-/raw/main/index.json",
       "ok": true,
-      "latency_ms": 77,
-      "kind": "unknown",
-      "error": ""
-    },
-    {
-      "name": "小盒子单仓",
-      "url": "http://xhztv.top/xhz/",
-      "ok": true,
-      "latency_ms": 131,
-      "kind": "unknown",
-      "error": ""
-    },
-    {
-      "name": "小盒子多仓",
-      "url": "http://xhztv.top/dc",
-      "ok": true,
-      "latency_ms": 147,
-      "kind": "multi",
-      "error": ""
-    },
-    {
-      "name": "无邪多仓",
-      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/wxrjck/-YSC-/refs/heads/main/wx.json",
-      "ok": true,
-      "latency_ms": 128,
+      "latency_ms": 91,
       "kind": "unknown",
       "error": ""
     },
@@ -107,7 +101,23 @@
       "name": "Tomorrow 单仓",
       "url": "https://gh-proxy.com/https://raw.githubusercontent.com/tushen6/Tomorrow/master/tvbox.json",
       "ok": true,
-      "latency_ms": 178,
+      "latency_ms": 165,
+      "kind": "sites",
+      "error": ""
+    },
+    {
+      "name": "无邪多仓",
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/wxrjck/-YSC-/refs/heads/main/wx.json",
+      "ok": true,
+      "latency_ms": 212,
+      "kind": "unknown",
+      "error": ""
+    },
+    {
+      "name": "肥猫",
+      "url": "http://xn--z7x900a.net/",
+      "ok": true,
+      "latency_ms": 326,
       "kind": "sites",
       "error": ""
     },
@@ -115,7 +125,7 @@
       "name": "老刘备",
       "url": "https://raw.liucn.cc/box/m.json",
       "ok": true,
-      "latency_ms": 255,
+      "latency_ms": 329,
       "kind": "unknown",
       "error": ""
     },
@@ -123,7 +133,7 @@
       "name": "拾光多仓",
       "url": "http://xmbjm.fh4u.org/dc.txt",
       "ok": true,
-      "latency_ms": 412,
+      "latency_ms": 358,
       "kind": "multi",
       "error": ""
     },
@@ -131,7 +141,7 @@
       "name": "饭太硬",
       "url": "http://www.xn--sss604efuw.net/tv",
       "ok": true,
-      "latency_ms": 449,
+      "latency_ms": 457,
       "kind": "unknown",
       "error": ""
     },
@@ -139,7 +149,7 @@
       "name": "王二小",
       "url": "https://9280.kstore.vip/newwex.json",
       "ok": true,
-      "latency_ms": 541,
+      "latency_ms": 554,
       "kind": "sites",
       "error": ""
     },
@@ -147,15 +157,7 @@
       "name": "无名 fish",
       "url": "https://6800.kstore.vip/fish.json",
       "ok": true,
-      "latency_ms": 569,
-      "kind": "sites",
-      "error": ""
-    },
-    {
-      "name": "小马",
-      "url": "https://szyyds.cn/tv/x.json",
-      "ok": true,
-      "latency_ms": 932,
+      "latency_ms": 600,
       "kind": "sites",
       "error": ""
     },
@@ -163,15 +165,15 @@
       "name": "jinenge",
       "url": "https://jinenge.us.kg/app/tvbox/tvbox.json",
       "ok": true,
-      "latency_ms": 1036,
+      "latency_ms": 983,
       "kind": "sites",
       "error": ""
     },
     {
-      "name": "肥猫",
-      "url": "http://xn--z7x900a.net/",
+      "name": "小马",
+      "url": "https://szyyds.cn/tv/x.json",
       "ok": true,
-      "latency_ms": 4725,
+      "latency_ms": 1219,
       "kind": "sites",
       "error": ""
     },
