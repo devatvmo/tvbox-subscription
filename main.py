@@ -640,7 +640,7 @@ button{{cursor:pointer;border:1px solid #d4d4d8;background:#fff;border-radius:6p
 </div>
 {cdn_card('moontv.json', 'MoonTV')}
 
-<h2>IPv6 直播源（仅 IPv6，按央视 / 卫视 / 地方台分类）</h2>
+<h2>IPv6 直播源（仅 IPv6，按央视 / 卫视 / 地方台 / 其他分类）</h2>
 <div class="card">
 <span class="label">IPv6 汇总列表（ipv6.m3u）</span>
 <span class="val" id="a7">{addr('ipv6.m3u')}</span>
