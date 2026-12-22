@@ -3,118 +3,118 @@
   "items": {
     "http://xn--z7x900a.net/": {
       "fails": 0,
-      "ok_count": 20,
-      "last_ok": "2026-12-22T06:47:02+08:00",
-      "last_ms": 416,
+      "ok_count": 21,
+      "last_ok": "2026-12-22T08:21:55+08:00",
+      "last_ms": 4725,
       "name": "肥猫"
     },
     "https://szyyds.cn/tv/x.json": {
       "fails": 0,
-      "ok_count": 23,
-      "last_ok": "2026-12-22T06:47:02+08:00",
-      "last_ms": 948,
+      "ok_count": 24,
+      "last_ok": "2026-12-22T08:21:55+08:00",
+      "last_ms": 932,
       "name": "小马"
     },
     "http://www.xn--sss604efuw.net/tv": {
       "fails": 0,
-      "ok_count": 22,
-      "last_ok": "2026-12-22T06:47:02+08:00",
-      "last_ms": 455,
+      "ok_count": 23,
+      "last_ok": "2026-12-22T08:21:55+08:00",
+      "last_ms": 449,
       "name": "饭太硬"
     },
     "https://9280.kstore.vip/newwex.json": {
       "fails": 0,
-      "ok_count": 23,
-      "last_ok": "2026-12-22T06:47:02+08:00",
-      "last_ms": 543,
+      "ok_count": 24,
+      "last_ok": "2026-12-22T08:21:55+08:00",
+      "last_ms": 541,
       "name": "王二小"
     },
     "http://xmbjm.fh4u.org/dc.txt": {
       "fails": 0,
-      "ok_count": 23,
-      "last_ok": "2026-12-22T06:47:02+08:00",
-      "last_ms": 317,
+      "ok_count": 24,
+      "last_ok": "2026-12-22T08:21:55+08:00",
+      "last_ms": 412,
       "name": "拾光多仓"
     },
     "https://6800.kstore.vip/fish.json": {
       "fails": 0,
-      "ok_count": 23,
-      "last_ok": "2026-12-22T06:47:02+08:00",
-      "last_ms": 555,
+      "ok_count": 24,
+      "last_ok": "2026-12-22T08:21:55+08:00",
+      "last_ms": 569,
       "name": "无名 fish"
     },
     "http://xhztv.top/xhz": {
       "fails": 0,
-      "ok_count": 22,
-      "last_ok": "2026-12-22T06:47:02+08:00",
-      "last_ms": 172,
+      "ok_count": 23,
+      "last_ok": "2026-12-22T08:21:55+08:00",
+      "last_ms": 131,
       "name": "小盒子单仓"
     },
     "http://xhztv.top/dc": {
       "fails": 0,
-      "ok_count": 22,
-      "last_ok": "2026-12-22T06:47:02+08:00",
-      "last_ms": 199,
+      "ok_count": 23,
+      "last_ok": "2026-12-22T08:21:55+08:00",
+      "last_ms": 147,
       "name": "小盒子多仓"
     },
     "https://raw.githubusercontent.com/gaotianliuyun/gao/master/js.json": {
       "fails": 0,
-      "ok_count": 23,
-      "last_ok": "2026-12-22T06:47:02+08:00",
-      "last_ms": 160,
+      "ok_count": 24,
+      "last_ok": "2026-12-22T08:21:55+08:00",
+      "last_ms": 86,
       "name": "高天流云"
     },
     "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQTVBox.json": {
       "fails": 0,
-      "ok_count": 23,
-      "last_ok": "2026-12-22T06:47:02+08:00",
-      "last_ms": 75,
+      "ok_count": 24,
+      "last_ok": "2026-12-22T08:21:55+08:00",
+      "last_ms": 63,
       "name": "XYQTVBox"
     },
     "https://raw.githubusercontent.com/wxrjck/-YSC-/refs/heads/main/wx.json": {
       "fails": 0,
-      "ok_count": 23,
-      "last_ok": "2026-12-22T06:47:02+08:00",
-      "last_ms": 212,
+      "ok_count": 24,
+      "last_ok": "2026-12-22T08:21:55+08:00",
+      "last_ms": 128,
       "name": "无邪多仓"
     },
     "https://raw.githubusercontent.com/tushen6/Tomorrow/master/tvbox.json": {
       "fails": 0,
-      "ok_count": 23,
-      "last_ok": "2026-12-22T06:47:02+08:00",
-      "last_ms": 143,
+      "ok_count": 24,
+      "last_ok": "2026-12-22T08:21:55+08:00",
+      "last_ms": 178,
       "name": "Tomorrow 单仓"
     },
     "https://cdn.jsdelivr.net/gh/2hacc/TVBox@main/oktv.json": {
       "fails": 0,
-      "ok_count": 14,
-      "last_ok": "2026-12-22T06:47:02+08:00",
-      "last_ms": 44,
+      "ok_count": 15,
+      "last_ok": "2026-12-22T08:21:55+08:00",
+      "last_ms": 34,
       "name": "OK影视"
     },
     "https://raw.liucn.cc/box/m.json": {
       "fails": 0,
-      "ok_count": 23,
-      "last_ok": "2026-12-22T06:47:02+08:00",
-      "last_ms": 340,
+      "ok_count": 24,
+      "last_ok": "2026-12-22T08:21:55+08:00",
+      "last_ms": 255,
       "name": "老刘备"
     },
     "https://jinenge.us.kg/app/tvbox/tvbox.json": {
       "fails": 0,
-      "ok_count": 23,
-      "last_ok": "2026-12-22T06:47:02+08:00",
-      "last_ms": 977,
+      "ok_count": 24,
+      "last_ok": "2026-12-22T08:21:55+08:00",
+      "last_ms": 1036,
       "name": "jinenge"
     },
     "https://tvbox.catvod.com/FongMi.json": {
-      "fails": 1,
+      "fails": 2,
       "ok_count": 21,
       "last_ok": "2026-12-21T03:40:44+08:00",
       "last_ms": 644,
       "name": "真心 FongMi"
     },
     "http://fmys.top/fmys.json": {
-      "fails": 11,
+      "fails": 12,
       "ok_count": 0,
       "last_ok": "",
       "last_ms": 0,
@@ -122,9 +122,9 @@
     },
     "https://gitlab.com/duomv/dzhipy/-/raw/main/index.json": {
       "fails": 0,
-      "ok_count": 4,
-      "last_ok": "2026-12-22T06:47:02+08:00",
-      "last_ms": 92,
+      "ok_count": 5,
+      "last_ok": "2026-12-22T08:21:55+08:00",
+      "last_ms": 77,
       "name": "道长"
     }
   },

@@ -2,81 +2,81 @@
   {
     "name": "OK影视",
     "url": "https://cdn.jsdelivr.net/gh/2hacc/TVBox@main/oktv.json",
-    "comment": "44ms | sites"
-  },
-  {
-    "name": "XYQTVBox",
-    "url": "https://gh-proxy.com/https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQTVBox.json",
-    "comment": "75ms | unknown"
-  },
-  {
-    "name": "道长",
-    "url": "https://gh.llkk.cc/https://gitlab.com/duomv/dzhipy/-/raw/main/index.json",
-    "comment": "92ms | unknown"
+    "comment": "34ms | sites"
   },
   {
     "name": "高天流云",
     "url": "https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/js.json",
-    "comment": "160ms | sites"
+    "comment": "86ms | sites"
+  },
+  {
+    "name": "XYQTVBox",
+    "url": "https://gh-proxy.com/https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQTVBox.json",
+    "comment": "63ms | unknown"
+  },
+  {
+    "name": "道长",
+    "url": "https://gh.llkk.cc/https://gitlab.com/duomv/dzhipy/-/raw/main/index.json",
+    "comment": "77ms | unknown"
   },
   {
     "name": "小盒子单仓",
     "url": "http://xhztv.top/xhz/",
-    "comment": "172ms | unknown"
+    "comment": "131ms | unknown"
   },
   {
     "name": "小盒子多仓",
     "url": "http://xhztv.top/dc",
-    "comment": "199ms | multi"
-  },
-  {
-    "name": "Tomorrow 单仓",
-    "url": "https://gh-proxy.com/https://raw.githubusercontent.com/tushen6/Tomorrow/master/tvbox.json",
-    "comment": "143ms | sites"
+    "comment": "147ms | multi"
   },
   {
     "name": "无邪多仓",
     "url": "https://gh-proxy.com/https://raw.githubusercontent.com/wxrjck/-YSC-/refs/heads/main/wx.json",
-    "comment": "212ms | unknown"
+    "comment": "128ms | unknown"
   },
   {
-    "name": "拾光多仓",
-    "url": "http://xmbjm.fh4u.org/dc.txt",
-    "comment": "317ms | multi"
+    "name": "Tomorrow 单仓",
+    "url": "https://gh-proxy.com/https://raw.githubusercontent.com/tushen6/Tomorrow/master/tvbox.json",
+    "comment": "178ms | sites"
   },
   {
     "name": "老刘备",
     "url": "https://raw.liucn.cc/box/m.json",
-    "comment": "340ms | unknown"
+    "comment": "255ms | unknown"
   },
   {
-    "name": "肥猫",
-    "url": "http://xn--z7x900a.net/",
-    "comment": "416ms | sites"
+    "name": "拾光多仓",
+    "url": "http://xmbjm.fh4u.org/dc.txt",
+    "comment": "412ms | multi"
   },
   {
     "name": "饭太硬",
     "url": "http://www.xn--sss604efuw.net/tv",
-    "comment": "455ms | unknown"
+    "comment": "449ms | unknown"
   },
   {
     "name": "王二小",
     "url": "https://9280.kstore.vip/newwex.json",
-    "comment": "543ms | sites"
+    "comment": "541ms | sites"
   },
   {
     "name": "无名 fish",
     "url": "https://6800.kstore.vip/fish.json",
-    "comment": "555ms | sites"
+    "comment": "569ms | sites"
   },
   {
     "name": "小马",
     "url": "https://szyyds.cn/tv/x.json",
-    "comment": "948ms | sites"
+    "comment": "932ms | sites"
   },
   {
     "name": "jinenge",
     "url": "https://jinenge.us.kg/app/tvbox/tvbox.json",
-    "comment": "977ms | sites"
+    "comment": "1036ms | sites"
+  },
+  {
+    "name": "肥猫",
+    "url": "http://xn--z7x900a.net/",
+    "comment": "4725ms | sites"
   }
 ]
