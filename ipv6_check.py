@@ -147,7 +147,7 @@ def main():
            f"- 实测可用：{len(ok_entries)} 条",
            f"- 失效/广告：{len(fails)} 条", "",
            "| 分类 | 可用频道 | 可用线路 |", "| --- | ---: | ---: |"]
-    for c in ("央视", "卫视", "地方台"):
+    for c in ("央视", "卫视", "地方台", "其他"):
         rep.append(f"| {c} | {len(cats.get(c, set()))} | {sum(1 for e in ok_entries if e['group'] == c)} |")
     rep += ["", "## 失效原因统计", ""]
     cnt = {}
