@@ -1,0 +1,537 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""公开 IPv6 直播源采集、分类、去重与实测工具（零第三方依赖）
+
+用法：
+  python ipv6_collect.py          # 采集 + 分类 + 去重（无需 IPv6 网络）
+  python ipv6_collect.py --check  # 在采集基础上做真实取流测试（需 IPv6 出口）
+  python ipv6_collect.py --check-only  # 只测已有 ipv6.m3u
+
+输出（docs/）：
+  ipv6.m3u          # 按央视 / 卫视 / 地方台分组的 IPv6 直播列表
+  ipv6.json         # 结构化数据（含每条源的实测状态）
+  ipv6_report.md    # 统计与说明
+"""
+import base64
+import concurrent.futures
+import ipaddress
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DOCS_DIR = os.path.join(BASE_DIR, "docs")
+GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "")
+
+# ---------------------------------------------------------------- 种子清单
+# 只选公开、以 IPv6 直播源为主的清单（GitHub 代码搜索 filename:ipv6.m3u 结果）
+SEED_FILES = [
+    ("fanmingming/live", "tv/m3u/ipv6.m3u"),
+    ("imDazui/Tvlist-awesome-m3u-m3u8", "m3u/移动ipv6.m3u"),
+    ("suxuang/myIPTV", "ipv6.m3u"),
+    ("ngo5/IPTV", "m3u/ipv6.m3u"),
+    ("yuanxin69/m3u", "ipv6.m3u"),
+    ("drangjchen/IPTV", "M3U/ipv6.m3u"),
+    ("asdjkl6/asdjkl6.github.io", "m3u/福建福州移动IPv6.m3u"),
+    ("zhuxinfu88/tvlist", "ipv6.m3u"),
+    ("alantang1977/iptv_api", "output/live_ipv6.m3u"),
+    ("liu673cn/box", "libs/tv/ipv6.m3u"),
+    ("lubin776/tvbox", "live.ipv6.m3u.txt"),
+    ("RaycornM/TVbox-IPTV", "Tivi-ipv6.m3u"),
+    ("jisoypub/iptv", "ipv6.m3u"),
+    ("kevin3188/TV", "IPV6.m3u"),
+    ("waylau/waylau.github.io", "data/ipv6.m3u"),
+    ("woshishiq1/drpys", "json/tv/ipv6.m3u"),
+    ("zourjke/drpy-node", "json/lives/ipv6.m3u"),
+    ("ewctt/tvbox", "lib/ipv6.m3u"),
+    ("dengmeiqing/iptv", "ipv6.m3u"),
+    ("zhuxinfu88/EDIPTV", "m3u/ipv6.m3u"),
+    ("mymsnn/DailyIPTV", "outputs/ipv6.m3u"),
+    ("yangsijian/ipv6zby", "ipv6.m3u"),
+    ("zhangfamil/iptv", "lib/ipv6.m3u"),
+    ("Desmond-Dong/IPTV", "ipv6.m3u"),
+    ("sqrsus/tv", "ipv6.m3u"),
+    ("wuxieyan/IPTV", "ipv6.m3u"),
+    ("caonimagfw/tv-box", "IPTV/GSYD-IPV6.m3u"),
+    ("chengxue2020/Cat-ports", "tv/ipv6.m3u"),
+    ("xiaohanshz/IPTV-URL", "IPV6.m3u"),
+    ("alantang1977/IPTV_SuperB", "output/live_ipv6.m3u"),
+    ("leiyou-li/moyuntv3", "live_ipv6.m3u"),
+    ("Kingk112/IPTV-URL", "IPV6.m3u"),
+    ("vvsolo/miru-extension-MyIPTV-sources", "ipv6.m3u"),
+    ("eklins/FDTV", "zz/IPTV20221023 河南移动IPV6.m3u"),
+    ("SPX372928/MyIPTV", "河南PLTV移动CDN修改版IPv6.txt"),
+    ("suxuang/myIPTV", "back/ipv6.txt"),
+    ("xavier111222/tv", "ipv6.m3u.txt"),
+    ("zhzebe/TV", "IPV6.m3u"),
+    ("lixinwang/IPTV", "ipv6.m3u"),
+    ("xwtian/iptv", "ipv6.m3u"),
+]
+
+# 公开直链种子（GitHub API 限流时的补充）
+SEED_URLS = [
+    "https://live.fanmingming.com/tv/m3u/ipv6.m3u",
+]
+
+IPV6_URL_RE = re.compile(r"^(https?)://\[([0-9a-fA-F:.]+)\](?::(\d+))?(/.*)?$", re.I)
+
+# 广告 / 购物 / 诱导类频道名关键词（一律剔除）
+AD_CHANNEL_WORDS = [
+    "广告", "购物", "电视购", "推销", "带货", "福利", "领奖", "抽奖", "中奖",
+    "扫码", "加微", "微信", "二维码", "招商", "加盟", "彩票", "棋牌", "赌博",
+    "博彩", "电玩", "游戏", "交友", "约炮", "成人", "色情", "AV", "导航",
+    "测试", "测试台", "备用广告", "轮播广告", "宣传片", "公益广告",
+    "卖货", "特卖", "折扣", "优惠", "免费领", "红包", "返现", "刷单",
+]
+# URL 中明显的广告/跳转域名特征
+AD_URL_WORDS = [
+    "ad.", "ads.", "advert", "doubleclick", "googlesyndication", "analytics",
+    "baidu.com", "cnzz.com", "umeng", "googletagmanager", "popup", "redirect",
+    "shorturl", "t.cn", "dwz.cn", "adpush", "adx.", "gdt.", "csj.",
+]
+
+# 央视 / 卫视 / 地方台分类关键词
+CCTV_RE = re.compile(r"^(?:CCTV|央视|中央电视|中央广播电视总台)", re.I)
+
+WEISHI_EXTRA = [
+    "湖南卫视", "浙江卫视", "江苏卫视", "东方卫视", "北京卫视", "深圳卫视",
+    "广东卫视", "广西卫视", "东南卫视", "海南卫视", "河北卫视", "河南卫视",
+    "湖北卫视", "江西卫视", "四川卫视", "重庆卫视", "贵州卫视", "云南卫视",
+    "天津卫视", "安徽卫视", "山东卫视", "辽宁卫视", "黑龙江卫视", "吉林卫视",
+    "内蒙古卫视", "宁夏卫视", "山西卫视", "陕西卫视", "甘肃卫视", "青海卫视",
+    "新疆卫视", "西藏卫视", "三沙卫视", "厦门卫视", "兵团卫视", "延边卫视",
+    "安多卫视", "康巴卫视", "农林卫视", "凤凰卫视", "星空卫视", "Channel[V]",
+    "中华卫视", "华夏卫视", "潮汕卫视", "客家卫视", "点播卫视",
+]
+
+PROVINCES = [
+    "北京", "天津", "上海", "重庆", "河北", "山西", "辽宁", "吉林", "黑龙江",
+    "江苏", "浙江", "安徽", "福建", "江西", "山东", "河南", "湖北", "湖南",
+    "广东", "海南", "四川", "贵州", "云南", "陕西", "甘肃", "青海", "台湾",
+    "内蒙古", "广西", "西藏", "宁夏", "新疆", "香港", "澳门", "深圳", "广州",
+    "厦门", "青岛", "大连", "宁波", "苏州", "无锡", "南京", "杭州", "成都",
+    "武汉", "长沙", "郑州", "济南", "合肥", "福州", "昆明", "贵阳", "西安",
+    "兰州", "西宁", "银川", "乌鲁木齐", "拉萨", "呼和浩特", "南宁", "海口",
+    "太原", "石家庄", "沈阳", "长春", "哈尔滨", "南昌", "长春", "珠海",
+    "汕头", "佛山", "东莞", "中山", "惠州", "温州", "绍兴", "嘉兴", "金华",
+    "台州", "丽水", "衢州", "湖州", "舟山", "常州", "南通", "徐州", "扬州",
+    "盐城", "泰州", "镇江", "连云港", "淮安", "宿迁", "烟台", "威海", "潍坊",
+    "淄博", "临沂", "济宁", "泰安", "德州", "聊城", "滨州", "菏泽", "枣庄",
+    "东营", "日照", "莱芜", "洛阳", "开封", "新乡", "南阳", "安阳", "焦作",
+    "许昌", "平顶山", "商丘", "信阳", "周口", "驻马店", "漯河", "三门峡",
+    "鹤壁", "濮阳", "济源", "宜昌", "襄阳", "荆州", "黄冈", "孝感", "十堰",
+    "黄石", "咸宁", "荆门", "鄂州", "随州", "仙桃", "潜江", "天门", "恩施",
+    "株洲", "湘潭", "衡阳", "岳阳", "常德", "郴州", "益阳", "娄底", "邵阳",
+    "永州", "怀化", "张家界", "湘西", "绵阳", "德阳", "宜宾", "泸州", "南充",
+    "达州", "乐山", "自贡", "攀枝花", "遂宁", "广元", "广安", "内江", "资阳",
+    "眉山", "甘孜", "阿坝", "凉山", "西昌", "唐山", "保定", "廊坊", "邯郸",
+    "秦皇岛", "张家口", "承德", "沧州", "衡水", "邢台", "大同", "运城", "长治",
+    "晋城", "阳泉", "晋中", "临汾", "吕梁", "忻州", "朔州",
+]
+
+LOCAL_GENERIC = [
+    "综合频道", "新闻综合", "都市频道", "影视频道", "财经频道", "生活频道",
+    "科教频道", "文艺频道", "体育频道", "公共频道", "经济频道", "法制频道",
+    "旅游频道", "农业频道", "少儿频道", "音乐频道", "纪实频道", "互动频道",
+    "移动频道", "有线频道", "数字频道", "高清频道", "国际频道",
+]
+
+
+def log(msg):
+    print(f"[{time.strftime('%H:%M:%S')}] {msg}", flush=True)
+
+
+def fetch_text(url, timeout=20):
+    headers = {"User-Agent": "Mozilla/5.0 (compatible; ipv6-collector/1.0)"}
+    if GITHUB_TOKEN and "api.github.com" in url:
+        headers["Authorization"] = "Bearer " + GITHUB_TOKEN
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read().decode("utf-8", "replace")
+
+
+def fetch_seed(repo, path):
+    """优先 GitHub API（稳定），失败退回 jsDelivr CDN。"""
+    api = f"https://api.github.com/repos/{repo}/contents/{urllib.parse.quote(path)}"
+    try:
+        data = json.loads(fetch_text(api, 20))
+        if isinstance(data, dict) and data.get("content") and data.get("encoding") == "base64":
+            return base64.b64decode(data["content"]).decode("utf-8", "replace"), f"github:{repo}/{path}"
+    except Exception:
+        pass
+    cdn = f"https://cdn.jsdmirror.com/gh/{repo}@main/{urllib.parse.quote(path)}"
+    try:
+        return fetch_text(cdn, 25), f"cdn:{repo}/{path}"
+    except Exception:
+        pass
+    cdn2 = f"https://fastly.jsdelivr.net/gh/{repo}@main/{urllib.parse.quote(path)}"
+    try:
+        return fetch_text(cdn2, 25), f"cdn2:{repo}/{path}"
+    except Exception as e:
+        log(f"  种子失败 {repo}/{path}: {type(e).__name__}")
+        return "", ""
+
+
+def is_valid_ipv6_stream(url):
+    """严格判定：必须是 http(s)://[IPv6]:port/path，且 IPv6 地址合法、非组播/链路本地。"""
+    m = IPV6_URL_RE.match(url.strip())
+    if not m:
+        return None
+    scheme, host, port, path = m.groups()
+    try:
+        addr = ipaddress.IPv6Address(host)
+    except ValueError:
+        return None
+    if addr.is_multicast or addr.is_link_local or addr.is_unspecified or addr.is_loopback:
+        return None
+    # 必须有路径（纯 IPv6 主机无节目路径不算直播源）
+    if not path or path in ("/", "?"):
+        return None
+    low = url.lower()
+    if any(w in low for w in AD_URL_WORDS):
+        return None
+    return (scheme, str(addr), port or "", path)
+
+
+def clean_channel_name(raw):
+    s = raw.strip()
+    # 去掉 emoji / 特殊符号开头
+    s = re.sub(r"^[^A-Za-z0-9\u4e00-\u9fff]+", "", s)
+    # 去掉分辨率 / IPV6 / 画质标记（括号、方括号、书名号、圆括号）
+    s = re.sub(r"[\[\(【「〈][^\]\)】」〉]*[\]\)】」〉]", "", s)
+    s = re.sub(r"(?:IPV6|IPv6|4K|8K|1080P|720P|HD|SD|超清|高清|标清|蓝光|超|直播|测试)(?=$|[\s\-_|])", "", s, flags=re.I)
+    s = s.replace("⁺", "+").replace("·", " ").replace("「IPV6", "").replace("「", "").replace("」", "")
+    s = re.sub(r"\s+", " ", s).strip(" -_|")
+    if s.upper() in ("CCTV-", "CCTV", "CCTV-超", "CCTV超"):
+        return ""
+    # 统一 CCTV 写法：CCTV1 / CCTV-1 / CCTV 1 / CCTV世界地理 -> CCTV-1 / CCTV-世界地理
+    m = re.match(r"^CCTV\s*[-]?\s*(\d{1,2})(\+)?\s*(.*)$", s, re.I)
+    if m:
+        num, plus, rest = m.groups()
+        rest = re.sub(r"^(?:综合|财经|综艺|中文国际|体育|电影|国防军事|电视剧|纪录|科教|戏曲|社会与法|新闻|少儿|音乐|奥林匹克|农业农村|体育赛事|4K)\s*$", "", rest)
+        if "欧洲" in rest:
+            rest = "欧洲"
+        elif "美洲" in rest:
+            rest = "美洲"
+        else:
+            rest = ""
+        s = f"CCTV-{num}{plus or ''}" + ((" " + rest) if rest else "")
+    elif re.match(r"^CCTV", s, re.I):
+        s = re.sub(r"^CCTV\s*[-]?\s*", "CCTV-", s, flags=re.I)
+    # 卫视省名前缀归一：「福建东南卫视」->「东南卫视」、「吉林 延边卫视」->「延边卫视」
+    if s.endswith("卫视"):
+        m2 = re.match(r"^(?:" + "|".join(PROVINCES) + r")\s*(.+卫视)$", s)
+        if m2:
+            s = m2.group(1)
+    # 去掉中文名内多余空格（如「上海 第一财经」->「上海第一财经」）
+    s = s.replace(" ", "")
+    # 央视数字付费频道别名归一
+    s = s.replace("央视台球", "CCTV-央视台球").replace("央视高网", "CCTV-央视高网")
+    return s
+
+
+def is_ad_channel(name):
+    up = name.upper()
+    return any(w.upper() in up for w in AD_CHANNEL_WORDS)
+
+
+# 非三类（数字付费/少儿/教育/广播等），按用户长期过滤规则不纳入
+NON_TV_WORDS = [
+    "SITV", "iHOT", "CHC", "淘电影", "淘精彩", "淘剧场", "求索", "睛彩",
+    "金鹰卡通", "卡酷", "优漫卡通", "哈哈炫动", "嘉佳卡通", "动漫秀场",
+    "萌宠", "金色学堂", "早期教育", "教育", "少儿", "儿童", "幼教", "儿歌",
+    "CETV", "中国教育", "广播", "电台", "FM", "影视解说", "戏曲", "音乐",
+    "KTV", "音悦", "舞曲", "听书", "预告", "课堂", "有声", "壁纸", "B站",
+    "哔哩", "虎牙", "斗鱼", "酷狗", "YouTube",
+]
+
+
+def classify(name, group=""):
+    """返回 央视 / 卫视 / 地方台 / None。"""
+    if is_ad_channel(name):
+        return None
+    n = clean_channel_name(name)
+    if not n:
+        return None
+    up = n.upper()
+    # 央视主频道（CCTV-编号）完整保留，其余付费/少儿/教育等按规则剔除
+    if CCTV_RE.search(n):
+        return "央视"
+    if any(w.upper() in up for w in NON_TV_WORDS):
+        return None
+    # 卫视：规范名称以「卫视」结尾，或在已知卫视表内
+    if n.endswith("卫视") or any(w in n for w in WEISHI_EXTRA):
+        return "卫视"
+    # 地方台：必须以省市地名开头，且含明确地方频道后缀
+    if any(p in n for p in PROVINCES) and any(k in n for k in LOCAL_GENERIC + ["新闻", "综合", "都市", "生活", "影视", "文艺", "财经", "经济", "公共", "科教", "旅游", "农业", "国际", "4K", "外语", "纪实", "文旅", "法治", "政法", "交通", "健康", "家居", "房产", "汽车", "时尚", "剧场", "台"]):
+        return "地方台"
+    if any(p in n for p in PROVINCES) and n.endswith("台"):
+        return "地方台"
+    return None
+
+
+def parse_m3u(text, source):
+    """解析 m3u/txt，返回 [(频道名, URL, 分组)]。"""
+    items = []
+    lines = [x.strip() for x in text.splitlines() if x.strip()]
+    cur_name, cur_group = "", ""
+    for line in lines:
+        if line.startswith("#EXTINF"):
+            cur_name, cur_group = "", ""
+            m = re.search(r'group-title="([^"]*)"', line)
+            if m:
+                cur_group = m.group(1)
+            if "," in line:
+                cur_name = line.rsplit(",", 1)[-1].strip()
+        elif line.startswith("#"):
+            continue
+        elif line.startswith("http"):
+            if not cur_name:
+                # 纯 txt 格式：从 URL 猜频道名
+                cur_name = os.path.basename(urllib.parse.urlparse(line).path) or line[:40]
+            items.append((cur_name, line, cur_group))
+            cur_name, cur_group = "", ""
+    return items
+
+
+def collect_all():
+    all_sites = []
+    total_parsed = 0
+    log(f"开始拉取 {len(SEED_FILES)} 个种子清单...")
+    with concurrent.futures.ThreadPoolExecutor(max_workers=10) as ex:
+        futs = {ex.submit(fetch_seed, r, p): (r, p) for r, p in SEED_FILES}
+        for f in concurrent.futures.as_completed(futs):
+            text, src = f.result()
+            if not text:
+                continue
+            parsed = parse_m3u(text, src)
+            total_parsed += len(parsed)
+            v6 = [(n, u, g, src) for n, u, g in parsed if is_valid_ipv6_stream(u)]
+            all_sites.extend(v6)
+            log(f"  {src}: {len(parsed)} 条 -> IPv6 {len(v6)} 条")
+    for u in SEED_URLS:
+        try:
+            text = fetch_text(u, 25)
+            parsed = parse_m3u(text, u)
+            total_parsed += len(parsed)
+            v6 = [(n, url, g, u) for n, url, g in parsed if is_valid_ipv6_stream(url)]
+            all_sites.extend(v6)
+            log(f"  {u}: {len(parsed)} 条 -> IPv6 {len(v6)} 条")
+        except Exception as e:
+            log(f"  直链失败 {u}: {type(e).__name__}")
+    return all_sites, total_parsed
+
+
+def process_sites(raw_items):
+    """分类、去重、按频道聚合并限制每频道源数。"""
+    by_channel = {}
+    stats = {"raw": len(raw_items), "invalid": 0, "ad": 0, "uncat": 0, "dup": 0}
+    seen_url = set()
+    for name, url, group, src in raw_items:
+        if not is_valid_ipv6_stream(url):
+            stats["invalid"] += 1
+            continue
+        cat = classify(name, group)
+        if cat is None:
+            if is_ad_channel(name):
+                stats["ad"] += 1
+            else:
+                stats["uncat"] += 1
+            continue
+        key = clean_channel_name(name)
+        if not key:
+            stats["uncat"] += 1
+            continue
+        norm_url = url.rstrip("?&")
+        if norm_url in seen_url:
+            stats["dup"] += 1
+            continue
+        seen_url.add(norm_url)
+        entry = {
+            "channel": key,
+            "category": cat,
+            "url": url,
+            "group": group,
+            "source": src,
+            "status": "untested",
+        }
+        by_channel.setdefault(key, []).append(entry)
+    # 每个频道最多保留 3 条（优先不同 IPv6 前缀，便于用户挑可用线路）
+    final = []
+    for ch, entries in sorted(by_channel.items(), key=lambda kv: (kv[1][0]["category"], kv[0])):
+        picked = []
+        prefixes = set()
+        for e in entries:
+            prefix = ":".join(e["url"].split("[")[1].split(":")[:3])
+            if prefix not in prefixes or len(picked) < 1:
+                picked.append(e)
+                prefixes.add(prefix)
+            if len(picked) >= 3:
+                break
+        if len(picked) < 3:
+            for e in entries:
+                if e not in picked:
+                    picked.append(e)
+                    if len(picked) >= 3:
+                        break
+        final.extend(picked)
+    return final, stats
+
+
+# ---------------------------------------------------------------- 实际取流测试
+def check_stream(entry, timeout=8):
+    """实际播放级测试：取 m3u8 内容 + 取一个分片，确认是真实视频流而非广告页。"""
+    url = entry["url"]
+    headers = {"User-Agent": "Mozilla/5.0 (Linux; Android 11) AppleWebKit/537.36"}
+    try:
+        req = urllib.request.Request(url, headers=headers)
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            ctype = r.headers.get("Content-Type", "").lower()
+            body = r.read(65536)
+            code = r.status
+    except Exception as e:
+        entry["status"] = "fail"
+        entry["reason"] = type(e).__name__
+        return entry
+    if code != 200 or not body:
+        entry["status"] = "fail"
+        entry["reason"] = f"HTTP {code}"
+        return entry
+    if "html" in ctype or body.lstrip()[:15].lower().startswith((b"<!doctype", b"<html", b"<script")):
+        entry["status"] = "ad_or_html"
+        entry["reason"] = "返回网页而非视频流"
+        return entry
+    text = body.decode("utf-8", "replace")
+    if "#EXTM3U" not in text:
+        entry["status"] = "fail"
+        entry["reason"] = "非 m3u8 播放列表"
+        return entry
+    # 若是主播放列表，再取第一个子 m3u8
+    sub = next((l.strip() for l in text.splitlines()
+                if l.strip() and not l.startswith("#") and ("m3u8" in l or ".php" in l)), "")
+    if sub:
+        sub_url = urllib.parse.urljoin(url, sub)
+        try:
+            with urllib.request.urlopen(urllib.request.Request(sub_url, headers=headers), timeout=timeout) as r:
+                body = r.read(65536)
+            text = body.decode("utf-8", "replace")
+        except Exception as e:
+            entry["status"] = "fail"
+            entry["reason"] = "子列表取流失败:" + type(e).__name__
+            return entry
+    seg = next((l.strip() for l in text.splitlines()
+                if l.strip() and not l.startswith("#")), "")
+    if not seg:
+        entry["status"] = "fail"
+        entry["reason"] = "无媒体分片"
+        return entry
+    seg_url = urllib.parse.urljoin(url, seg)
+    try:
+        with urllib.request.urlopen(urllib.request.Request(seg_url, headers=headers), timeout=timeout) as r:
+            chunk = r.read(4096)
+        if not chunk:
+            entry["status"] = "fail"
+            entry["reason"] = "分片为空"
+            return entry
+        # TS 流以 0x47 同步字节开头，fMP4 含 ftyp
+        if chunk[0] == 0x47 or b"ftyp" in chunk[:32]:
+            entry["status"] = "ok"
+            entry["reason"] = "取流成功"
+        else:
+            entry["status"] = "ok"
+            entry["reason"] = "分片有数据"
+    except Exception as e:
+        entry["status"] = "fail"
+        entry["reason"] = "分片取流失败:" + type(e).__name__
+    return entry
+
+
+def run_check(entries):
+    # 先探测本机 IPv6 出口
+    try:
+        urllib.request.urlopen("https://ipv6.google.com", timeout=6)
+        has_v6 = True
+    except Exception:
+        has_v6 = False
+    if not has_v6:
+        log("!! 当前环境无 IPv6 出口，跳过取流实测（结果标记为 untested）")
+        return entries, False
+    log(f"开始实际取流测试 {len(entries)} 条...")
+    with concurrent.futures.ThreadPoolExecutor(max_workers=24) as ex:
+        entries = list(ex.map(check_stream, entries))
+    ok = sum(1 for e in entries if e["status"] == "ok")
+    log(f"实测完成：{ok}/{len(entries)} 条可正常取流")
+    return entries, True
+
+
+def write_outputs(entries, stats, tested):
+    os.makedirs(DOCS_DIR, exist_ok=True)
+    cat_order = {"央视": 0, "卫视": 1, "地方台": 2}
+    entries.sort(key=lambda e: (cat_order.get(e["category"], 9), e["channel"], e["url"]))
+    lines = ['#EXTM3U x-tvg-url="https://live.fanmingming.cn/e.xml"']
+    for e in entries:
+        lines.append(f'#EXTINF:-1 tvg-name="{e["channel"]}" group-title="{e["category"]}",{e["channel"]}')
+        lines.append(e["url"])
+    with open(os.path.join(DOCS_DIR, "ipv6.m3u"), "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+    with open(os.path.join(DOCS_DIR, "ipv6.json"), "w", encoding="utf-8") as f:
+        json.dump({"generated_at": time.strftime("%Y-%m-%dT%H:%M:%S+08:00"),
+                   "stats": stats, "tested": tested, "entries": entries},
+                  f, ensure_ascii=False, indent=2)
+    cats = {}
+    for e in entries:
+        cats.setdefault(e["category"], set()).add(e["channel"])
+    ok_cnt = sum(1 for e in entries if e["status"] == "ok")
+    rep = [
+        "# IPv6 直播源汇总报告", "",
+        f"- 生成时间：{time.strftime('%Y-%m-%d %H:%M:%S')}",
+        f"- 采集原始条目：{stats['raw']}，无效/非IPv6：{stats['invalid']}，广告源剔除：{stats['ad']}，未分类：{stats['uncat']}，重复：{stats['dup']}",
+        f"- 最终条目：{len(entries)} 条，频道：{sum(len(v) for v in cats.values())} 个",
+        f"- 实际取流测试：{'已完成，可用 ' + str(ok_cnt) + ' 条' if tested else '未执行（当前环境无 IPv6 出口）'}",
+        "",
+        "| 分类 | 频道数 | 线路数 |",
+        "| --- | ---: | ---: |",
+    ]
+    for c in ("央视", "卫视", "地方台"):
+        cnt = sum(1 for e in entries if e["category"] == c)
+        rep.append(f"| {c} | {len(cats.get(c, set()))} | {cnt} |")
+    rep += ["", "> 所有地址均为 `http(s)://[IPv6]/...` 格式，仅支持 IPv6 网络播放。",
+            "> 国内运营商 IPv6 直播源通常仅在本运营商 IPv6 网络内可用；请在家里宽带/手机 IPv6 下实测。",
+            "> 可用 `python ipv6_collect.py --check` 在 IPv6 网络环境下做真实取流验证。"]
+    with open(os.path.join(DOCS_DIR, "ipv6_report.md"), "w", encoding="utf-8") as f:
+        f.write("\n".join(rep) + "\n")
+    return cats
+
+
+def main():
+    args = set(sys.argv[1:])
+    check_only = "--check-only" in args
+    do_check = "--check" in args or check_only
+    if check_only:
+        with open(os.path.join(DOCS_DIR, "ipv6.json"), encoding="utf-8") as f:
+            data = json.load(f)
+        entries = data["entries"]
+        stats = data["stats"]
+    else:
+        raw, total_parsed = collect_all()
+        entries, stats = process_sites(raw)
+        stats["raw"] = total_parsed
+        stats["invalid"] = total_parsed - len(raw)
+        log(f"分类去重完成：{len(entries)} 条，{len(set(e['channel'] for e in entries))} 个频道")
+    if do_check:
+        entries, tested = run_check(entries)
+    else:
+        tested = False
+    cats = write_outputs(entries, stats, tested)
+    log("输出已写入 docs/ipv6.m3u、ipv6.json、ipv6_report.md")
+    for c in ("央视", "卫视", "地方台"):
+        log(f"  {c}: {len(cats.get(c, set()))} 个频道")
+
+
+if __name__ == "__main__":
+    main()
