@@ -62,6 +62,10 @@ jobs:
         if: steps.which.outputs.mode == 'daily'
         run: python main.py
 
+      - name: IPv6 直播源汇总
+        if: steps.which.outputs.mode == 'daily'
+        run: python ipv6_collect.py
+
       - name: 每月成人苹果CMS采集
         if: steps.which.outputs.mode == 'adult'
         env:
