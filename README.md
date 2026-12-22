@@ -16,6 +16,7 @@
 | 常规苹果CMS 接口（纯影视，跨客户端通用） | `https://devatvmo.github.io/tvbox-subscription/cms.json` |
 | 苹果CMS 接口集合 | `https://devatvmo.github.io/tvbox-subscription/adult_cms.json` |
 | MoonTV 静态配置（手机端导出的完整单仓） | `https://devatvmo.github.io/tvbox-subscription/moontv.json` |
+| IPv6 直播源（仅 IPv6，按央视/卫视/地方台分类） | `https://devatvmo.github.io/tvbox-subscription/ipv6.m3u` |
 
 访问首页可查看并复制全部地址：
 
@@ -30,6 +31,12 @@ https://cdn.jsdmirror.com/gh/devatvmo/tvbox-subscription@main/docs/urls.json
 ```
 
 CDN 直接读仓库文件，盒子无需访问 GitHub；首页每个地址下也都列出了备用地址。
+
+## IPv6 直播源
+
+`ipv6.m3u` 只收录 `http(s)://[IPv6]/...` 格式的公开源，按「央视 / 卫视 / 地方台」分组，已剔除广告与购物类频道，每日自动更新。需在有 IPv6 的网络（家里宽带、手机 5G）播放；国内运营商 IPv6 源通常仅在本运营商网络内可用。
+
+想筛出自己网络实际能播的线路：在支持 IPv6 的电脑上双击运行 `一键测IPv6直播源.bat`（或 `python ipv6_check.py`），会实际取 m3u8 和视频分片验证，生成 `docs/ipv6_verified.m3u` 和实测报告。
 
 ## 筛选规则
 
