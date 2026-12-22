@@ -8,8 +8,8 @@
   python ipv6_collect.py --check-only  # 只测已有 ipv6.m3u
 
 输出（docs/）：
-  ipv6.m3u          # 按央视 / 卫视 / 地方台分组的 IPv6 直播列表
-  ipv6.json         # 结构化数据（含每条源的实测状态）
+  ipv6.m3u          # 按央视 / 卫视 / 地方台 / 其他分组的 IPv6 直播列表
+  ipv6.json         # 结构化数据（含每条源的实测状态与网段）
   ipv6_report.md    # 统计与说明
 """
 import base64
@@ -80,7 +80,9 @@ SEED_URLS = [
 
 IPV6_URL_RE = re.compile(r"^(https?)://\[([0-9a-fA-F:.]+)\](?::(\d+))?(/.*)?$", re.I)
 
-# 广告 / 购物 / 诱导类频道名关键词（一律剔除）
+CATEGORIES = ("央视", "卫视", "地方台", "其他")
+
+# 疑似广告 / 购物 / 诱导类频道名关键词（仅计入统计，归「其他」保留，待本地实测后自行筛除）
 AD_CHANNEL_WORDS = [
     "广告", "购物", "电视购", "推销", "带货", "福利", "领奖", "抽奖", "中奖",
     "扫码", "加微", "微信", "二维码", "招商", "加盟", "彩票", "棋牌", "赌博",
@@ -156,25 +158,31 @@ def fetch_text(url, timeout=20):
 
 
 def fetch_seed(repo, path):
-    """优先 GitHub API（稳定），失败退回 jsDelivr CDN。"""
-    api = f"https://api.github.com/repos/{repo}/contents/{urllib.parse.quote(path)}"
-    try:
-        data = json.loads(fetch_text(api, 20))
-        if isinstance(data, dict) and data.get("content") and data.get("encoding") == "base64":
-            return base64.b64decode(data["content"]).decode("utf-8", "replace"), f"github:{repo}/{path}"
-    except Exception:
-        pass
-    cdn = f"https://cdn.jsdmirror.com/gh/{repo}@main/{urllib.parse.quote(path)}"
-    try:
-        return fetch_text(cdn, 25), f"cdn:{repo}/{path}"
-    except Exception:
-        pass
-    cdn2 = f"https://fastly.jsdelivr.net/gh/{repo}@main/{urllib.parse.quote(path)}"
-    try:
-        return fetch_text(cdn2, 25), f"cdn2:{repo}/{path}"
-    except Exception as e:
-        log(f"  种子失败 {repo}/{path}: {type(e).__name__}")
-        return "", ""
+    """优先 GitHub API（稳定），失败依次退回 jsDelivr CDN（main / master 分支）。"""
+    qpath = urllib.parse.quote(path)
+    candidates = [
+        (f"https://api.github.com/repos/{repo}/contents/{qpath}", "github"),
+        (f"https://cdn.jsdmirror.com/gh/{repo}@main/{qpath}", "cdn"),
+        (f"https://cdn.jsdmirror.com/gh/{repo}@master/{qpath}", "cdn-master"),
+        (f"https://fastly.jsdelivr.net/gh/{repo}@main/{qpath}", "cdn2"),
+        (f"https://fastly.jsdelivr.net/gh/{repo}@master/{qpath}", "cdn2-master"),
+        (f"https://raw.githubusercontent.com/{repo}/main/{qpath}", "raw"),
+        (f"https://raw.githubusercontent.com/{repo}/master/{qpath}", "raw-master"),
+    ]
+    for url, tag in candidates:
+        try:
+            text = fetch_text(url, 25)
+            if tag == "github":
+                data = json.loads(text)
+                if not (isinstance(data, dict) and data.get("content") and data.get("encoding") == "base64"):
+                    continue
+                text = base64.b64decode(data["content"]).decode("utf-8", "replace")
+            if text.strip():
+                return text, f"{tag}:{repo}/{path}"
+        except Exception:
+            continue
+    log(f"  种子失败 {repo}/{path}")
+    return "", ""
 
 
 def is_valid_ipv6_stream(url):
@@ -196,6 +204,18 @@ def is_valid_ipv6_stream(url):
     if any(w in low for w in AD_URL_WORDS):
         return None
     return (scheme, str(addr), port or "", path)
+
+
+def prefix_of(url):
+    """取 IPv6 地址前 3 组作为网段标识（约 /48），便于区分不同线路。"""
+    m = IPV6_URL_RE.match(url.strip())
+    if not m:
+        return ""
+    try:
+        addr = ipaddress.IPv6Address(m.group(2))
+    except ValueError:
+        return ""
+    return ":".join(str(addr).split(":")[:3])
 
 
 def clean_channel_name(raw):
@@ -240,7 +260,7 @@ def is_ad_channel(name):
     return any(w.upper() in up for w in AD_CHANNEL_WORDS)
 
 
-# 非三类（数字付费/少儿/教育/广播等），按用户长期过滤规则不纳入
+# 非三类（数字付费/少儿/教育/广播等）特征，仅作识别，不再剔除，统一归入「其他」
 NON_TV_WORDS = [
     "SITV", "iHOT", "CHC", "淘电影", "淘精彩", "淘剧场", "求索", "睛彩",
     "金鹰卡通", "卡酷", "优漫卡通", "哈哈炫动", "嘉佳卡通", "动漫秀场",
@@ -252,18 +272,13 @@ NON_TV_WORDS = [
 
 
 def classify(name, group=""):
-    """返回 央视 / 卫视 / 地方台 / None。"""
-    if is_ad_channel(name):
-        return None
+    """返回 央视 / 卫视 / 地方台 / 其他；归不进前三类的频道一律进「其他」。"""
     n = clean_channel_name(name)
     if not n:
         return None
     up = n.upper()
-    # 央视主频道（CCTV-编号）完整保留，其余付费/少儿/教育等按规则剔除
     if CCTV_RE.search(n):
         return "央视"
-    if any(w.upper() in up for w in NON_TV_WORDS):
-        return None
     # 卫视：规范名称以「卫视」结尾，或在已知卫视表内
     if n.endswith("卫视") or any(w in n for w in WEISHI_EXTRA):
         return "卫视"
@@ -272,7 +287,7 @@ def classify(name, group=""):
         return "地方台"
     if any(p in n for p in PROVINCES) and n.endswith("台"):
         return "地方台"
-    return None
+    return "其他"
 
 
 def parse_m3u(text, source):
@@ -328,58 +343,41 @@ def collect_all():
 
 
 def process_sites(raw_items):
-    """分类、去重、按频道聚合并限制每频道源数。"""
-    by_channel = {}
-    stats = {"raw": len(raw_items), "invalid": 0, "ad": 0, "uncat": 0, "dup": 0}
+    """分类、去重；不同网段/不同线路全部保留，不限制每频道条数。"""
+    stats = {"raw": len(raw_items), "invalid": 0, "uncat": 0, "dup": 0, "other_ad": 0}
     seen_url = set()
+    final = []
+    prefixes = set()
     for name, url, group, src in raw_items:
         if not is_valid_ipv6_stream(url):
             stats["invalid"] += 1
             continue
         cat = classify(name, group)
-        if cat is None:
-            if is_ad_channel(name):
-                stats["ad"] += 1
-            else:
-                stats["uncat"] += 1
-            continue
         key = clean_channel_name(name)
-        if not key:
+        if cat is None or not key:
             stats["uncat"] += 1
             continue
+        if cat == "其他" and is_ad_channel(name):
+            stats["other_ad"] += 1
         norm_url = url.rstrip("?&")
         if norm_url in seen_url:
             stats["dup"] += 1
             continue
         seen_url.add(norm_url)
-        entry = {
+        prefix = prefix_of(url)
+        prefixes.add(prefix)
+        final.append({
             "channel": key,
             "category": cat,
+            "prefix": prefix,
             "url": url,
             "group": group,
             "source": src,
             "status": "untested",
-        }
-        by_channel.setdefault(key, []).append(entry)
-    # 每个频道最多保留 3 条（优先不同 IPv6 前缀，便于用户挑可用线路）
-    final = []
-    for ch, entries in sorted(by_channel.items(), key=lambda kv: (kv[1][0]["category"], kv[0])):
-        picked = []
-        prefixes = set()
-        for e in entries:
-            prefix = ":".join(e["url"].split("[")[1].split(":")[:3])
-            if prefix not in prefixes or len(picked) < 1:
-                picked.append(e)
-                prefixes.add(prefix)
-            if len(picked) >= 3:
-                break
-        if len(picked) < 3:
-            for e in entries:
-                if e not in picked:
-                    picked.append(e)
-                    if len(picked) >= 3:
-                        break
-        final.extend(picked)
+        })
+    cat_order = {c: i for i, c in enumerate(CATEGORIES)}
+    final.sort(key=lambda e: (cat_order.get(e["category"], 9), e["channel"], e["url"]))
+    stats["prefixes"] = len(prefixes)
     return final, stats
 
 
@@ -471,7 +469,7 @@ def run_check(entries):
 
 def write_outputs(entries, stats, tested):
     os.makedirs(DOCS_DIR, exist_ok=True)
-    cat_order = {"央视": 0, "卫视": 1, "地方台": 2}
+    cat_order = {c: i for i, c in enumerate(CATEGORIES)}
     entries.sort(key=lambda e: (cat_order.get(e["category"], 9), e["channel"], e["url"]))
     lines = ['#EXTM3U x-tvg-url="https://live.fanmingming.cn/e.xml"']
     for e in entries:
@@ -487,22 +485,28 @@ def write_outputs(entries, stats, tested):
     for e in entries:
         cats.setdefault(e["category"], set()).add(e["channel"])
     ok_cnt = sum(1 for e in entries if e["status"] == "ok")
+    segments = len({e.get("prefix") or prefix_of(e["url"]) for e in entries})
     rep = [
         "# IPv6 直播源汇总报告", "",
         f"- 生成时间：{time.strftime('%Y-%m-%d %H:%M:%S')}",
-        f"- 采集原始条目：{stats['raw']}，无效/非IPv6：{stats['invalid']}，广告源剔除：{stats['ad']}，未分类：{stats['uncat']}，重复：{stats['dup']}",
-        f"- 最终条目：{len(entries)} 条，频道：{sum(len(v) for v in cats.values())} 个",
+        f"- 采集原始条目：{stats['raw']}，无效/非IPv6：{stats['invalid']}，无效频道名：{stats['uncat']}，重复：{stats['dup']}",
+        f"- 最终条目：{len(entries)} 条，频道：{sum(len(v) for v in cats.values())} 个，不同 IPv6 网段：{segments} 个",
         f"- 实际取流测试：{'已完成，可用 ' + str(ok_cnt) + ' 条' if tested else '未执行（当前环境无 IPv6 出口）'}",
         "",
         "| 分类 | 频道数 | 线路数 |",
         "| --- | ---: | ---: |",
     ]
-    for c in ("央视", "卫视", "地方台"):
+    for c in CATEGORIES:
         cnt = sum(1 for e in entries if e["category"] == c)
         rep.append(f"| {c} | {len(cats.get(c, set()))} | {cnt} |")
-    rep += ["", "> 所有地址均为 `http(s)://[IPv6]/...` 格式，仅支持 IPv6 网络播放。",
-            "> 国内运营商 IPv6 直播源通常仅在本运营商 IPv6 网络内可用；请在家里宽带/手机 IPv6 下实测。",
-            "> 可用 `python ipv6_collect.py --check` 在 IPv6 网络环境下做真实取流验证。"]
+    rep += [
+        "",
+        "> 不同网段的线路全部保留，不做每频道条数上限；仅按 URL 去重，广告/跳转域名链接不收录。",
+        "> 「其他」包含购物、付费数字、少儿、教育、广播及未能归类的频道，先全部保留供本地实测后再自行筛选。",
+        "> 所有地址均为 `http(s)://[IPv6]/...` 格式，仅支持 IPv6 网络播放。",
+        "> 国内运营商 IPv6 直播源通常仅在本运营商 IPv6 网络内可用；请在家里宽带/手机 IPv6 下实测。",
+        "> 可用 `python ipv6_collect.py --check` 或 `一键测IPv6直播源.bat` 在 IPv6 网络环境下做真实取流验证。",
+    ]
     with open(os.path.join(DOCS_DIR, "ipv6_report.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(rep) + "\n")
     return cats
@@ -529,8 +533,8 @@ def main():
         tested = False
     cats = write_outputs(entries, stats, tested)
     log("输出已写入 docs/ipv6.m3u、ipv6.json、ipv6_report.md")
-    for c in ("央视", "卫视", "地方台"):
-        log(f"  {c}: {len(cats.get(c, set()))} 个频道")
+    for c in CATEGORIES:
+        log(f"  {c}: {len(cats.get(c, set()))} 个频道，{sum(1 for e in entries if e['category'] == c)} 条线路")
 
 
 if __name__ == "__main__":
