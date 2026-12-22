@@ -561,6 +561,16 @@ def publish_pages(cfg, summary):
         return (f'<details class="cdn"><summary>国内备用地址（github.io 打不开时用，{label}）</summary>'
                 f'{rows}</details>')
 
+    # IPv6 实测版需用户在 IPv6 网络下本地生成，未生成时不显示入口
+    ipv6_verified_card = (
+        '<div class="card">'
+        '<span class="label">IPv6 实测通过版（ipv6_verified.m3u）</span>'
+        f'<span class="val" id="a8">{addr("ipv6_verified.m3u")}</span>'
+        '<button onclick="cp(\'a8\')">复制</button></div>'
+        + cdn_card('ipv6_verified.m3u', 'IPv6实测')
+        if os.path.exists(os.path.join(docs_dir, "ipv6_verified.m3u")) else ""
+    )
+
     html = f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -630,12 +640,22 @@ button{{cursor:pointer;border:1px solid #d4d4d8;background:#fff;border-radius:6p
 </div>
 {cdn_card('moontv.json', 'MoonTV')}
 
+<h2>IPv6 直播源（仅 IPv6，按央视 / 卫视 / 地方台分类）</h2>
+<div class="card">
+<span class="label">IPv6 汇总列表（ipv6.m3u）</span>
+<span class="val" id="a7">{addr('ipv6.m3u')}</span>
+<button onclick="cp('a7')">复制</button>
+</div>
+{cdn_card('ipv6.m3u', 'IPv6直播')}
+{ipv6_verified_card}
+
 <h2>其他</h2>
 <ul>
 <li><a href="report.md">可用性报告</a></li>
 <li><a href="status.json">状态数据</a></li>
 <li><a href="cms_report.md">采集报告</a></li>
 <li><a href="adult_report.md">采集报告（adult）</a></li>
+<li><a href="ipv6_report.md">IPv6 直播源报告</a></li>
 </ul>
 <p class="meta">本页由 GitHub Actions 每日自动更新。仅聚合公开分享的链接，不托管任何内容。</p>
 
