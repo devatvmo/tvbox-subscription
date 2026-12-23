@@ -73,9 +73,13 @@ SEED_FILES = [
     ("xwtian/iptv", "ipv6.m3u"),
 ]
 
-# 公开直链种子（GitHub API 限流时的补充）
+# 公开直链种子（含 iptv.hacks.tools 的 IPv6 分类列表，每 4 小时更新）
+HACKS_IPV6_CATEGORIES = ("央视频道", "地方频道", "电影频道", "儿童频道", "其他频道", "体育频道", "卫视频道")
 SEED_URLS = [
     "https://live.fanmingming.com/tv/m3u/ipv6.m3u",
+] + [
+    "https://live.hacks.tools/tv/ipv6/categories/" + urllib.parse.quote(c) + ".m3u"
+    for c in HACKS_IPV6_CATEGORIES
 ]
 
 IPV6_URL_RE = re.compile(r"^(https?)://\[([0-9a-fA-F:.]+)\](?::(\d+))?(/.*)?$", re.I)
