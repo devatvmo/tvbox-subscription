@@ -6618,6 +6618,8 @@ http://[2409:8087:3408:20:5040::106]:18890/PLTV/88888888/224/3221226777/index.m3
 #EXTINF:-1 tvg-name="厦门-3" group-title="其他",厦门-3
 http://[2409:8087:3408:20:5040::106]:18890/PLTV/88888888/224/3221226760/index.m3u8
 #EXTINF:-1 tvg-name="古装剧场" group-title="其他",古装剧场
+http://[2409:8087:1a01:df::7005]/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221225663/index.m3u8
+#EXTINF:-1 tvg-name="古装剧场" group-title="其他",古装剧场
 http://[2409:8087:3869:8021:1001::e5]:6610/PLTV/88888888/224/3221225678/2/index.m3u8
 #EXTINF:-1 tvg-name="古装剧场" group-title="其他",古装剧场
 http://[2409:8087:5e00:24::1e]:6060/200000001898/460000089800010004/1.m3u8?IASHttpSessionId=OTT
@@ -7223,6 +7225,8 @@ http://[2409:8087:3869:8021:1001::e5]:6610/PLTV/88888888/224/3221225708/2/index.
 http://[2409:8087:5e00:24::1e]:6060/200000001898/460000089800010005/1.m3u8?IASHttpSessionId=OTT
 #EXTINF:-1 tvg-name="潮妈辣婆" group-title="其他",潮妈辣婆
 http://[2409:8087:74d6:22::7]:6410/270000001128/9900000099/index.m3u8?
+#EXTINF:-1 tvg-name="炫舞未来" group-title="其他",炫舞未来
+http://[2409:8087:1a01:df::7005]/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221225719/index.m3u8
 #EXTINF:-1 tvg-name="炫舞未来" group-title="其他",炫舞未来
 http://[2409:8087:2001:20:2800:0:df6e:eb09]:80/ott.mobaibox.com/PLTV/3/224/3221227475/index.m3u8
 #EXTINF:-1 tvg-name="炫舞未来" group-title="其他",炫舞未来
