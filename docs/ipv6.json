@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-23T10:00:17+08:00",
+  "generated_at": "2026-12-23T02:01:19+08:00",
   "stats": {
-    "raw": 8958,
-    "invalid": 3145,
+    "raw": 9040,
+    "invalid": 3172,
     "uncat": 3,
-    "dup": 1509,
+    "dup": 1564,
     "other_ad": 48,
     "prefixes": 32
   },
@@ -151,7 +151,7 @@
       "prefix": "2409:8087:1a01",
       "url": "http://[2409:8087:1a01:df::7005]:80/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221226559/index.m3u8",
       "group": "央视频道",
-      "source": "github:imDazui/Tvlist-awesome-m3u-m3u8/m3u/移动ipv6.m3u",
+      "source": "github:zhuxinfu88/tvlist/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -664,7 +664,7 @@
       "prefix": "2409:8087:1a01",
       "url": "http://[2409:8087:1a01:df::7005]:80/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221226540/index.m3u8",
       "group": "央视频道",
-      "source": "github:imDazui/Tvlist-awesome-m3u-m3u8/m3u/移动ipv6.m3u",
+      "source": "github:zhuxinfu88/tvlist/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -1591,7 +1591,7 @@
       "prefix": "2409:8087:1a01",
       "url": "http://[2409:8087:1a01:df::7005]:80/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221226428/index.m3u8",
       "group": "央视频道",
-      "source": "github:imDazui/Tvlist-awesome-m3u-m3u8/m3u/移动ipv6.m3u",
+      "source": "github:zhuxinfu88/tvlist/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -2194,7 +2194,7 @@
       "prefix": "2409:8087:1a01",
       "url": "http://[2409:8087:1a01:df::4077]:80/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221226019/index.m3u8",
       "group": "央视频道",
-      "source": "github:imDazui/Tvlist-awesome-m3u-m3u8/m3u/移动ipv6.m3u",
+      "source": "github:zhuxinfu88/tvlist/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -2797,7 +2797,7 @@
       "prefix": "2409:8087:1a01",
       "url": "http://[2409:8087:1a01:df::7005]:80/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221225603/index.m3u8",
       "group": "央视频道",
-      "source": "github:imDazui/Tvlist-awesome-m3u-m3u8/m3u/移动ipv6.m3u",
+      "source": "github:zhuxinfu88/tvlist/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -3283,7 +3283,7 @@
       "prefix": "2409:8087:1a01",
       "url": "http://[2409:8087:1a01:df::4077]:80/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221226010/index.m3u8",
       "group": "央视频道",
-      "source": "github:imDazui/Tvlist-awesome-m3u-m3u8/m3u/移动ipv6.m3u",
+      "source": "github:zhuxinfu88/tvlist/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -3733,7 +3733,7 @@
       "prefix": "2409:8087:1a01",
       "url": "http://[2409:8087:1a01:df::7005]:80/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221225733/index.m3u8",
       "group": "央视频道",
-      "source": "github:imDazui/Tvlist-awesome-m3u-m3u8/m3u/移动ipv6.m3u",
+      "source": "github:zhuxinfu88/tvlist/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -4228,7 +4228,7 @@
       "prefix": "2409:8087:1a01",
       "url": "http://[2409:8087:1a01:df::4077]:80/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221226008/index.m3u8",
       "group": "央视频道",
-      "source": "github:imDazui/Tvlist-awesome-m3u-m3u8/m3u/移动ipv6.m3u",
+      "source": "github:zhuxinfu88/tvlist/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -4642,7 +4642,7 @@
       "prefix": "2409:8087:1a01",
       "url": "http://[2409:8087:1a01:df::4077]:80/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221225734/index.m3u8",
       "group": "央视频道",
-      "source": "github:imDazui/Tvlist-awesome-m3u-m3u8/m3u/移动ipv6.m3u",
+      "source": "github:zhuxinfu88/tvlist/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -5758,7 +5758,7 @@
       "prefix": "2409:8087:1a01",
       "url": "http://[2409:8087:1a01:df::7005]:80/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221226565/index.m3u8",
       "group": "央视频道",
-      "source": "github:imDazui/Tvlist-awesome-m3u-m3u8/m3u/移动ipv6.m3u",
+      "source": "github:zhuxinfu88/tvlist/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -6235,7 +6235,7 @@
       "prefix": "2409:8087:1a01",
       "url": "http://[2409:8087:1a01:df::4077]:80/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221225731/index.m3u8",
       "group": "央视频道",
-      "source": "github:imDazui/Tvlist-awesome-m3u-m3u8/m3u/移动ipv6.m3u",
+      "source": "github:zhuxinfu88/tvlist/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -6856,7 +6856,7 @@
       "prefix": "2409:8087:1a01",
       "url": "http://[2409:8087:1a01:df::7005]:80/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221226537/index.m3u8",
       "group": "央视频道",
-      "source": "github:imDazui/Tvlist-awesome-m3u-m3u8/m3u/移动ipv6.m3u",
+      "source": "github:zhuxinfu88/tvlist/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -7324,7 +7324,7 @@
       "prefix": "2409:8087:1a01",
       "url": "http://[2409:8087:1a01:df::4077]:80/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221225732/index.m3u8",
       "group": "央视频道",
-      "source": "github:imDazui/Tvlist-awesome-m3u-m3u8/m3u/移动ipv6.m3u",
+      "source": "github:zhuxinfu88/tvlist/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -7882,7 +7882,7 @@
       "prefix": "2409:8087:1a01",
       "url": "http://[2409:8087:1a01:df::7005]:80/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221226476/index.m3u8",
       "group": "央视频道",
-      "source": "github:imDazui/Tvlist-awesome-m3u-m3u8/m3u/移动ipv6.m3u",
+      "source": "github:zhuxinfu88/tvlist/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -8782,7 +8782,7 @@
       "prefix": "2409:8087:1a01",
       "url": "http://[2409:8087:1a01:df::7005]:80/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221225765/index.m3u8",
       "group": "央视频道",
-      "source": "github:imDazui/Tvlist-awesome-m3u-m3u8/m3u/移动ipv6.m3u",
+      "source": "github:zhuxinfu88/tvlist/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -24550,7 +24550,7 @@
       "prefix": "2409:8087:1a01",
       "url": "http://[2409:8087:1a01:df::4077]/ottrrs.hl.chinamobile.com/PLTV/88888888/8/3221226457/index.m3u8",
       "group": "卫视频道",
-      "source": "github:imDazui/Tvlist-awesome-m3u-m3u8/m3u/移动ipv6.m3u",
+      "source": "github:zhuxinfu88/tvlist/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -28770,8 +28770,8 @@
       "category": "其他",
       "prefix": "2409:8087:7000",
       "url": "http://[2409:8087:7000:20:1000::22]:6060/yinhe/2/ch00000090990000002055/index.m3u8?virtualDomain=yinhe.live_hls.zte.com",
-      "group": "其他",
-      "source": "github:wuxieyan/IPTV/ipv6.m3u",
+      "group": "央视频道",
+      "source": "github:sqrsus/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -28878,8 +28878,8 @@
       "category": "其他",
       "prefix": "2409:8087:7000",
       "url": "http://[2409:8087:7000:20:1000::22]:6060/yinhe/2/ch00000090990000002085/index.m3u8?virtualDomain=yinhe.live_hls.zte.com",
-      "group": "其他",
-      "source": "github:wuxieyan/IPTV/ipv6.m3u",
+      "group": "央视频道",
+      "source": "github:sqrsus/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -28986,8 +28986,8 @@
       "category": "其他",
       "prefix": "2409:8087:7000",
       "url": "http://[2409:8087:7000:20:1000::22]:6060/yinhe/2/ch00000090990000002065/index.m3u8?virtualDomain=yinhe.live_hls.zte.com",
-      "group": "其他",
-      "source": "github:wuxieyan/IPTV/ipv6.m3u",
+      "group": "央视频道",
+      "source": "github:sqrsus/tv/ipv6.m3u",
       "status": "untested"
     },
     {
