@@ -206,6 +206,22 @@ def is_valid_ipv6_stream(url):
     return (scheme, str(addr), port or "", path)
 
 
+def natural_key(text):
+    """自然排序键：数字按整数比较，避免 CCTV-1 后面直接跳到 CCTV-10。"""
+    parts = re.split(r"(\d+)", text)
+    return tuple((1, "", int(p)) if p.isdigit() else (0, p.lower(), 0) for p in parts if p)
+
+
+def channel_sort_key(name):
+    """央视数字频道按 1/2/3/4... 升序，同名变体紧跟主频道；其余按自然顺序。"""
+    m = re.match(r"^CCTV-(\d{1,2})(?!\d)", name, re.I)
+    if m:
+        return (0, int(m.group(1)), natural_key(name))
+    if CCTV_RE.search(name):
+        return (1, 0, natural_key(name))
+    return (2, 0, natural_key(name))
+
+
 def prefix_of(url):
     """取 IPv6 地址前 3 组作为网段标识（约 /48），便于区分不同线路。"""
     m = IPV6_URL_RE.match(url.strip())
@@ -376,7 +392,7 @@ def process_sites(raw_items):
             "status": "untested",
         })
     cat_order = {c: i for i, c in enumerate(CATEGORIES)}
-    final.sort(key=lambda e: (cat_order.get(e["category"], 9), e["channel"], e["url"]))
+    final.sort(key=lambda e: (cat_order.get(e["category"], 9), channel_sort_key(e["channel"]), e["url"]))
     stats["prefixes"] = len(prefixes)
     return final, stats
 
@@ -470,7 +486,7 @@ def run_check(entries):
 def write_outputs(entries, stats, tested):
     os.makedirs(DOCS_DIR, exist_ok=True)
     cat_order = {c: i for i, c in enumerate(CATEGORIES)}
-    entries.sort(key=lambda e: (cat_order.get(e["category"], 9), e["channel"], e["url"]))
+    entries.sort(key=lambda e: (cat_order.get(e["category"], 9), channel_sort_key(e["channel"]), e["url"]))
     lines = ['#EXTM3U x-tvg-url="https://live.fanmingming.cn/e.xml"']
     for e in entries:
         lines.append(f'#EXTINF:-1 tvg-name="{e["channel"]}" group-title="{e["category"]}",{e["channel"]}')
