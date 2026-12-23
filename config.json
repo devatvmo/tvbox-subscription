@@ -162,7 +162,7 @@
     ],
     "cdn_purge": {
       "enabled": true,
-      "files": ["index.html", "urls.json", "urls.txt", "tvbox.json", "moontv.json", "ipv6.m3u", "ipv6.json", "ipv6_report.md", "ipv6_verified.m3u", "adult_cms.json", "cms.json", "status.json", "adult_status.json", "cms_status.json", "report.md"],
+      "files": ["index.html", "urls.json", "urls.txt", "tvbox.json", "moontv.json", "ipv6.m3u", "ipv6_clean.m3u", "ipv6.json", "ipv6_report.md", "ipv6_verified.m3u", "adult_cms.json", "cms.json", "status.json", "adult_status.json", "cms_status.json", "report.md"],
       "_说明": "每轮推送后主动清除 CDN 缓存，让盒子尽快拿到最新订阅文件，避免 CDN 缓存滞后。设 enabled=false 关闭。"
     },
     "_说明": "cdn_prefixes 为 github.io 不通时的备用链路：CDN 直接读仓库 docs/ 文件，盒子无需访问 github.io。首页会自动列出备用地址。可按需增删镜像。"

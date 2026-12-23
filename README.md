@@ -17,6 +17,7 @@
 | 苹果CMS 接口集合 | `https://devatvmo.github.io/tvbox-subscription/adult_cms.json` |
 | MoonTV 静态配置（手机端导出的完整单仓） | `https://devatvmo.github.io/tvbox-subscription/moontv.json` |
 | IPv6 直播源（仅 IPv6，按央视/卫视/地方台/其他分类） | `https://devatvmo.github.io/tvbox-subscription/ipv6.m3u` |
+| IPv6 干净版（按规则过滤「其他」类） | `https://devatvmo.github.io/tvbox-subscription/ipv6_clean.m3u` |
 
 访问首页可查看并复制全部地址：
 
@@ -34,7 +35,9 @@ CDN 直接读仓库文件，盒子无需访问 GitHub；首页每个地址下也
 
 ## IPv6 直播源
 
-`ipv6.m3u` 只收录 `http(s)://[IPv6]/...` 格式的公开源，按「央视 / 卫视 / 地方台 / 其他」分组，不同网段的线路全部保留，广告/跳转域名链接不收录。购物、付费数字、少儿、教育等杂项频道先归入「其他」，待本地实测后再自行筛选。每日自动更新。需在有 IPv6 的网络（家里宽带、手机 5G）播放；国内运营商 IPv6 源通常仅在本运营商网络内可用。
+`ipv6.m3u` 只收录 `http(s)://[IPv6]/...` 格式的公开源，按「央视 / 卫视 / 地方台 / 其他」分组，央视数字频道按 1/2/3/4… 排序。不同网段的线路全部保留，广告/跳转域名链接不收录。杂项频道先全部归入「其他」；`ipv6_clean.m3u` 为按 `ipv6_rules.json` 过滤后的干净版。每日自动更新。需在有 IPv6 的网络（家里宽带、手机 5G）播放；国内运营商 IPv6 源通常仅在本运营商网络内可用。
+
+IPv6 采集、过滤、归一、排序与种子清单统一在 `ipv6_rules.json` 配置：`filter.apply_to_main` 设为 `true` 可让主列表直接应用过滤；`filter.exclude_keywords` 只作用于「其他」类，央视/卫视/地方台默认豁免，避免误删 CCTV-5、CCTV-14 等。
 
 想筛出自己网络实际能播的线路：在支持 IPv6 的电脑上双击运行 `一键测IPv6直播源.bat`（或 `python ipv6_check.py`），会实际取 m3u8 和视频分片验证，生成 `docs/ipv6_verified.m3u` 和实测报告。
 

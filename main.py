@@ -570,6 +570,14 @@ def publish_pages(cfg, summary):
         + cdn_card('ipv6_verified.m3u', 'IPv6实测')
         if os.path.exists(os.path.join(docs_dir, "ipv6_verified.m3u")) else ""
     )
+    ipv6_clean_card = (
+        '<div class="card">'
+        '<span class="label">IPv6 干净版（ipv6_clean.m3u）</span>'
+        f'<span class="val" id="a9">{addr("ipv6_clean.m3u")}</span>'
+        '<button onclick="cp(\'a9\')">复制</button></div>'
+        + cdn_card('ipv6_clean.m3u', 'IPv6干净')
+        if os.path.exists(os.path.join(docs_dir, "ipv6_clean.m3u")) else ""
+    )
 
     html = f"""<!DOCTYPE html>
 <html lang="zh-CN">
@@ -647,6 +655,7 @@ button{{cursor:pointer;border:1px solid #d4d4d8;background:#fff;border-radius:6p
 <button onclick="cp('a7')">复制</button>
 </div>
 {cdn_card('ipv6.m3u', 'IPv6直播')}
+{ipv6_clean_card}
 {ipv6_verified_card}
 
 <h2>其他</h2>

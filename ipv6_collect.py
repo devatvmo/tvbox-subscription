@@ -101,6 +101,34 @@ AD_URL_WORDS = [
     "shorturl", "t.cn", "dwz.cn", "adpush", "adx.", "gdt.", "csj.",
 ]
 
+# ---------------------------------------------------------------- 规则加载
+RULES_FILE = os.path.join(BASE_DIR, "ipv6_rules.json")
+RULES = {}
+if os.path.exists(RULES_FILE):
+    with open(RULES_FILE, encoding="utf-8") as f:
+        RULES = json.load(f)
+_FILTER = RULES.get("filter", {})
+_NORMALIZE = RULES.get("normalize", {})
+_SORT = RULES.get("sort", {})
+_SEEDS = RULES.get("seeds", {})
+if _SEEDS.get("github_files"):
+    SEED_FILES = [tuple(x) for x in _SEEDS["github_files"]]
+if _SEEDS.get("direct_urls"):
+    SEED_URLS = list(_SEEDS["direct_urls"])
+if _SORT.get("categories"):
+    CATEGORIES = tuple(_SORT["categories"])
+AD_CHANNEL_WORDS = _FILTER.get("ad_channel_words", AD_CHANNEL_WORDS)
+AD_URL_WORDS = _FILTER.get("ad_url_words", AD_URL_WORDS)
+
+
+def is_filtered_channel(name, category):
+    """按规则判定是否剔除；央视/卫视/地方台默认豁免，避免误杀 CCTV-5/11/14。"""
+    if category in _FILTER.get("core_categories", ["央视", "卫视", "地方台"]) and not _FILTER.get("apply_to_core_categories", False):
+        return False
+    n = name.lower()
+    return any(k.lower() in n for k in _FILTER.get("exclude_keywords", []))
+
+
 # 央视 / 卫视 / 地方台分类关键词
 CCTV_RE = re.compile(r"^(?:CCTV|央视|中央电视|中央广播电视总台)", re.I)
 
@@ -272,6 +300,9 @@ def clean_channel_name(raw):
     s = s.replace(" ", "")
     # 央视数字付费频道别名归一
     s = s.replace("央视台球", "CCTV-央视台球").replace("央视高网", "CCTV-央视高网")
+    # 修复重复 CCTV- 前缀（如 CCTV-CCTV-央视台球 -> CCTV-央视台球）
+    if _NORMALIZE.get("dedupe_cctv_prefix", True):
+        s = re.sub(r"^(?:CCTV\s*[-]?\s*)+", "CCTV-", s, flags=re.I)
     return s
 
 
@@ -491,41 +522,59 @@ def write_outputs(entries, stats, tested):
     os.makedirs(DOCS_DIR, exist_ok=True)
     cat_order = {c: i for i, c in enumerate(CATEGORIES)}
     entries.sort(key=lambda e: (cat_order.get(e["category"], 9), channel_sort_key(e["channel"]), e["url"]))
-    lines = ['#EXTM3U x-tvg-url="https://live.fanmingming.cn/e.xml"']
-    for e in entries:
-        lines.append(f'#EXTINF:-1 tvg-name="{e["channel"]}" group-title="{e["category"]}",{e["channel"]}')
-        lines.append(e["url"])
+    apply_main = _FILTER.get("apply_to_main", False)
+    main_entries = [e for e in entries if not (apply_main and is_filtered_channel(e["channel"], e["category"]))]
+    clean_entries = [e for e in entries if not is_filtered_channel(e["channel"], e["category"])]
+
+    def m3u_text(items):
+        lines = ['#EXTM3U x-tvg-url="https://live.fanmingming.cn/e.xml"']
+        for e in items:
+            lines.append(f'#EXTINF:-1 tvg-name="{e["channel"]}" group-title="{e["category"]}",{e["channel"]}')
+            lines.append(e["url"])
+        return "\n".join(lines) + "\n"
+
     with open(os.path.join(DOCS_DIR, "ipv6.m3u"), "w", encoding="utf-8") as f:
-        f.write("\n".join(lines) + "\n")
+        f.write(m3u_text(main_entries))
+    with open(os.path.join(DOCS_DIR, "ipv6_clean.m3u"), "w", encoding="utf-8") as f:
+        f.write(m3u_text(clean_entries))
     with open(os.path.join(DOCS_DIR, "ipv6.json"), "w", encoding="utf-8") as f:
         json.dump({"generated_at": time.strftime("%Y-%m-%dT%H:%M:%S+08:00"),
-                   "stats": stats, "tested": tested, "entries": entries},
+                   "stats": stats, "tested": tested, "entries": main_entries},
                   f, ensure_ascii=False, indent=2)
     cats = {}
-    for e in entries:
+    for e in main_entries:
         cats.setdefault(e["category"], set()).add(e["channel"])
-    ok_cnt = sum(1 for e in entries if e["status"] == "ok")
-    segments = len({e.get("prefix") or prefix_of(e["url"]) for e in entries})
+    clean_cats = {}
+    for e in clean_entries:
+        clean_cats.setdefault(e["category"], set()).add(e["channel"])
+    ok_cnt = sum(1 for e in main_entries if e["status"] == "ok")
+    segments = len({e.get("prefix") or prefix_of(e["url"]) for e in main_entries})
     rep = [
         "# IPv6 直播源汇总报告", "",
         f"- 生成时间：{time.strftime('%Y-%m-%d %H:%M:%S')}",
         f"- 采集原始条目：{stats['raw']}，无效/非IPv6：{stats['invalid']}，无效频道名：{stats['uncat']}，重复：{stats['dup']}",
-        f"- 最终条目：{len(entries)} 条，频道：{sum(len(v) for v in cats.values())} 个，不同 IPv6 网段：{segments} 个",
+        f"- 最终条目：{len(main_entries)} 条，频道：{sum(len(v) for v in cats.values())} 个，不同 IPv6 网段：{segments} 个",
+        f"- 干净版（ipv6_clean.m3u）：{len(clean_entries)} 条，频道：{sum(len(v) for v in clean_cats.values())} 个",
         f"- 实际取流测试：{'已完成，可用 ' + str(ok_cnt) + ' 条' if tested else '未执行（当前环境无 IPv6 出口）'}",
         "",
-        "| 分类 | 频道数 | 线路数 |",
-        "| --- | ---: | ---: |",
+        "| 分类 | 频道数 | 线路数 | 干净版频道 | 干净版线路 |",
+        "| --- | ---: | ---: | ---: | ---: |",
     ]
     for c in CATEGORIES:
-        cnt = sum(1 for e in entries if e["category"] == c)
-        rep.append(f"| {c} | {len(cats.get(c, set()))} | {cnt} |")
+        cnt = sum(1 for e in main_entries if e["category"] == c)
+        ccnt = sum(1 for e in clean_entries if e["category"] == c)
+        rep.append(f"| {c} | {len(cats.get(c, set()))} | {cnt} | {len(clean_cats.get(c, set()))} | {ccnt} |")
     rep += [
         "",
-        "> 不同网段的线路全部保留，不做每频道条数上限；仅按 URL 去重，广告/跳转域名链接不收录。",
-        "> 「其他」包含购物、付费数字、少儿、教育、广播及未能归类的频道，先全部保留供本地实测后再自行筛选。",
-        "> 所有地址均为 `http(s)://[IPv6]/...` 格式，仅支持 IPv6 网络播放。",
-        "> 国内运营商 IPv6 直播源通常仅在本运营商 IPv6 网络内可用；请在家里宽带/手机 IPv6 下实测。",
-        "> 可用 `python ipv6_collect.py --check` 或 `一键测IPv6直播源.bat` 在 IPv6 网络环境下做真实取流验证。",
+        "## 规则（ipv6_rules.json）",
+        "",
+        f"- 主列表按规则过滤：{'开启' if apply_main else '关闭（保留全部「其他」频道）'}",
+        f"- 过滤词数量：{len(_FILTER.get('exclude_keywords', []))} 个；核心分类（央视/卫视/地方台）豁免：{'是' if not _FILTER.get('apply_to_core_categories', False) else '否'}",
+        "- 不同网段的线路全部保留，不做每频道条数上限；仅按 URL 去重，广告/跳转域名链接不收录。",
+        "- 央视数字频道按 1/2/3/4... 自然数升序，变体紧跟主频道；同频道线路连续排列。",
+        "- 所有地址均为 `http(s)://[IPv6]/...` 格式，仅支持 IPv6 网络播放。",
+        "- 国内运营商 IPv6 直播源通常仅在本运营商 IPv6 网络内可用；请在家里宽带/手机 IPv6 下实测。",
+        "- 可用 `python ipv6_collect.py --check` 或 `一键测IPv6直播源.bat` 在 IPv6 网络环境下做真实取流验证。",
     ]
     with open(os.path.join(DOCS_DIR, "ipv6_report.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(rep) + "\n")
@@ -552,9 +601,12 @@ def main():
     else:
         tested = False
     cats = write_outputs(entries, stats, tested)
-    log("输出已写入 docs/ipv6.m3u、ipv6.json、ipv6_report.md")
+    log("输出已写入 docs/ipv6.m3u、docs/ipv6_clean.m3u、docs/ipv6.json、docs/ipv6_report.md")
+    main_entries = [e for e in entries if not (_FILTER.get("apply_to_main", False) and is_filtered_channel(e["channel"], e["category"]))]
+    clean_entries = [e for e in entries if not is_filtered_channel(e["channel"], e["category"])]
+    log(f"干净版：{len(clean_entries)} 条（按规则剔除 {len(entries) - len(clean_entries)} 条）")
     for c in CATEGORIES:
-        log(f"  {c}: {len(cats.get(c, set()))} 个频道，{sum(1 for e in entries if e['category'] == c)} 条线路")
+        log(f"  {c}: {len(cats.get(c, set()))} 个频道，{sum(1 for e in main_entries if e['category'] == c)} 条线路")
 
 
 if __name__ == "__main__":
