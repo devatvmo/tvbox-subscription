@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-24T01:26:25+08:00",
+  "generated_at": "2026-12-24T20:55:21+08:00",
   "stats": {
     "raw": 9054,
     "invalid": 3173,
     "uncat": 3,
-    "dup": 1565,
+    "dup": 1563,
     "other_ad": 48,
     "prefixes": 32
   },
@@ -1103,7 +1103,7 @@
       "channel": "CCTV-3",
       "category": "央视",
       "prefix": "2409:8087:1a01",
-      "url": "http://[2409:8087:1a01:df::4041]:80/TVOD/88888888/224/3221225799/main.m3u8$IPV6•线路1",
+      "url": "http://[2409:8087:1a01:df::4041]:80/TVOD/88888888/224/3221225799/main.m3u8$IPV6•线路2",
       "group": "央视频道",
       "source": "github:alantang1977/IPTV_SuperB/output/live_ipv6.m3u",
       "status": "untested"
@@ -1499,7 +1499,7 @@
       "channel": "CCTV-3",
       "category": "央视",
       "prefix": "2409:8087:74f0",
-      "url": "http://[2409:8087:74f0:22::4]:6410/270000001111/1110000303/index.m3u8?channel-id=newtv&livemode=4&Contentid=1110000303$IPV6•线路2",
+      "url": "http://[2409:8087:74f0:22::4]:6410/270000001111/1110000303/index.m3u8?channel-id=newtv&livemode=4&Contentid=1110000303$IPV6•线路1",
       "group": "央视频道",
       "source": "github:alantang1977/IPTV_SuperB/output/live_ipv6.m3u",
       "status": "untested"
@@ -4172,7 +4172,7 @@
       "channel": "CCTV-8",
       "category": "央视",
       "prefix": "2409:8087:1a01",
-      "url": "http://[2409:8087:1a01:df::4051]:80/TVOD/88888888/224/3221225795/main.m3u8$IPV6•线路1",
+      "url": "http://[2409:8087:1a01:df::4051]:80/TVOD/88888888/224/3221225795/main.m3u8$IPV6•线路2",
       "group": "央视频道",
       "source": "github:alantang1977/IPTV_SuperB/output/live_ipv6.m3u",
       "status": "untested"
@@ -4559,7 +4559,7 @@
       "channel": "CCTV-8",
       "category": "央视",
       "prefix": "2409:8087:74f0",
-      "url": "http://[2409:8087:74f0:22::9]:6410/270000001111/1110000309/index.m3u8?channel-id=newtv&livemode=4&Contentid=1110000309$IPV6•线路2",
+      "url": "http://[2409:8087:74f0:22::9]:6410/270000001111/1110000309/index.m3u8?channel-id=newtv&livemode=4&Contentid=1110000309$IPV6•线路1",
       "group": "央视频道",
       "source": "github:alantang1977/IPTV_SuperB/output/live_ipv6.m3u",
       "status": "untested"
@@ -7799,7 +7799,7 @@
       "channel": "CCTV-15",
       "category": "央视",
       "prefix": "2409:8087:1a01",
-      "url": "http://[2409:8087:1a01:df::4033]:80/TVOD/88888888/224/3221226127/main.m3u8$IPV6•线路1",
+      "url": "http://[2409:8087:1a01:df::4033]:80/TVOD/88888888/224/3221226127/main.m3u8$IPV6•线路2",
       "group": "央视频道",
       "source": "github:alantang1977/IPTV_SuperB/output/live_ipv6.m3u",
       "status": "untested"
@@ -8276,7 +8276,7 @@
       "channel": "CCTV-15",
       "category": "央视",
       "prefix": "2409:8087:74f0",
-      "url": "http://[2409:8087:74f0:22::4]:6410/270000001128/9900000512/index.m3u8?channel-id=newtv&livemode=4&Contentid=9900000512$IPV6•线路2",
+      "url": "http://[2409:8087:74f0:22::4]:6410/270000001128/9900000512/index.m3u8?channel-id=newtv&livemode=4&Contentid=9900000512$IPV6•线路1",
       "group": "央视频道",
       "source": "github:alantang1977/IPTV_SuperB/output/live_ipv6.m3u",
       "status": "untested"
@@ -8699,7 +8699,7 @@
       "channel": "CCTV-17",
       "category": "央视",
       "prefix": "2409:8087:1a01",
-      "url": "http://[2409:8087:1a01:df::4025]:80/TVOD/88888888/224/3221225708/main.m3u8$IPV6•线路1",
+      "url": "http://[2409:8087:1a01:df::4025]:80/TVOD/88888888/224/3221225708/main.m3u8$IPV6•线路2",
       "group": "央视频道",
       "source": "github:alantang1977/IPTV_SuperB/output/live_ipv6.m3u",
       "status": "untested"
@@ -9185,7 +9185,7 @@
       "channel": "CCTV-17",
       "category": "央视",
       "prefix": "2409:8087:74f0",
-      "url": "http://[2409:8087:74f0:22::4]:6410/270000001128/9900000513/index.m3u8?channel-id=newtv&livemode=4&Contentid=9900000513$IPV6•线路2",
+      "url": "http://[2409:8087:74f0:22::4]:6410/270000001128/9900000513/index.m3u8?channel-id=newtv&livemode=4&Contentid=9900000513$IPV6•线路1",
       "group": "央视频道",
       "source": "github:alantang1977/IPTV_SuperB/output/live_ipv6.m3u",
       "status": "untested"
@@ -14567,7 +14567,7 @@
       "channel": "浙江卫视",
       "category": "卫视",
       "prefix": "2409:8087:1a01",
-      "url": "http://[2409:8087:1a01:df::4043]:80/TVOD/88888888/224/3221225959/main.m3u8$IPV6•线路1",
+      "url": "http://[2409:8087:1a01:df::4043]:80/TVOD/88888888/224/3221225959/main.m3u8$IPV6•线路15",
       "group": "卫视频道",
       "source": "github:alantang1977/IPTV_SuperB/output/live_ipv6.m3u",
       "status": "untested"
@@ -14804,6 +14804,15 @@
       "url": "http://[2409:8087:5e00:24::1e]:6060/200000001898/460000089800010070/1.m3u8",
       "group": "卫视",
       "source": "github:vvsolo/miru-extension-MyIPTV-sources/ipv6.m3u",
+      "status": "untested"
+    },
+    {
+      "channel": "浙江卫视",
+      "category": "卫视",
+      "prefix": "2409:8087:5e00",
+      "url": "http://[2409:8087:5e00:24::1e]:6060/200000001898/460000089800010070/1.m3u8$IPV6•线路2",
+      "group": "卫视频道",
+      "source": "github:alantang1977/IPTV_SuperB/output/live_ipv6.m3u",
       "status": "untested"
     },
     {
@@ -15062,7 +15071,7 @@
       "channel": "浙江卫视",
       "category": "卫视",
       "prefix": "2409:8087:5e08",
-      "url": "http://[2409:8087:5e08:24::12]:6610/200000001898/460000089800010070/1.m3u8?IASHttpSessionId=RR1014820230313082645004481$IPV6•线路12",
+      "url": "http://[2409:8087:5e08:24::12]:6610/200000001898/460000089800010070/1.m3u8?IASHttpSessionId=RR1014820230313082645004481$IPV6•线路11",
       "group": "卫视频道",
       "source": "github:alantang1977/IPTV_SuperB/output/live_ipv6.m3u",
       "status": "untested"
@@ -15107,7 +15116,7 @@
       "channel": "浙江卫视",
       "category": "卫视",
       "prefix": "2409:8087:74f0",
-      "url": "http://[2409:8087:74f0:22::4]:6410/270000001128/9900000531/index.m3u8?channel-id=newtv&livemode=4&Contentid=9900000272$IPV6•线路4",
+      "url": "http://[2409:8087:74f0:22::4]:6410/270000001128/9900000531/index.m3u8?channel-id=newtv&livemode=4&Contentid=9900000272$IPV6•线路3",
       "group": "卫视频道",
       "source": "github:alantang1977/IPTV_SuperB/output/live_ipv6.m3u",
       "status": "untested"
@@ -15116,7 +15125,7 @@
       "channel": "浙江卫视",
       "category": "卫视",
       "prefix": "2409:8087:74f0",
-      "url": "http://[2409:8087:74f0:22::4]:6410/270000001128/9900000531/index.m3u8?channel-id=newtv&livemode=4&Contentid=9900000275$IPV6•线路14",
+      "url": "http://[2409:8087:74f0:22::4]:6410/270000001128/9900000531/index.m3u8?channel-id=newtv&livemode=4&Contentid=9900000275$IPV6•线路13",
       "group": "卫视频道",
       "source": "github:alantang1977/IPTV_SuperB/output/live_ipv6.m3u",
       "status": "untested"
@@ -15125,7 +15134,7 @@
       "channel": "浙江卫视",
       "category": "卫视",
       "prefix": "2409:8087:74f0",
-      "url": "http://[2409:8087:74f0:22::4]:6410/270000001128/9900000531/index.m3u8?channel-id=newtv&livemode=4&Contentid=9900000289$IPV6•线路9",
+      "url": "http://[2409:8087:74f0:22::4]:6410/270000001128/9900000531/index.m3u8?channel-id=newtv&livemode=4&Contentid=9900000289$IPV6•线路8",
       "group": "卫视频道",
       "source": "github:alantang1977/IPTV_SuperB/output/live_ipv6.m3u",
       "status": "untested"
@@ -15134,7 +15143,7 @@
       "channel": "浙江卫视",
       "category": "卫视",
       "prefix": "2409:8087:74f0",
-      "url": "http://[2409:8087:74f0:22::4]:6410/270000001128/9900000531/index.m3u8?channel-id=newtv&livemode=4&Contentid=9900000293$IPV6•线路10",
+      "url": "http://[2409:8087:74f0:22::4]:6410/270000001128/9900000531/index.m3u8?channel-id=newtv&livemode=4&Contentid=9900000293$IPV6•线路9",
       "group": "卫视频道",
       "source": "github:alantang1977/IPTV_SuperB/output/live_ipv6.m3u",
       "status": "untested"
@@ -15143,7 +15152,7 @@
       "channel": "浙江卫视",
       "category": "卫视",
       "prefix": "2409:8087:74f0",
-      "url": "http://[2409:8087:74f0:22::4]:6410/270000001128/9900000531/index.m3u8?channel-id=newtv&livemode=4&Contentid=9900000307$IPV6•线路6",
+      "url": "http://[2409:8087:74f0:22::4]:6410/270000001128/9900000531/index.m3u8?channel-id=newtv&livemode=4&Contentid=9900000307$IPV6•线路5",
       "group": "卫视频道",
       "source": "github:alantang1977/IPTV_SuperB/output/live_ipv6.m3u",
       "status": "untested"
@@ -15152,7 +15161,7 @@
       "channel": "浙江卫视",
       "category": "卫视",
       "prefix": "2409:8087:74f0",
-      "url": "http://[2409:8087:74f0:22::4]:6410/270000001128/9900000531/index.m3u8?channel-id=newtv&livemode=4&Contentid=9900000311$IPV6•线路11",
+      "url": "http://[2409:8087:74f0:22::4]:6410/270000001128/9900000531/index.m3u8?channel-id=newtv&livemode=4&Contentid=9900000311$IPV6•线路10",
       "group": "卫视频道",
       "source": "github:alantang1977/IPTV_SuperB/output/live_ipv6.m3u",
       "status": "untested"
@@ -15161,7 +15170,7 @@
       "channel": "浙江卫视",
       "category": "卫视",
       "prefix": "2409:8087:74f0",
-      "url": "http://[2409:8087:74f0:22::4]:6410/270000001128/9900000531/index.m3u8?channel-id=newtv&livemode=4&Contentid=9900000368$IPV6•线路8",
+      "url": "http://[2409:8087:74f0:22::4]:6410/270000001128/9900000531/index.m3u8?channel-id=newtv&livemode=4&Contentid=9900000368$IPV6•线路7",
       "group": "卫视频道",
       "source": "github:alantang1977/IPTV_SuperB/output/live_ipv6.m3u",
       "status": "untested"
@@ -15170,7 +15179,7 @@
       "channel": "浙江卫视",
       "category": "卫视",
       "prefix": "2409:8087:74f0",
-      "url": "http://[2409:8087:74f0:22::4]:6410/270000001128/9900000531/index.m3u8?channel-id=newtv&livemode=4&Contentid=9900000370$IPV6•线路7",
+      "url": "http://[2409:8087:74f0:22::4]:6410/270000001128/9900000531/index.m3u8?channel-id=newtv&livemode=4&Contentid=9900000370$IPV6•线路6",
       "group": "卫视频道",
       "source": "github:alantang1977/IPTV_SuperB/output/live_ipv6.m3u",
       "status": "untested"
@@ -15179,7 +15188,7 @@
       "channel": "浙江卫视",
       "category": "卫视",
       "prefix": "2409:8087:74f0",
-      "url": "http://[2409:8087:74f0:22::4]:6410/270000001128/9900000531/index.m3u8?channel-id=newtv&livemode=4&Contentid=9900000377$IPV6•线路15",
+      "url": "http://[2409:8087:74f0:22::4]:6410/270000001128/9900000531/index.m3u8?channel-id=newtv&livemode=4&Contentid=9900000377$IPV6•线路14",
       "group": "卫视频道",
       "source": "github:alantang1977/IPTV_SuperB/output/live_ipv6.m3u",
       "status": "untested"
@@ -15188,7 +15197,7 @@
       "channel": "浙江卫视",
       "category": "卫视",
       "prefix": "2409:8087:74f0",
-      "url": "http://[2409:8087:74f0:22::4]:6410/270000001128/9900000531/index.m3u8?channel-id=newtv&livemode=4&Contentid=9900000379$IPV6•线路13",
+      "url": "http://[2409:8087:74f0:22::4]:6410/270000001128/9900000531/index.m3u8?channel-id=newtv&livemode=4&Contentid=9900000379$IPV6•线路12",
       "group": "卫视频道",
       "source": "github:alantang1977/IPTV_SuperB/output/live_ipv6.m3u",
       "status": "untested"
@@ -15197,7 +15206,7 @@
       "channel": "浙江卫视",
       "category": "卫视",
       "prefix": "2409:8087:74f0",
-      "url": "http://[2409:8087:74f0:22::4]:6410/270000001128/9900000531/index.m3u8?channel-id=newtv&livemode=4&Contentid=9900000385$IPV6•线路5",
+      "url": "http://[2409:8087:74f0:22::4]:6410/270000001128/9900000531/index.m3u8?channel-id=newtv&livemode=4&Contentid=9900000385$IPV6•线路4",
       "group": "卫视频道",
       "source": "github:alantang1977/IPTV_SuperB/output/live_ipv6.m3u",
       "status": "untested"
@@ -15206,7 +15215,7 @@
       "channel": "浙江卫视",
       "category": "卫视",
       "prefix": "2409:8087:74f0",
-      "url": "http://[2409:8087:74f0:22::5]:6410/270000001128/9900000531/index.m3u8?channel-id=newtv&livemode=4&Contentid=9900000531$IPV6•线路2",
+      "url": "http://[2409:8087:74f0:22::5]:6410/270000001128/9900000531/index.m3u8?channel-id=newtv&livemode=4&Contentid=9900000531$IPV6•线路1",
       "group": "卫视频道",
       "source": "github:alantang1977/IPTV_SuperB/output/live_ipv6.m3u",
       "status": "untested"
@@ -15818,7 +15827,7 @@
       "channel": "东南卫视",
       "category": "卫视",
       "prefix": "2409:8087:1a01",
-      "url": "http://[2409:8087:1a01:df::4035]:80/TVOD/88888888/224/3221225950/main.m3u8$IPV6•线路1",
+      "url": "http://[2409:8087:1a01:df::4035]:80/TVOD/88888888/224/3221225950/main.m3u8$IPV6•线路3",
       "group": "卫视频道",
       "source": "github:alantang1977/IPTV_SuperB/output/live_ipv6.m3u",
       "status": "untested"
@@ -16088,6 +16097,15 @@
       "channel": "东南卫视",
       "category": "卫视",
       "prefix": "2409:8087:5e00",
+      "url": "http://[2409:8087:5e00:24::1e]:6060/200000001898/460000089800010096/1.m3u8$IPV6•线路2",
+      "group": "卫视频道",
+      "source": "github:alantang1977/IPTV_SuperB/output/live_ipv6.m3u",
+      "status": "untested"
+    },
+    {
+      "channel": "东南卫视",
+      "category": "卫视",
+      "prefix": "2409:8087:5e00",
       "url": "http://[2409:8087:5e00:24::1e]:6060/200000001898/460000089800010096/1.m3u8$IPV6•线路3",
       "group": "🐻┃卫视频道",
       "source": "github:alantang1977/iptv_api/output/live_ipv6.m3u",
@@ -16331,7 +16349,7 @@
       "channel": "东南卫视",
       "category": "卫视",
       "prefix": "2409:8087:74f0",
-      "url": "http://[2409:8087:74f0:22::4]:6610/270000001128/9900000519/index.m3u8?channel-id=newtv&livemode=4&Contentid=9900000519$IPV6•线路2",
+      "url": "http://[2409:8087:74f0:22::4]:6610/270000001128/9900000519/index.m3u8?channel-id=newtv&livemode=4&Contentid=9900000519$IPV6•线路1",
       "group": "卫视频道",
       "source": "github:alantang1977/IPTV_SuperB/output/live_ipv6.m3u",
       "status": "untested"
@@ -17969,7 +17987,7 @@
       "channel": "河南卫视",
       "category": "卫视",
       "prefix": "2409:8087:5e00",
-      "url": "http://[2409:8087:5e00:24::1e]:6060/000000001000/7304224304099543804/1.m3u8$IPV6•线路1",
+      "url": "http://[2409:8087:5e00:24::1e]:6060/000000001000/7304224304099543804/1.m3u8$IPV6•线路2",
       "group": "卫视频道",
       "source": "github:alantang1977/IPTV_SuperB/output/live_ipv6.m3u",
       "status": "untested"
@@ -18059,7 +18077,7 @@
       "channel": "河南卫视",
       "category": "卫视",
       "prefix": "2409:8087:74f0",
-      "url": "http://[2409:8087:74f0:22::7]:6410/270000001128/9900000027/index.m3u8?channel-id=newtv&livemode=4&Contentid=9900000027$IPV6•线路2",
+      "url": "http://[2409:8087:74f0:22::7]:6410/270000001128/9900000027/index.m3u8?channel-id=newtv&livemode=4&Contentid=9900000027$IPV6•线路1",
       "group": "卫视频道",
       "source": "github:alantang1977/IPTV_SuperB/output/live_ipv6.m3u",
       "status": "untested"
@@ -22757,7 +22775,7 @@
       "channel": "贵州卫视",
       "category": "卫视",
       "prefix": "2409:8087:1a01",
-      "url": "http://[2409:8087:1a01:df::4030]:80/TVOD/88888888/224/3221225974/main.m3u8$IPV6•线路1",
+      "url": "http://[2409:8087:1a01:df::4030]:80/TVOD/88888888/224/3221225974/main.m3u8$IPV6•线路3",
       "group": "卫视频道",
       "source": "github:alantang1977/IPTV_SuperB/output/live_ipv6.m3u",
       "status": "untested"
@@ -23045,7 +23063,7 @@
       "channel": "贵州卫视",
       "category": "卫视",
       "prefix": "2409:8087:5e00",
-      "url": "http://[2409:8087:5e00:24::1e]:6060/200000001898/460000089800010100/1.m3u8$IPV6•线路3",
+      "url": "http://[2409:8087:5e00:24::1e]:6060/200000001898/460000089800010100/1.m3u8$IPV6•线路2",
       "group": "卫视频道",
       "source": "github:alantang1977/IPTV_SuperB/output/live_ipv6.m3u",
       "status": "untested"
@@ -23297,7 +23315,7 @@
       "channel": "贵州卫视",
       "category": "卫视",
       "prefix": "2409:8087:74f0",
-      "url": "http://[2409:8087:74f0:22::7]:6410/270000001128/9900000036/index.m3u8?channel-id=newtv&livemode=4&Contentid=9900000036$IPV6•线路2",
+      "url": "http://[2409:8087:74f0:22::7]:6410/270000001128/9900000036/index.m3u8?channel-id=newtv&livemode=4&Contentid=9900000036$IPV6•线路1",
       "group": "卫视频道",
       "source": "github:alantang1977/IPTV_SuperB/output/live_ipv6.m3u",
       "status": "untested"
@@ -28833,8 +28851,8 @@
       "category": "其他",
       "prefix": "2409:8087:7000",
       "url": "http://[2409:8087:7000:20:1000::22]:6060/yinhe/2/ch00000090990000002055/index.m3u8?virtualDomain=yinhe.live_hls.zte.com",
-      "group": "央视频道",
-      "source": "github:sqrsus/tv/ipv6.m3u",
+      "group": "其他",
+      "source": "github:wuxieyan/IPTV/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -28941,8 +28959,8 @@
       "category": "其他",
       "prefix": "2409:8087:7000",
       "url": "http://[2409:8087:7000:20:1000::22]:6060/yinhe/2/ch00000090990000002085/index.m3u8?virtualDomain=yinhe.live_hls.zte.com",
-      "group": "央视频道",
-      "source": "github:sqrsus/tv/ipv6.m3u",
+      "group": "其他",
+      "source": "github:wuxieyan/IPTV/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -29049,8 +29067,8 @@
       "category": "其他",
       "prefix": "2409:8087:7000",
       "url": "http://[2409:8087:7000:20:1000::22]:6060/yinhe/2/ch00000090990000002065/index.m3u8?virtualDomain=yinhe.live_hls.zte.com",
-      "group": "央视频道",
-      "source": "github:sqrsus/tv/ipv6.m3u",
+      "group": "其他",
+      "source": "github:wuxieyan/IPTV/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -29884,6 +29902,15 @@
     {
       "channel": "NewTV古装剧场",
       "category": "其他",
+      "prefix": "2409:8087:1a01",
+      "url": "http://[2409:8087:1a01:df::7005]/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221225663/index.m3u8",
+      "group": "NewTV",
+      "source": "github:vvsolo/miru-extension-MyIPTV-sources/ipv6.m3u",
+      "status": "untested"
+    },
+    {
+      "channel": "NewTV古装剧场",
+      "category": "其他",
       "prefix": "2409:8087:5e00",
       "url": "http://[2409:8087:5e00:24::2d]:6610/000000001000/1/2000000003000000024/index.m3u8?channel-id=hnbblive&Contentid=2000000003000000024&livemode=1&stbId=YanG-1989",
       "group": "NewTV频道",
@@ -30194,6 +30221,15 @@
       "url": "http://[2409:8087:5e00:24::2d]:6610/000000001000/1/2000000003000000018/index.m3u8?channel-id=hnbblive&Contentid=2000000003000000018&livemode=1&stbId=YanG-1989",
       "group": "NewTV频道",
       "source": "github:suxuang/myIPTV/ipv6.m3u",
+      "status": "untested"
+    },
+    {
+      "channel": "NewTV炫舞未来",
+      "category": "其他",
+      "prefix": "2409:8087:1a01",
+      "url": "http://[2409:8087:1a01:df::7005]/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221225719/index.m3u8",
+      "group": "NewTV",
+      "source": "github:vvsolo/miru-extension-MyIPTV-sources/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -32669,15 +32705,6 @@
       "url": "http://[2409:8087:3408:20:5040::106]:18890/PLTV/88888888/224/3221226760/index.m3u8",
       "group": "",
       "source": "github:asdjkl6/asdjkl6.github.io/m3u/福建福州移动IPv6.m3u",
-      "status": "untested"
-    },
-    {
-      "channel": "古装剧场",
-      "category": "其他",
-      "prefix": "2409:8087:1a01",
-      "url": "http://[2409:8087:1a01:df::7005]/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221225663/index.m3u8",
-      "group": "NewTV频道",
-      "source": "github:xavier111222/tv/ipv6.m3u.txt",
       "status": "untested"
     },
     {
@@ -36089,15 +36116,6 @@
       "url": "http://[2409:8087:74d6:22::7]:6410/270000001128/9900000099/index.m3u8?",
       "group": "数字频道",
       "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
-      "status": "untested"
-    },
-    {
-      "channel": "炫舞未来",
-      "category": "其他",
-      "prefix": "2409:8087:1a01",
-      "url": "http://[2409:8087:1a01:df::7005]/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221225719/index.m3u8",
-      "group": "NewTV频道",
-      "source": "github:xavier111222/tv/ipv6.m3u.txt",
       "status": "untested"
     },
     {
