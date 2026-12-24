@@ -111,6 +111,10 @@ _FILTER = RULES.get("filter", {})
 _NORMALIZE = RULES.get("normalize", {})
 _SORT = RULES.get("sort", {})
 _SEEDS = RULES.get("seeds", {})
+_WEISHI_PROVINCE_ORDER = _SORT.get("weishi_province_order", [])
+_WEISHI_CHANNEL_PROVINCE = _SORT.get("weishi_channel_province", {})
+_WEISHI_PROVINCE_IDX = {p: i for i, p in enumerate(_WEISHI_PROVINCE_ORDER)}
+_WEISHI_MAIN_ALIASES = set(_SORT.get("weishi_main_aliases", []))
 if _SEEDS.get("github_files"):
     SEED_FILES = [tuple(x) for x in _SEEDS["github_files"]]
 if _SEEDS.get("direct_urls"):
@@ -244,14 +248,34 @@ def natural_key(text):
     return tuple((1, "", int(p)) if p.isdigit() else (0, p.lower(), 0) for p in parts if p)
 
 
-def channel_sort_key(name):
-    """央视数字频道按 1/2/3/4... 升序，同名变体紧跟主频道；其余按自然顺序。"""
+def weishi_province_index(name):
+    """返回卫视频道在省级行政区顺序表中的序号，未匹配返回 999。"""
+    prov = _WEISHI_CHANNEL_PROVINCE.get(name)
+    if prov is None:
+        for p in _WEISHI_PROVINCE_ORDER:
+            if p in ("中国香港", "中国澳门", "中国台湾"):
+                continue
+            if p in name:
+                prov = p
+                break
+    if prov is None:
+        return 999
+    return _WEISHI_PROVINCE_IDX.get(prov, 999)
+
+
+def channel_sort_key(name, category=""):
+    """央视按数字自然序；卫视按省份顺序（同省主频道优先）；其余按自然顺序。"""
+    if category == "卫视":
+        pidx = weishi_province_index(name)
+        prov = _WEISHI_PROVINCE_ORDER[pidx] if pidx < len(_WEISHI_PROVINCE_ORDER) else ""
+        main = 0 if (prov and (name == prov + "卫视" or name in _WEISHI_MAIN_ALIASES)) else 1
+        return (0, pidx, main, natural_key(name))
     m = re.match(r"^CCTV-(\d{1,2})(?!\d)", name, re.I)
     if m:
-        return (0, int(m.group(1)), natural_key(name))
+        return (1, int(m.group(1)), 0, natural_key(name))
     if CCTV_RE.search(name):
-        return (1, 0, natural_key(name))
-    return (2, 0, natural_key(name))
+        return (2, 0, 0, natural_key(name))
+    return (3, 0, 0, natural_key(name))
 
 
 def prefix_of(url):
@@ -427,7 +451,7 @@ def process_sites(raw_items):
             "status": "untested",
         })
     cat_order = {c: i for i, c in enumerate(CATEGORIES)}
-    final.sort(key=lambda e: (cat_order.get(e["category"], 9), channel_sort_key(e["channel"]), e["url"]))
+    final.sort(key=lambda e: (cat_order.get(e["category"], 9), channel_sort_key(e["channel"], e["category"]), e["url"]))
     stats["prefixes"] = len(prefixes)
     return final, stats
 
@@ -521,7 +545,7 @@ def run_check(entries):
 def write_outputs(entries, stats, tested):
     os.makedirs(DOCS_DIR, exist_ok=True)
     cat_order = {c: i for i, c in enumerate(CATEGORIES)}
-    entries.sort(key=lambda e: (cat_order.get(e["category"], 9), channel_sort_key(e["channel"]), e["url"]))
+    entries.sort(key=lambda e: (cat_order.get(e["category"], 9), channel_sort_key(e["channel"], e["category"]), e["url"]))
     apply_main = _FILTER.get("apply_to_main", False)
     main_entries = [e for e in entries if not (apply_main and is_filtered_channel(e["channel"], e["category"]))]
     clean_entries = [e for e in entries if not is_filtered_channel(e["channel"], e["category"])]
@@ -572,6 +596,7 @@ def write_outputs(entries, stats, tested):
         f"- 过滤词数量：{len(_FILTER.get('exclude_keywords', []))} 个；核心分类（央视/卫视/地方台）豁免：{'是' if not _FILTER.get('apply_to_core_categories', False) else '否'}",
         "- 不同网段的线路全部保留，不做每频道条数上限；仅按 URL 去重，广告/跳转域名链接不收录。",
         "- 央视数字频道按 1/2/3/4... 自然数升序，变体紧跟主频道；同频道线路连续排列。",
+        "- 卫视频道按省级行政区顺序排列（北京→天津→河北→…→新疆），同省主卫视优先、子频道紧跟，未匹配省份的排在卫视末尾；省份与频道归属见 `ipv6_rules.json` 的 `sort.weishi_province_order` / `weishi_channel_province`。",
         "- 所有地址均为 `http(s)://[IPv6]/...` 格式，仅支持 IPv6 网络播放。",
         "- 国内运营商 IPv6 直播源通常仅在本运营商 IPv6 网络内可用；请在家里宽带/手机 IPv6 下实测。",
         "- 可用 `python ipv6_collect.py --check` 或 `一键测IPv6直播源.bat` 在 IPv6 网络环境下做真实取流验证。",
