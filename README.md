@@ -39,7 +39,7 @@ CDN 直接读仓库文件，盒子无需访问 GitHub；首页每个地址下也
 
 IPv6 采集、过滤、归一、排序与种子清单统一在 `ipv6_rules.json` 配置：`filter.apply_to_main` 设为 `true` 可让主列表直接应用过滤；`filter.exclude_keywords` 只作用于「其他」类，央视/卫视/地方台默认豁免，避免误删 CCTV-5、CCTV-14 等。
 
-想筛出自己网络实际能播的线路：在支持 IPv6 的电脑上双击运行 `一键测IPv6直播源.bat`（或 `python ipv6_check.py`），会实际取 m3u8 和视频分片验证，生成 `docs/ipv6_verified.m3u` 和实测报告。
+想筛出自己网络实际能播的线路：下载实测工具包 `https://devatvmo.github.io/tvbox-subscription/ipv6_test_kit.zip`，解压后在支持 IPv6 的电脑上双击 `一键测IPv6直播源.bat`（或 `python ipv6_check.py`），会实际取 m3u8 和视频分片验证，生成 `docs/ipv6_verified.m3u` 和实测报告。
 
 ## 筛选规则
 
