@@ -6291,7 +6291,7 @@ http://[2409:8087:5e01:34::21]:6610/ZTE_CMS/00000001000000060000000000000221/ind
 http://[2409:8087:5e01:34::22]:6610/ZTE_CMS/00000001000000060000000000000221/index.m3u8?IAS
 #EXTINF:-1 tvg-name="CETV-2空中课堂" group-title="其他",CETV-2空中课堂
 http://[2409:8087:5e01:34::23]:6610/ZTE_CMS/00000001000000060000000000000221/index.m3u8?IAS
-#EXTINF:-1 tvg-name="CETV-3" group-title="其他",CETV-3
+#EXTINF:-1 tvg-name="CETV-3教育服务" group-title="其他",CETV-3教育服务
 http://[2409:8087:7004:20:1000::22]:6610/yinhe/2/ch00000090990000001309/index.m3u8?virtualDomain=yinhe.live_hls.zte.com
 #EXTINF:-1 tvg-name="CETV-4" group-title="其他",CETV-4
 http://[2409:8087:1a0b:df::4020]:80/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221225783/index.m3u8

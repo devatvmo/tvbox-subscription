@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-24T08:18:11+08:00",
+  "generated_at": "2026-12-24T00:19:15+08:00",
   "stats": {
-    "raw": 8972,
-    "invalid": 3146,
+    "raw": 9054,
+    "invalid": 3173,
     "uncat": 3,
-    "dup": 1510,
+    "dup": 1565,
     "other_ad": 48,
     "prefixes": 32
   },
@@ -520,7 +520,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::2]:6610/000000001000/1000000001000018602/index.m3u8?channel-id=ystenlive&Contentid=1000000001000018602&livemode=1&stbId=3",
       "group": "央视频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -1194,8 +1194,8 @@
       "category": "央视",
       "prefix": "2409:8087:1a01",
       "url": "http://[2409:8087:1a01:df::7005]:80/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221226021/index.m3u8",
-      "group": "央视",
-      "source": "github:drangjchen/IPTV/M3U/ipv6.m3u",
+      "group": "央视频道",
+      "source": "github:imDazui/Tvlist-awesome-m3u-m3u8/m3u/移动ipv6.m3u",
       "status": "untested"
     },
     {
@@ -1456,7 +1456,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::17]:6610/000000001000/5000000004000008883/index.m3u8?channel-id=bestzb&Contentid=5000000004000008883&livemode=1&stbId=3",
       "group": "央视频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -2572,7 +2572,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::17]:6610/000000001000/5000000004000008885/index.m3u8?channel-id=bestzb&Contentid=5000000004000008885&livemode=1&stbId=3",
       "group": "央视频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -3085,7 +3085,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::17]:6610/000000001000/5000000011000031127/index.m3u8?channel-id=bestzb&Contentid=5000000011000031127&livemode=1&stbId=3",
       "group": "央视频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -3553,7 +3553,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::17]:6610/000000001000/5000000004000008886/index.m3u8?channel-id=bestzb&Contentid=5000000004000008886&livemode=1&stbId=3",
       "group": "央视频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -4507,7 +4507,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::17]:6610/000000001000/5000000004000008888/index.m3u8?channel-id=bestzb&Contentid=5000000004000008888&livemode=1&stbId=3",
       "group": "央视频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -5047,7 +5047,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::17]:6610/000000001000/6000000001000032162/index.m3u8?channel-id=wasusyt&Contentid=6000000001000032162&livemode=1&stbId=3",
       "group": "央视频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -5235,8 +5235,8 @@
       "category": "央视",
       "prefix": "2409:8087:1a01",
       "url": "http://[2409:8087:1a01:df::7005]:80/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221226473/index.m3u8",
-      "group": "央视",
-      "source": "github:drangjchen/IPTV/M3U/ipv6.m3u",
+      "group": "央视频道",
+      "source": "github:imDazui/Tvlist-awesome-m3u-m3u8/m3u/移动ipv6.m3u",
       "status": "untested"
     },
     {
@@ -5578,7 +5578,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::2]:6610/000000001000/5000000004000012827/index.m3u8?channel-id=bestzb&Contentid=5000000004000012827&livemode=1&stbId=3",
       "group": "央视频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -7171,7 +7171,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::2]:6610/000000001000/5000000011000031108/index.m3u8?channel-id=bestzb&Contentid=5000000011000031108&livemode=1&stbId=3",
       "group": "央视频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -8233,7 +8233,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::2]:6610/000000001000/5000000011000031109/index.m3u8?channel-id=bestzb&Contentid=5000000011000031109&livemode=1&stbId=3",
       "group": "央视频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -8367,8 +8367,8 @@
       "category": "央视",
       "prefix": "2409:8087:1a01",
       "url": "http://[2409:8087:1a01:df::7005]/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221226100/index.m3u8",
-      "group": "央视",
-      "source": "github:drangjchen/IPTV/M3U/ipv6.m3u",
+      "group": "央视频道",
+      "source": "github:imDazui/Tvlist-awesome-m3u-m3u8/m3u/移动ipv6.m3u",
       "status": "untested"
     },
     {
@@ -8611,7 +8611,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::17]:6610/000000001000/5000000008000023253/index.m3u8?channel-id=bestzb&Contentid=5000000008000023253&livemode=1&stbId=3",
       "group": "央视频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -8620,7 +8620,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::17]:6610/000000001000/5000000008000023254/index.m3u8?channel-id=bestzb&Contentid=5000000008000023254&livemode=1&stbId=3",
       "group": "央视频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -9898,7 +9898,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::2]:6610/000000001000/5000000004000031556/index.m3u8?channel-id=bestzb&Contentid=5000000004000031556&livemode=1&stbId=3",
       "group": "卫视频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -10573,7 +10573,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::2]:6610/000000001000/5000000004000006827/index.m3u8?channel-id=bestzb&Contentid=5000000004000006827&livemode=1&stbId=3",
       "group": "卫视频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -10707,8 +10707,8 @@
       "category": "卫视",
       "prefix": "2409:8087:1a01",
       "url": "http://[2409:8087:1a01:df::7005]:80/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221226406/index.m3u8",
-      "group": "卫视",
-      "source": "github:drangjchen/IPTV/M3U/ipv6.m3u",
+      "group": "卫视频道",
+      "source": "github:imDazui/Tvlist-awesome-m3u-m3u8/m3u/移动ipv6.m3u",
       "status": "untested"
     },
     {
@@ -11203,7 +11203,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::2]:6610/000000001000/5000000006000040016/index.m3u8?channel-id=bestzb&Contentid=5000000006000040016&livemode=1&stbId=3",
       "group": "卫视频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -11419,7 +11419,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::2]:6610/000000001000/1000000002000021220/index.m3u8?livemode=1&stbId=3&channel-id=ystenlive&Contentid=1000000002000021220",
       "group": "卫视频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -12085,7 +12085,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::2]:6610/000000001000/5000000004000011671/index.m3u8?channel-id=bestzb&Contentid=5000000004000011671&livemode=1&stbId=3",
       "group": "卫视频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -12201,8 +12201,8 @@
       "category": "卫视",
       "prefix": "2409:8087:1a01",
       "url": "http://[2409:8087:1a01:df::7005]:80/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221226397/index.m3u8",
-      "group": "卫视",
-      "source": "github:drangjchen/IPTV/M3U/ipv6.m3u",
+      "group": "卫视频道",
+      "source": "github:imDazui/Tvlist-awesome-m3u-m3u8/m3u/移动ipv6.m3u",
       "status": "untested"
     },
     {
@@ -12490,7 +12490,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::17]:6610/000000001000/1000000002000027730/index.m3u8?channel-id=ystenlive&Contentid=1000000002000027730&livemode=1&stbId=3",
       "group": "卫视频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -12607,7 +12607,7 @@
       "prefix": "2409:8087:1a0b",
       "url": "http://[2409:8087:1a0b:df::4020]:80/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221226516/index.m3u8",
       "group": "卫视频道",
-      "source": "github:liu673cn/box/libs/tv/ipv6.m3u",
+      "source": "github:imDazui/Tvlist-awesome-m3u-m3u8/m3u/移动ipv6.m3u",
       "status": "untested"
     },
     {
@@ -13228,7 +13228,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::17]:6610/000000001000/6000000001000016510/index.m3u8?channel-id=wasusyt&Contentid=6000000001000016510&livemode=1&stbId=3",
       "group": "卫视频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -13822,7 +13822,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::17]:6610/000000001000/1000000005000265018/index.m3u8?channel-id=ystenlive&Contentid=1000000005000265018&livemode=1&stbId=3",
       "group": "卫视频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -14425,7 +14425,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::17]:6610/000000001000/6000000001000014861/index.m3u8?channel-id=wasusyt&Contentid=6000000001000014861&livemode=1&stbId=3",
       "group": "卫视频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -15073,7 +15073,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::17]:6610/000000001000/6000000001000032070/index.m3u8?channel-id=wasusyt&Contentid=6000000001000032070&livemode=1&stbId=3",
       "group": "卫视频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -15712,7 +15712,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::2]:6610/000000001000/5000000004000023002/index.m3u8?channel-id=bestzb&Contentid=5000000004000023002&livemode=1&stbId=3",
       "group": "卫视频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -15891,8 +15891,8 @@
       "category": "卫视",
       "prefix": "2409:8087:1a01",
       "url": "http://[2409:8087:1a01:df::7005]:80/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221226341/index.m3u8",
-      "group": "卫视",
-      "source": "github:drangjchen/IPTV/M3U/ipv6.m3u",
+      "group": "卫视频道",
+      "source": "github:imDazui/Tvlist-awesome-m3u-m3u8/m3u/移动ipv6.m3u",
       "status": "untested"
     },
     {
@@ -16315,7 +16315,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::2]:6610/000000001000/1000000002000009263/index.m3u8?livemode=1&stbId=3&channel-id=ystenlive&Contentid=1000000002000009263",
       "group": "卫视频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -16477,7 +16477,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::2]:6610/000000001000/1000000005000266006/index.m3u8?livemode=1&stbId=10&channel-id=ystenlive&Contentid=1000000005000266006",
       "group": "卫视频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -16656,8 +16656,8 @@
       "category": "卫视",
       "prefix": "2409:8087:1a01",
       "url": "http://[2409:8087:1a01:df::7005]:80/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221226344/index.m3u8",
-      "group": "卫视",
-      "source": "github:drangjchen/IPTV/M3U/ipv6.m3u",
+      "group": "卫视频道",
+      "source": "github:imDazui/Tvlist-awesome-m3u-m3u8/m3u/移动ipv6.m3u",
       "status": "untested"
     },
     {
@@ -17044,7 +17044,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::2]:6610/000000001000/5000000004000011210/index.m3u8?channel-id=bestzb&Contentid=5000000004000011210&livemode=1&stbId=3",
       "group": "卫视频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -17611,7 +17611,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::17]:6610/000000001000/6000000001000004134/index.m3u8?channel-id=wasusyt&Contentid=6000000001000004134&livemode=1&stbId=3",
       "group": "卫视频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -17790,8 +17790,8 @@
       "category": "卫视",
       "prefix": "2409:8087:1a01",
       "url": "http://[2409:8087:1a01:df::7005]:80/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221226480/index.m3u8",
-      "group": "卫视",
-      "source": "github:drangjchen/IPTV/M3U/ipv6.m3u",
+      "group": "卫视频道",
+      "source": "github:imDazui/Tvlist-awesome-m3u-m3u8/m3u/移动ipv6.m3u",
       "status": "untested"
     },
     {
@@ -18043,7 +18043,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::17]:6610/000000001000/1000000002000027731/index.m3u8?channel-id=ystenlive&Contentid=1000000002000027731&livemode=1&stbId=3",
       "group": "卫视频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -18592,7 +18592,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::17]:6610/000000001000/6000000001000015436/index.m3u8?channel-id=wasusyt&Contentid=6000000001000015436&livemode=1&stbId=3",
       "group": "卫视频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -19168,7 +19168,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::17]:6610/000000001000/6000000001000018044/index.m3u8?channel-id=wasusyt&Contentid=6000000001000018044&livemode=1&stbId=3",
       "group": "卫视频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -19825,7 +19825,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::17]:6610/000000001000/6000000001000031076/index.m3u8?channel-id=wasusyt&Contentid=6000000001000031076&livemode=1&stbId=3",
       "group": "卫视频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -19951,7 +19951,7 @@
       "prefix": "2409:8087:1a0b",
       "url": "http://[2409:8087:1a0b:df::4020]:80/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221226442/index.m3u8",
       "group": "卫视频道",
-      "source": "github:liu673cn/box/libs/tv/ipv6.m3u",
+      "source": "github:imDazui/Tvlist-awesome-m3u-m3u8/m3u/移动ipv6.m3u",
       "status": "untested"
     },
     {
@@ -19960,7 +19960,7 @@
       "prefix": "2409:8087:5e00",
       "url": "http://[2409:8087:5e00:24::1e]:6060/000000001000/1000000002000011619/index.m3u8",
       "group": "卫视频道",
-      "source": "github:zhuxinfu88/tvlist/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -20311,7 +20311,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::17]:6610/000000001000/6000000001000002116/index.m3u8?channel-id=wasusyt&Contentid=6000000001000002116&livemode=1&stbId=3",
       "group": "卫视频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -20761,7 +20761,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::2]:6610/000000001000/5000000011000031118/index.m3u8?channel-id=bestzb&Contentid=5000000011000031118&livemode=1&stbId=3",
       "group": "卫视频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -20877,8 +20877,8 @@
       "category": "卫视",
       "prefix": "2409:8087:1a01",
       "url": "http://[2409:8087:1a01:df::7005]:80/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221226465/index.m3u8",
-      "group": "卫视",
-      "source": "github:drangjchen/IPTV/M3U/ipv6.m3u",
+      "group": "卫视频道",
+      "source": "github:imDazui/Tvlist-awesome-m3u-m3u8/m3u/移动ipv6.m3u",
       "status": "untested"
     },
     {
@@ -21292,7 +21292,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::2]:6610/000000001000/5000000004000006211/index.m3u8?channel-id=bestzb&Contentid=5000000004000006211&livemode=1&stbId=3",
       "group": "卫视频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -21399,8 +21399,8 @@
       "category": "卫视",
       "prefix": "2409:8087:5e00",
       "url": "http://[2409:8087:5e00:24::1e]:6060/000000001000/4600001000000000117/1.m3u8",
-      "group": "卫视",
-      "source": "github:drangjchen/IPTV/M3U/ipv6.m3u",
+      "group": "卫视频道",
+      "source": "github:imDazui/Tvlist-awesome-m3u-m3u8/m3u/移动ipv6.m3u",
       "status": "untested"
     },
     {
@@ -22039,7 +22039,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::2]:6610/000000001000/5000000004000025797/index.m3u8?channel-id=bestzb&Contentid=5000000004000025797&livemode=1&stbId=3",
       "group": "卫视频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -22227,8 +22227,8 @@
       "category": "卫视",
       "prefix": "2409:8087:1a01",
       "url": "http://[2409:8087:1a01:df::7005]:80/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221226338/index.m3u8",
-      "group": "卫视",
-      "source": "github:drangjchen/IPTV/M3U/ipv6.m3u",
+      "group": "卫视频道",
+      "source": "github:imDazui/Tvlist-awesome-m3u-m3u8/m3u/移动ipv6.m3u",
       "status": "untested"
     },
     {
@@ -22552,7 +22552,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::2]:6610/000000001000/1000000002000016825/index.m3u8?channel-id=ystenlive&Contentid=1000000002000016825&livemode=1&stbId=3",
       "group": "卫视频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -22651,7 +22651,7 @@
       "prefix": "2409:8087:1a0b",
       "url": "http://[2409:8087:1a0b:df::4005]:80/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221225660/index.m3u8",
       "group": "卫视频道",
-      "source": "github:liu673cn/box/libs/tv/ipv6.m3u",
+      "source": "github:imDazui/Tvlist-awesome-m3u-m3u8/m3u/移动ipv6.m3u",
       "status": "untested"
     },
     {
@@ -22678,7 +22678,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::2]:6610/000000001000/1000000005000266002/index.m3u8?livemode=1&stbId=10&channel-id=ystenlive&Contentid=1000000005000266002",
       "group": "卫视频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -22857,8 +22857,8 @@
       "category": "卫视",
       "prefix": "2409:8087:1a01",
       "url": "http://[2409:8087:1a01:df::7005]:80/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221226474/index.m3u8",
-      "group": "卫视",
-      "source": "github:drangjchen/IPTV/M3U/ipv6.m3u",
+      "group": "卫视频道",
+      "source": "github:imDazui/Tvlist-awesome-m3u-m3u8/m3u/移动ipv6.m3u",
       "status": "untested"
     },
     {
@@ -23281,7 +23281,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::2]:6610/000000001000/1000000002000003169/index.m3u8?livemode=1&stbId=10&channel-id=ystenlive&Contentid=1000000002000003169",
       "group": "卫视频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -23821,7 +23821,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::17]:6610/000000001000/1000000002000015894/index.m3u8?livemode=1&stbId=10&channel-id=ystenlive&Contentid=1000000002000015894",
       "group": "卫视频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -24001,7 +24001,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::2]:6610/000000001000/5000000006000040017/index.m3u8?livemode=1&stbId=10&channel-id=bestzb&Contentid=5000000006000040017",
       "group": "卫视频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -24055,7 +24055,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::2]:6610/000000001000/1000000005000266003/index.m3u8?livemode=1&stbId=10&channel-id=ystenlive&Contentid=1000000005000266003",
       "group": "卫视频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -24145,7 +24145,7 @@
       "prefix": "2409:8087:1a0b",
       "url": "http://[2409:8087:1a0b:df::4005]:80/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221225633/index.m3u8",
       "group": "卫视频道",
-      "source": "github:liu673cn/box/libs/tv/ipv6.m3u",
+      "source": "github:imDazui/Tvlist-awesome-m3u-m3u8/m3u/移动ipv6.m3u",
       "status": "untested"
     },
     {
@@ -24216,8 +24216,8 @@
       "category": "卫视",
       "prefix": "2409:8087:5e00",
       "url": "http://[2409:8087:5e00:24::1e]:6060/200000001898/460000089800010098/1.m3u8",
-      "group": "卫视",
-      "source": "github:drangjchen/IPTV/M3U/ipv6.m3u",
+      "group": "卫视频道",
+      "source": "github:imDazui/Tvlist-awesome-m3u-m3u8/m3u/移动ipv6.m3u",
       "status": "untested"
     },
     {
@@ -24352,7 +24352,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::2]:6610/000000001000/5000000011000031121/index.m3u8?channel-id=bestzb&Contentid=5000000011000031121&livemode=1&stbId=3",
       "group": "卫视频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -24559,7 +24559,7 @@
       "prefix": "2409:8087:1a0b",
       "url": "http://[2409:8087:1a0b:df::4002]:80/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221225628/index.m3u8",
       "group": "卫视频道",
-      "source": "github:liu673cn/box/libs/tv/ipv6.m3u",
+      "source": "github:imDazui/Tvlist-awesome-m3u-m3u8/m3u/移动ipv6.m3u",
       "status": "untested"
     },
     {
@@ -24630,8 +24630,8 @@
       "category": "卫视",
       "prefix": "2409:8087:5e00",
       "url": "http://[2409:8087:5e00:24::1e]:6060/200000001898/460000089800010111/1.m3u8",
-      "group": "卫视",
-      "source": "github:drangjchen/IPTV/M3U/ipv6.m3u",
+      "group": "卫视频道",
+      "source": "github:imDazui/Tvlist-awesome-m3u-m3u8/m3u/移动ipv6.m3u",
       "status": "untested"
     },
     {
@@ -24766,7 +24766,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::2]:6610/000000001000/1000000002000013359/index.m3u8?channel-id=ystenlive&Contentid=1000000002000013359&livemode=1&stbId=3",
       "group": "卫视频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -24856,7 +24856,7 @@
       "prefix": "2409:8087:1a0b",
       "url": "http://[2409:8087:1a0b:df::4007]:80/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221225659/index.m3u8",
       "group": "卫视频道",
-      "source": "github:liu673cn/box/libs/tv/ipv6.m3u",
+      "source": "github:imDazui/Tvlist-awesome-m3u-m3u8/m3u/移动ipv6.m3u",
       "status": "untested"
     },
     {
@@ -24874,7 +24874,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::2]:6610/000000001000/1000000005000266001/index.m3u8?livemode=1&stbId=10&channel-id=ystenlive&Contentid=1000000005000266001",
       "group": "卫视频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -25081,7 +25081,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::2]:6610/000000001000/1000000002000031451/index.m3u8?livemode=1&stbId=10&channel-id=ystenlive&Contentid=1000000002000031451",
       "group": "卫视频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -25252,7 +25252,7 @@
       "prefix": "2409:8087:1a0b",
       "url": "http://[2409:8087:1a0b:df::4005]:80/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221225635/index.m3u8",
       "group": "卫视频道",
-      "source": "github:liu673cn/box/libs/tv/ipv6.m3u",
+      "source": "github:imDazui/Tvlist-awesome-m3u-m3u8/m3u/移动ipv6.m3u",
       "status": "untested"
     },
     {
@@ -25414,7 +25414,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::2]:6610/000000001000/1000000002000029441/index.m3u8?livemode=1&stbId=10&channel-id=ystenlive&Contentid=1000000002000029441",
       "group": "卫视频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -25558,7 +25558,7 @@
       "prefix": "2409:8087:1a0b",
       "url": "http://[2409:8087:1a0b:df::4020]:80/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221226439/index.m3u8",
       "group": "卫视频道",
-      "source": "github:liu673cn/box/libs/tv/ipv6.m3u",
+      "source": "github:imDazui/Tvlist-awesome-m3u-m3u8/m3u/移动ipv6.m3u",
       "status": "untested"
     },
     {
@@ -25603,7 +25603,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::2]:6610/000000001000/1000000005000266005/index.m3u8?livemode=1&stbId=10&channel-id=ystenlive&Contentid=1000000005000266005",
       "group": "卫视频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -25738,7 +25738,7 @@
       "prefix": "2409:8087:5e01",
       "url": "http://[2409:8087:5e01:24::8]:6610/000000001000/2000000002000000001/index.m3u8?stbId=3&livemode=1&HlsProfileId=&channel-id=hnbblive&Contentid=2000000002000000001&IASHttpSessionId=OTT19019320240419154124000281",
       "group": "上海频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -25801,7 +25801,7 @@
       "prefix": "2409:8087:5e01",
       "url": "http://[2409:8087:5e01:24::8]:6610/000000001000/2000000002000000005/index.m3u8?stbId=3&livemode=1&HlsProfileId=&channel-id=hnbblive&Contentid=2000000002000000005&IASHttpSessionId=OTT19019320240419154124000281",
       "group": "上海频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -25954,7 +25954,7 @@
       "prefix": "2409:8087:5e01",
       "url": "http://[2409:8087:5e01:24::8]:6610/000000001000/2000000002000000012/index.m3u8?stbId=3&livemode=1&HlsProfileId=&channel-id=hnbblive&Contentid=2000000002000000012&IASHttpSessionId=OTT19019320240419154124000281",
       "group": "上海频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -28105,7 +28105,7 @@
       "prefix": "2409:8087:1a0b",
       "url": "http://[2409:8087:1a0b:df::4020]:80/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221225652/index.m3u8",
       "group": "卫视频道",
-      "source": "github:liu673cn/box/libs/tv/ipv6.m3u",
+      "source": "github:imDazui/Tvlist-awesome-m3u-m3u8/m3u/移动ipv6.m3u",
       "status": "untested"
     },
     {
@@ -28150,7 +28150,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::2]:6610/000000001000/5000000002000002652/index.m3u8?channel-id=bestzb&Contentid=5000000002000002652&livemode=1&stbId=3",
       "group": "卫视频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -28240,7 +28240,7 @@
       "prefix": "2409:8087:1a0b",
       "url": "http://[2409:8087:1a0b:df::4013]:80/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221226425/index.m3u8",
       "group": "卫视频道",
-      "source": "github:liu673cn/box/libs/tv/ipv6.m3u",
+      "source": "github:imDazui/Tvlist-awesome-m3u-m3u8/m3u/移动ipv6.m3u",
       "status": "untested"
     },
     {
@@ -28325,12 +28325,12 @@
       "status": "untested"
     },
     {
-      "channel": "CETV-3",
+      "channel": "CETV-3教育服务",
       "category": "其他",
       "prefix": "2409:8087:7004",
       "url": "http://[2409:8087:7004:20:1000::22]:6610/yinhe/2/ch00000090990000001309/index.m3u8?virtualDomain=yinhe.live_hls.zte.com",
-      "group": "卫视频道",
-      "source": "github:liu673cn/box/libs/tv/ipv6.m3u",
+      "group": "央视频道",
+      "source": "github:imDazui/Tvlist-awesome-m3u-m3u8/m3u/移动ipv6.m3u",
       "status": "untested"
     },
     {
@@ -28339,7 +28339,7 @@
       "prefix": "2409:8087:1a0b",
       "url": "http://[2409:8087:1a0b:df::4020]:80/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221225783/index.m3u8",
       "group": "卫视频道",
-      "source": "github:liu673cn/box/libs/tv/ipv6.m3u",
+      "source": "github:imDazui/Tvlist-awesome-m3u-m3u8/m3u/移动ipv6.m3u",
       "status": "untested"
     },
     {
@@ -28366,7 +28366,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::2]:6610/000000001000/5000000011000031126/index.m3u8?channel-id=bestzb&Contentid=5000000011000031126&livemode=1&stbId=3",
       "group": "卫视频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -28833,8 +28833,8 @@
       "category": "其他",
       "prefix": "2409:8087:7000",
       "url": "http://[2409:8087:7000:20:1000::22]:6060/yinhe/2/ch00000090990000002055/index.m3u8?virtualDomain=yinhe.live_hls.zte.com",
-      "group": "其他",
-      "source": "github:wuxieyan/IPTV/ipv6.m3u",
+      "group": "央视频道",
+      "source": "github:sqrsus/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -28941,8 +28941,8 @@
       "category": "其他",
       "prefix": "2409:8087:7000",
       "url": "http://[2409:8087:7000:20:1000::22]:6060/yinhe/2/ch00000090990000002085/index.m3u8?virtualDomain=yinhe.live_hls.zte.com",
-      "group": "其他",
-      "source": "github:wuxieyan/IPTV/ipv6.m3u",
+      "group": "央视频道",
+      "source": "github:sqrsus/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -29049,8 +29049,8 @@
       "category": "其他",
       "prefix": "2409:8087:7000",
       "url": "http://[2409:8087:7000:20:1000::22]:6060/yinhe/2/ch00000090990000002065/index.m3u8?virtualDomain=yinhe.live_hls.zte.com",
-      "group": "其他",
-      "source": "github:wuxieyan/IPTV/ipv6.m3u",
+      "group": "央视频道",
+      "source": "github:sqrsus/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -31003,7 +31003,7 @@
       "prefix": "2409:8087:5e01",
       "url": "http://[2409:8087:5e01:24::8]:6610/000000001000/2000000002000000010/index.m3u8?stbId=3&livemode=1&HlsProfileId=&channel-id=hnbblive&Contentid=2000000002000000010&IASHttpSessionId=OTT19019320240419154124000281",
       "group": "上海频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -31228,7 +31228,7 @@
       "prefix": "2409:8087:74d6",
       "url": "http://[2409:8087:74d6:22::7]:6410/270000001128/9900000092/index.m3u8?",
       "group": "数字频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -31264,7 +31264,7 @@
       "prefix": "2409:8087:5e01",
       "url": "http://[2409:8087:5e01:24::8]:6610/000000001000/2000000002000000013/index.m3u8?stbId=3&livemode=1&HlsProfileId=&channel-id=hnbblive&Contentid=2000000002000000013&IASHttpSessionId=OTT19019320240419154124000281",
       "group": "上海频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -31354,7 +31354,7 @@
       "prefix": "2409:8087:5e01",
       "url": "http://[2409:8087:5e01:24::8]:6610/000000001000/2000000002000000090/index.m3u8?stbId=3&livemode=1&HlsProfileId=&channel-id=hnbblive&Contentid=2000000002000000090&IASHttpSessionId=OTT19019320240419154124000281",
       "group": "上海频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -31489,7 +31489,7 @@
       "prefix": "2409:8087:74d6",
       "url": "http://[2409:8087:74d6:22::7]:6410/270000001128/9900000101/index.m3u8?",
       "group": "数字频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -31507,7 +31507,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::2]:6610/000000001000/5000000005000031974/index.m3u8?channel-id=bestzb&Contentid=5000000005000031974&livemode=1&stbId=3",
       "group": "数字频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -31858,7 +31858,7 @@
       "prefix": "2409:8087:5e01",
       "url": "http://[2409:8087:5e01:24::8]:6610/000000001000/2000000002000000007/index.m3u8?stbId=3&livemode=1&HlsProfileId=&channel-id=hnbblive&Contentid=2000000002000000007&IASHttpSessionId=OTT19019320240419154124000281",
       "group": "上海频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -31929,8 +31929,8 @@
       "category": "其他",
       "prefix": "2409:8087:1a0b",
       "url": "http://[2409:8087:1a0b:df::4005]:80/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221225656/index.m3u8",
-      "group": "卫视频道",
-      "source": "github:liu673cn/box/libs/tv/ipv6.m3u",
+      "group": "数字频道",
+      "source": "github:imDazui/Tvlist-awesome-m3u-m3u8/m3u/移动ipv6.m3u",
       "status": "untested"
     },
     {
@@ -31948,7 +31948,7 @@
       "prefix": "2409:8087:5e00",
       "url": "http://[2409:8087:5e00:24::1e]:6060/000000001000/1000000002000010063/1.m3u8",
       "group": "数字频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -32092,7 +32092,7 @@
       "prefix": "2409:8087:74d6",
       "url": "http://[2409:8087:74d6:22::7]:6410/270000001128/9900000110/index.m3u8?",
       "group": "数字频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -32155,7 +32155,7 @@
       "prefix": "2409:8087:74d6",
       "url": "http://[2409:8087:74d6:22::7]:6410/270000001128/9900000107/index.m3u8?",
       "group": "数字频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -32416,7 +32416,7 @@
       "prefix": "2409:8087:5e01",
       "url": "http://[2409:8087:5e01:24::8]:6610/000000001000/2000000002000000008/index.m3u8?stbId=3&livemode=1&HlsProfileId=&channel-id=hnbblive&Contentid=2000000002000000008&IASHttpSessionId=OTT19019320240419154124000281",
       "group": "数字频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -32586,8 +32586,8 @@
       "category": "其他",
       "prefix": "2409:8087:1a0b",
       "url": "http://[2409:8087:1a0b:df::4020]:80/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221225654/index.m3u8",
-      "group": "卫视频道",
-      "source": "github:liu673cn/box/libs/tv/ipv6.m3u",
+      "group": "数字频道",
+      "source": "github:imDazui/Tvlist-awesome-m3u-m3u8/m3u/移动ipv6.m3u",
       "status": "untested"
     },
     {
@@ -33828,8 +33828,8 @@
       "category": "其他",
       "prefix": "2409:8087:1a0b",
       "url": "http://[2409:8087:1a0b:df::4001]:80/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221225657/index.m3u8",
-      "group": "卫视频道",
-      "source": "github:liu673cn/box/libs/tv/ipv6.m3u",
+      "group": "数字频道",
+      "source": "github:imDazui/Tvlist-awesome-m3u-m3u8/m3u/移动ipv6.m3u",
       "status": "untested"
     },
     {
@@ -33856,7 +33856,7 @@
       "prefix": "2409:8087:5e00",
       "url": "http://[2409:8087:5e00:24::1e]:6060/000000001000/1000000002000000172/1.m3u8",
       "group": "数字频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -33937,7 +33937,7 @@
       "prefix": "2409:8087:5e01",
       "url": "http://[2409:8087:5e01:24::8]:6610/000000001000/2000000003000000066/index.m3u8?stbId=3&livemode=1&HlsProfileId=&channel-id=hnbblive&Contentid=2000000003000000066&IASHttpSessionId=OTT19019320240419154124000281",
       "group": "数字频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -34018,7 +34018,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::17]:6610/000000001000/1000000001000006906/index.m3u8?channel-id=ystenlive&Contentid=1000000001000006906&livemode=1&stbId=3",
       "group": "数字频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -34080,8 +34080,8 @@
       "category": "其他",
       "prefix": "2409:8087:5e00",
       "url": "http://[2409:8087:5e00:24::1e]:6060/000000001000/1000000002000025964/1.m3u8",
-      "group": "卫视频道",
-      "source": "github:zhuxinfu88/tvlist/ipv6.m3u",
+      "group": "数字频道",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -34414,7 +34414,7 @@
       "prefix": "2409:8087:74d6",
       "url": "http://[2409:8087:74d6:22::7]:6410/270000001128/9900000108/index.m3u8?",
       "group": "数字频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -34486,7 +34486,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::2]:6610/000000001000/1000000002000004097/index.m3u8?livemode=1&stbId=10&channel-id=ystenlive&Contentid=1000000002000004097",
       "group": "数字频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -34747,7 +34747,7 @@
       "prefix": "2409:8087:74d6",
       "url": "http://[2409:8087:74d6:22::7]:6410/270000001128/9900000113/index.m3u8?",
       "group": "数字频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -34927,7 +34927,7 @@
       "prefix": "2409:8087:74d6",
       "url": "http://[2409:8087:74d6:22::7]:6410/270000001128/9900000116/index.m3u8?",
       "group": "数字频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -34998,8 +34998,8 @@
       "category": "其他",
       "prefix": "2409:8087:4c0a",
       "url": "http://[2409:8087:4c0a:22:1::11]:6410/170000001115/UmaiCHAN6380788ba7bed/index.m3u8?AuthInfo=toEYVdLfxymUP2l9NZpQI5%2BK6T7j%2FlRm%2BvbM9VO7bA0q1S1k1f36SqqriM0FZoFSAJRfCt8SS7X6sTRmXb81a8O4H%2FdroDKjLoDeaMQdyJQ",
-      "group": "卫视频道",
-      "source": "github:liu673cn/box/libs/tv/ipv6.m3u",
+      "group": "数字频道",
+      "source": "github:imDazui/Tvlist-awesome-m3u-m3u8/m3u/移动ipv6.m3u",
       "status": "untested"
     },
     {
@@ -35053,7 +35053,7 @@
       "prefix": "2409:8087:74d6",
       "url": "http://[2409:8087:74d6:22::7]:6410/270000001128/9900000091/index.m3u8?",
       "group": "数字频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -35107,7 +35107,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::17]:6610/000000001000/5000000007000010001/index.m3u8?channel-id=bestzb&Contentid=5000000007000010001&livemode=1&stbId=3",
       "group": "数字频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -35215,7 +35215,7 @@
       "prefix": "2409:8087:5e01",
       "url": "http://[2409:8087:5e01:24::8]:6610/000000001000/2000000004000000009/index.m3u8?stbId=3&livemode=1&HlsProfileId=&channel-id=hnbblive&Contentid=2000000004000000009&IASHttpSessionId=OTT19019320240419154124000281",
       "group": "数字频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -35260,7 +35260,7 @@
       "prefix": "2409:8087:5e01",
       "url": "http://[2409:8087:5e01:24::8]:6610/000000001000/2000000004000000008/index.m3u8?stbId=3&livemode=1&HlsProfileId=&channel-id=hnbblive&Contentid=2000000004000000008&IASHttpSessionId=OTT19019320240419154124000281",
       "group": "数字频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -35305,7 +35305,7 @@
       "prefix": "2409:8087:5e01",
       "url": "http://[2409:8087:5e01:24::8]:6610/000000001000/2000000004000000011/index.m3u8?stbId=3&livemode=1&HlsProfileId=&channel-id=hnbblive&Contentid=2000000004000000011&IASHttpSessionId=OTT19019320240419154124000281",
       "group": "数字频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -35350,7 +35350,7 @@
       "prefix": "2409:8087:5e01",
       "url": "http://[2409:8087:5e01:24::8]:6610/000000001000/2000000004000000010/index.m3u8?stbId=3&livemode=1&HlsProfileId=&channel-id=hnbblive&Contentid=2000000004000000010&IASHttpSessionId=OTT19019320240419154124000281",
       "group": "数字频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -35584,7 +35584,7 @@
       "prefix": "2409:8087:5e01",
       "url": "http://[2409:8087:5e01:24::8]:6610/000000001000/2000000002000000014/index.m3u8?stbId=3&livemode=1&HlsProfileId=&channel-id=hnbblive&Contentid=2000000002000000014&IASHttpSessionId=OTT19019320240419154124000281",
       "group": "上海频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -35800,7 +35800,7 @@
       "prefix": "2409:8087:74d6",
       "url": "http://[2409:8087:74d6:22::7]:6410/270000001128/9900000115/index.m3u8?",
       "group": "数字频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -36088,7 +36088,7 @@
       "prefix": "2409:8087:74d6",
       "url": "http://[2409:8087:74d6:22::7]:6410/270000001128/9900000099/index.m3u8?",
       "group": "数字频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -36142,7 +36142,7 @@
       "prefix": "2409:8087:74d6",
       "url": "http://[2409:8087:74d6:22::7]:6410/270000001128/9900000098/index.m3u8?",
       "group": "数字频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -36493,7 +36493,7 @@
       "prefix": "2409:8087:74d6",
       "url": "http://[2409:8087:74d6:22::7]:6410/270000001128/9900000119/index.m3u8?",
       "group": "数字频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -36574,7 +36574,7 @@
       "prefix": "2409:8087:74d6",
       "url": "http://[2409:8087:74d6:22::7]:6410/270000001128/9900000118/index.m3u8?",
       "group": "数字频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -36610,7 +36610,7 @@
       "prefix": "2409:8087:74d6",
       "url": "http://[2409:8087:74d6:22::7]:6410/270000001128/9900000120/index.m3u8?",
       "group": "数字频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -36754,7 +36754,7 @@
       "prefix": "2409:8087:5e01",
       "url": "http://[2409:8087:5e01:24::8]:6610/000000001000/2000000002000000004/index.m3u8?stbId=3&livemode=1&HlsProfileId=&channel-id=hnbblive&Contentid=2000000002000000004&IASHttpSessionId=OTT19019320240419154124000281",
       "group": "上海频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -36871,7 +36871,7 @@
       "prefix": "2409:8087:74d6",
       "url": "http://[2409:8087:74d6:22::7]:6410/270000001128/9900000102/index.m3u8?",
       "group": "数字频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -36934,7 +36934,7 @@
       "prefix": "2409:8087:74d6",
       "url": "http://[2409:8087:74d6:22::7]:6410/270000001128/9900000100/index.m3u8?",
       "group": "数字频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -36988,7 +36988,7 @@
       "prefix": "2409:8087:74d6",
       "url": "http://[2409:8087:74d6:22::7]:6410/270000001128/9900000109/index.m3u8?",
       "group": "数字频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -37033,7 +37033,7 @@
       "prefix": "2409:8087:74d6",
       "url": "http://[2409:8087:74d6:22::7]:6410/270000001128/9900000122/index.m3u8?",
       "group": "数字频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -37158,8 +37158,8 @@
       "category": "其他",
       "prefix": "2409:8087:1a01",
       "url": "http://[2409:8087:1a01:df::7005]:80/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221225729/index.m3u8",
-      "group": "地方",
-      "source": "github:drangjchen/IPTV/M3U/ipv6.m3u",
+      "group": "数字频道",
+      "source": "github:imDazui/Tvlist-awesome-m3u-m3u8/m3u/移动ipv6.m3u",
       "status": "untested"
     },
     {
@@ -37177,7 +37177,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::2]:6610/000000001000/1000000001000001910/index.m3u8?channel-id=ystenlive&Contentid=1000000001000001910&livemode=1&stbId=3",
       "group": "数字频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -37482,8 +37482,8 @@
       "category": "其他",
       "prefix": "2409:8087:5e00",
       "url": "http://[2409:8087:5e00:24::1e]:6060/000000001000/5000000011000031209/1.m3u8",
-      "group": "数字",
-      "source": "github:drangjchen/IPTV/M3U/ipv6.m3u",
+      "group": "数字频道",
+      "source": "github:imDazui/Tvlist-awesome-m3u-m3u8/m3u/移动ipv6.m3u",
       "status": "untested"
     },
     {
@@ -37672,7 +37672,7 @@
       "prefix": "2409:8087:74d6",
       "url": "http://[2409:8087:74d6:22::7]:6410/270000001128/9900000020/index.m3u8?",
       "group": "数字频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -37726,7 +37726,7 @@
       "prefix": "2409:8087:74d6",
       "url": "http://[2409:8087:74d6:22::7]:6410/270000001128/9900000021/index.m3u8?",
       "group": "数字频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -37825,7 +37825,7 @@
       "prefix": "2409:8087:74d6",
       "url": "http://[2409:8087:74d6:22::7]:6410/270000001128/9900000019/index.m3u8?",
       "group": "数字频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -37852,7 +37852,7 @@
       "prefix": "2409:8087:74d6",
       "url": "http://[2409:8087:74d6:22::7]:6410/270000001128/9900000022/index.m3u8?",
       "group": "数字频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -38032,7 +38032,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::2]:6610/000000001000/5000000011000031111/index.m3u8?channel-id=bestzb&Contentid=5000000011000031111&livemode=1&stbId=3",
       "group": "数字频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -38095,7 +38095,7 @@
       "prefix": "2409:8087:74d6",
       "url": "http://[2409:8087:74d6:22::7]:6410/270000001128/9900000112/index.m3u8?",
       "group": "数字频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -38166,8 +38166,8 @@
       "category": "其他",
       "prefix": "2409:8087:1a0b",
       "url": "http://[2409:8087:1a0b:df::4008]:80/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221225653/index.m3u8",
-      "group": "卫视频道",
-      "source": "github:liu673cn/box/libs/tv/ipv6.m3u",
+      "group": "数字频道",
+      "source": "github:imDazui/Tvlist-awesome-m3u-m3u8/m3u/移动ipv6.m3u",
       "status": "untested"
     },
     {
@@ -38310,8 +38310,8 @@
       "category": "其他",
       "prefix": "2409:8087:5e00",
       "url": "http://[2409:8087:5e00:24::1e]:6060/000000001000/5000000011000031203/1.m3u8",
-      "group": "地方",
-      "source": "github:drangjchen/IPTV/M3U/ipv6.m3u",
+      "group": "数字频道",
+      "source": "github:imDazui/Tvlist-awesome-m3u-m3u8/m3u/移动ipv6.m3u",
       "status": "untested"
     },
     {
@@ -38500,7 +38500,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::2]:6610/000000001000/5000000011000031207/index.m3u8?channel-id=bestzb&Contentid=5000000011000031207&livemode=1&stbId=3",
       "group": "数字频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -38544,8 +38544,8 @@
       "category": "其他",
       "prefix": "2409:8087:1a01",
       "url": "http://[2409:8087:1a01:df::7005]/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221225662/index.m3u8",
-      "group": "地方",
-      "source": "github:drangjchen/IPTV/M3U/ipv6.m3u",
+      "group": "数字频道",
+      "source": "github:imDazui/Tvlist-awesome-m3u-m3u8/m3u/移动ipv6.m3u",
       "status": "untested"
     },
     {
@@ -38562,8 +38562,8 @@
       "category": "其他",
       "prefix": "2409:8087:1a0b",
       "url": "http://[2409:8087:1a0b:df::4006]:80/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221225662/index.m3u8",
-      "group": "卫视频道",
-      "source": "github:liu673cn/box/libs/tv/ipv6.m3u",
+      "group": "数字频道",
+      "source": "github:imDazui/Tvlist-awesome-m3u-m3u8/m3u/移动ipv6.m3u",
       "status": "untested"
     },
     {
@@ -38599,7 +38599,7 @@
       "prefix": "2409:8087:5e08",
       "url": "http://[2409:8087:5e08:24::2]:6610/000000001000/1000000004000021734/index.m3u8?channel-id=ystenlive&Contentid=1000000004000021734&livemode=1&stbId=3",
       "group": "数字频道",
-      "source": "github:zourjke/drpy-node/json/lives/ipv6.m3u",
+      "source": "github:woshishiq1/drpys/json/tv/ipv6.m3u",
       "status": "untested"
     },
     {
