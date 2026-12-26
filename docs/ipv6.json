@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T10:39:29+08:00",
+  "generated_at": "2026-12-26T11:46:15+08:00",
   "stats": {
     "raw": 8581,
     "invalid": 3146,
@@ -22422,6 +22422,24 @@
       "status": "untested"
     },
     {
+      "channel": "上海五星体育",
+      "category": "地方台",
+      "prefix": "2409:8087:5e08",
+      "url": "http://[2409:8087:5e08:24::15]:6610/000000001000/2000000002000000007/index.m3u8?stbId=3&livemode=1&HlsProfileId=&channel-id=hnbblive&Contentid=2000000002000000007&IASHttpSessionId=OTT19594820240419041339000523",
+      "group": "上海",
+      "source": "cdn:vvsolo/miru-extension-MyIPTV-sources/ipv6.m3u",
+      "status": "untested"
+    },
+    {
+      "channel": "上海五星体育",
+      "category": "地方台",
+      "prefix": "2409:8087:5e08",
+      "url": "http://[2409:8087:5e08:24::6]:6610/000000001000/2000000002000000007/index.m3u8?stbId=3&livemode=1&HlsProfileId=&channel-id=hnbblive&Contentid=2000000002000000007&IASHttpSessionId=OTT2283920240414160458001366",
+      "group": "上海",
+      "source": "cdn:vvsolo/miru-extension-MyIPTV-sources/ipv6.m3u",
+      "status": "untested"
+    },
+    {
       "channel": "上海外语",
       "category": "地方台",
       "prefix": "2409:8087:5e00",
@@ -22759,6 +22777,24 @@
       "category": "地方台",
       "prefix": "2409:8087:1",
       "url": "http://[2409:8087:1:20:20::26]/otttv.bj.chinamobile.com/PLTV/88888888/224/3221226550/1.m3u8?GuardEncType=2&accountinfo=~~V2.0~e2qS8h6u-xp3gd50vNr1sw~_eNUbgU9sJGUcVVduOMKhafLvQUgE_zlz_7pvDimJNPPFD3HVWEytEVyliOxehfe%2CEND",
+      "group": "北京频道",
+      "source": "cdn:suxuang/myIPTV/ipv6.m3u",
+      "status": "untested"
+    },
+    {
+      "channel": "北京体育",
+      "category": "地方台",
+      "prefix": "2001:da8:500d",
+      "url": "http://[2001:da8:500d:4::102]/hls/btv6hd.m3u8",
+      "group": "IPV6",
+      "source": "cdn-master:yuanxin69/m3u/ipv6.m3u",
+      "status": "untested"
+    },
+    {
+      "channel": "北京体育休闲",
+      "category": "地方台",
+      "prefix": "2409:8087:1",
+      "url": "http://[2409:8087:1:20:20::29]/otttv.bj.chinamobile.com/PLTV/88888888/224/3221226438/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7EeVAybrHg955d_IRT9e_uHQ%7E_eNUbgU9sJGUcVVduOMKhafLvQUgE_zlz_7pvDimJNMLCKqkSfuGOusJwBMwlCbz%2CEND",
       "group": "北京频道",
       "source": "cdn:suxuang/myIPTV/ipv6.m3u",
       "status": "untested"
@@ -23817,6 +23853,15 @@
       "status": "untested"
     },
     {
+      "channel": "辽宁体育",
+      "category": "地方台",
+      "prefix": "2001:250:5405",
+      "url": "http://[2001:250:5405:13::47]/hls/hls185a416.m3u8",
+      "group": "",
+      "source": "cdn-master:kevin3188/TV/IPV6.m3u",
+      "status": "untested"
+    },
+    {
       "channel": "辽宁公共",
       "category": "地方台",
       "prefix": "2001:250:5405",
@@ -23913,6 +23958,24 @@
       "url": "http://[2001:250:5405:13::47]/hls/jlu_ccjj.m3u8",
       "group": "",
       "source": "cdn-master:kevin3188/TV/IPV6.m3u",
+      "status": "untested"
+    },
+    {
+      "channel": "陕西体育休闲",
+      "category": "地方台",
+      "prefix": "2409:8087:7000",
+      "url": "http://[2409:8087:7000:20::4]:80/dbiptv.sn.chinamobile.com/PLTV/88888888/224/3221226363/index.m3u8",
+      "group": "陕西频道",
+      "source": "cdn:liu673cn/box/libs/tv/ipv6.m3u",
+      "status": "untested"
+    },
+    {
+      "channel": "陕西体育休闲",
+      "category": "地方台",
+      "prefix": "2409:8087:7001",
+      "url": "http://[2409:8087:7001:20:2::3]:80/dbiptv.sn.chinamobile.com/PLTV/88888888/224/3221226363/1.m3u8",
+      "group": "陕西频道",
+      "source": "cdn:lubin776/tvbox/live.ipv6.m3u.txt",
       "status": "untested"
     },
     {
@@ -27669,24 +27732,6 @@
       "status": "untested"
     },
     {
-      "channel": "上海五星体育",
-      "category": "其他",
-      "prefix": "2409:8087:5e08",
-      "url": "http://[2409:8087:5e08:24::15]:6610/000000001000/2000000002000000007/index.m3u8?stbId=3&livemode=1&HlsProfileId=&channel-id=hnbblive&Contentid=2000000002000000007&IASHttpSessionId=OTT19594820240419041339000523",
-      "group": "上海",
-      "source": "cdn:vvsolo/miru-extension-MyIPTV-sources/ipv6.m3u",
-      "status": "untested"
-    },
-    {
-      "channel": "上海五星体育",
-      "category": "其他",
-      "prefix": "2409:8087:5e08",
-      "url": "http://[2409:8087:5e08:24::6]:6610/000000001000/2000000002000000007/index.m3u8?stbId=3&livemode=1&HlsProfileId=&channel-id=hnbblive&Contentid=2000000002000000007&IASHttpSessionId=OTT2283920240414160458001366",
-      "group": "上海",
-      "source": "cdn:vvsolo/miru-extension-MyIPTV-sources/ipv6.m3u",
-      "status": "untested"
-    },
-    {
       "channel": "上海哈哈炫动",
       "category": "其他",
       "prefix": "2409:8087:1a01",
@@ -29043,24 +29088,6 @@
       "url": "http://[2409:8087:1:20:20::26]/otttv.bj.chinamobile.com/PLTV/88888888/224/3221226555/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7E_PpxWPtvSZRFtu_Ged_-vQ%7E_eNUbgU9sJGUcVVduOMKhafLvQUgE_zlz_7pvDimJNO0istnBuoA2R9ODSCqyIyS%2CEND",
       "group": "数字频道",
       "source": "cdn-master:zhangfamil/iptv/lib/ipv6.m3u",
-      "status": "untested"
-    },
-    {
-      "channel": "北京体育",
-      "category": "其他",
-      "prefix": "2001:da8:500d",
-      "url": "http://[2001:da8:500d:4::102]/hls/btv6hd.m3u8",
-      "group": "IPV6",
-      "source": "cdn-master:yuanxin69/m3u/ipv6.m3u",
-      "status": "untested"
-    },
-    {
-      "channel": "北京体育休闲",
-      "category": "其他",
-      "prefix": "2409:8087:1",
-      "url": "http://[2409:8087:1:20:20::29]/otttv.bj.chinamobile.com/PLTV/88888888/224/3221226438/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7EeVAybrHg955d_IRT9e_uHQ%7E_eNUbgU9sJGUcVVduOMKhafLvQUgE_zlz_7pvDimJNMLCKqkSfuGOusJwBMwlCbz%2CEND",
-      "group": "北京频道",
-      "source": "cdn:suxuang/myIPTV/ipv6.m3u",
       "status": "untested"
     },
     {
@@ -34401,15 +34428,6 @@
       "status": "untested"
     },
     {
-      "channel": "辽宁体育",
-      "category": "其他",
-      "prefix": "2001:250:5405",
-      "url": "http://[2001:250:5405:13::47]/hls/hls185a416.m3u8",
-      "group": "",
-      "source": "cdn-master:kevin3188/TV/IPV6.m3u",
-      "status": "untested"
-    },
-    {
       "channel": "辽宁北方",
       "category": "其他",
       "prefix": "2001:250:5405",
@@ -34893,24 +34911,6 @@
       "url": "http://[2001:250:5405:13::47]/hls/jlu_ccyl.m3u8CCTV-1综合-高清http://[2001:250:5405:13::47]/hls/hls74a1.m3u8",
       "group": "",
       "source": "cdn-master:kevin3188/TV/IPV6.m3u",
-      "status": "untested"
-    },
-    {
-      "channel": "陕西体育休闲",
-      "category": "其他",
-      "prefix": "2409:8087:7000",
-      "url": "http://[2409:8087:7000:20::4]:80/dbiptv.sn.chinamobile.com/PLTV/88888888/224/3221226363/index.m3u8",
-      "group": "陕西频道",
-      "source": "cdn:liu673cn/box/libs/tv/ipv6.m3u",
-      "status": "untested"
-    },
-    {
-      "channel": "陕西体育休闲",
-      "category": "其他",
-      "prefix": "2409:8087:7001",
-      "url": "http://[2409:8087:7001:20:2::3]:80/dbiptv.sn.chinamobile.com/PLTV/88888888/224/3221226363/1.m3u8",
-      "group": "陕西频道",
-      "source": "cdn:lubin776/tvbox/live.ipv6.m3u.txt",
       "status": "untested"
     },
     {

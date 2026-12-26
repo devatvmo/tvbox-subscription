@@ -1,6 +1,6 @@
 {
   "_说明": "IPv6 直播源规则，每日采集自动读取。主列表 ipv6.m3u 默认保留全部「其他」频道（沿用『先留一下』）；ipv6_clean.m3u 是按 exclude_keywords 过滤后的干净版，央视/卫视/地方台三类不受过滤影响（避免误杀 CCTV-5 体育、CCTV-14 少儿）。把 filter.apply_to_main 改为 true 即可让主列表也按规则过滤。dedupe.channel_ip=true 表示同一频道同一 IPv6 地址只保留首条，避免同 IP 重复线路进入整理后的直播源。",
-  "version": 2,
+  "version": 3,
   "filter": {
     "apply_to_main": false,
     "apply_to_core_categories": false,
@@ -135,6 +135,13 @@
     "include_port": true,
     "include_path": true,
     "_说明": "channel_ip=true 时，同一频道（频道名归一后）匹配同一 IPv6 地址时，只有端口与路径也相同（include_port / include_path 默认 true）才算重复、仅保留首条；相同 IP 但不同端口、不同频道、不同路径的线路全部保留，不作裁剪。把 include_port 或 include_path 设为 false 可让去重更激进（更偏向「同 IP 只留一条」），把 channel_ip 设为 false 则退回仅按 URL 去重。"
+  },
+  "classify": {
+    "local_extra_suffix": [
+      "体育",
+      "休闲"
+    ],
+    "_说明": "地方台默认要求「省市地名 + 明确地方频道后缀」；local_extra_suffix 补充额外的后缀词，使「北京体育休闲」「北京体育」「上海五星体育」「辽宁体育」「陕西体育休闲」等地方体育/休闲频道归入地方台，与本地其他台放在一起，且不再被「其他」类的 exclude_keywords（含『体育』）误过滤。需要再归类其他后缀（如少儿、购物）时往此数组追加即可。"
   },
   "normalize": {
     "strip_quality_and_ipv6_tags": true,

@@ -4979,6 +4979,10 @@ http://[2409:8087:5e01:34::23]:6610/ZTE_CMS/00000001000000060000000000000223/ind
 http://[2001:250:5405:13::47]/hls/startv.m3u8
 #EXTINF:-1 tvg-name="星空卫视" group-title="卫视",星空卫视
 http://[2001:da8:500d:4::102]/hls/startv.m3u8
+#EXTINF:-1 tvg-name="上海五星体育" group-title="地方台",上海五星体育
+http://[2409:8087:5e08:24::15]:6610/000000001000/2000000002000000007/index.m3u8?stbId=3&livemode=1&HlsProfileId=&channel-id=hnbblive&Contentid=2000000002000000007&IASHttpSessionId=OTT19594820240419041339000523
+#EXTINF:-1 tvg-name="上海五星体育" group-title="地方台",上海五星体育
+http://[2409:8087:5e08:24::6]:6610/000000001000/2000000002000000007/index.m3u8?stbId=3&livemode=1&HlsProfileId=&channel-id=hnbblive&Contentid=2000000002000000007&IASHttpSessionId=OTT2283920240414160458001366
 #EXTINF:-1 tvg-name="上海外语" group-title="地方台",上海外语
 http://[2409:8087:5e00:24::029]:6610/000000001000/2000000002000000001/index.m3u8?stbId=3&livemode=1&HlsProfileId=&channel-id=hnbblive&Contentid=2000000002000000001&IASHttpSessionId=OTT19019320240419154124000281
 #EXTINF:-1 tvg-name="上海外语" group-title="地方台",上海外语
@@ -5055,6 +5059,10 @@ http://[2409:8087:74F1:0021::0008]/PLTV/88888888/224/3221226597/1.m3u8
 http://[2409:8087:74F1:0021::0008]/PLTV/88888888/224/3221226242/1.m3u8
 #EXTINF:-1 tvg-name="北京4K" group-title="地方台",北京4K
 http://[2409:8087:1:20:20::26]/otttv.bj.chinamobile.com/PLTV/88888888/224/3221226550/1.m3u8?GuardEncType=2&accountinfo=~~V2.0~e2qS8h6u-xp3gd50vNr1sw~_eNUbgU9sJGUcVVduOMKhafLvQUgE_zlz_7pvDimJNPPFD3HVWEytEVyliOxehfe%2CEND
+#EXTINF:-1 tvg-name="北京体育" group-title="地方台",北京体育
+http://[2001:da8:500d:4::102]/hls/btv6hd.m3u8
+#EXTINF:-1 tvg-name="北京体育休闲" group-title="地方台",北京体育休闲
+http://[2409:8087:1:20:20::29]/otttv.bj.chinamobile.com/PLTV/88888888/224/3221226438/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7EeVAybrHg955d_IRT9e_uHQ%7E_eNUbgU9sJGUcVVduOMKhafLvQUgE_zlz_7pvDimJNMLCKqkSfuGOusJwBMwlCbz%2CEND
 #EXTINF:-1 tvg-name="北京冬奥纪实" group-title="地方台",北京冬奥纪实
 http://[2001:250:5405:13::47]/hls/hls69a25.m3u8
 #EXTINF:-1 tvg-name="北京国际" group-title="地方台",北京国际
@@ -5289,6 +5297,8 @@ http://[2409:8087:4400:20:1:a0f:11:9]/iptv.cdn.ha.chinamobile.com/PLTV/88888888/
 http://[2409:8087:4400:20:1:a0f:11:9]/iptv.cdn.ha.chinamobile.com/PLTV/88888888/224/3221226714/index.m3u8?blog.ntnas.top
 #EXTINF:-1 tvg-name="辽宁交通广播" group-title="地方台",辽宁交通广播
 http://[2001:250:5405:13::47]/hls/hls185a641.m3u8
+#EXTINF:-1 tvg-name="辽宁体育" group-title="地方台",辽宁体育
+http://[2001:250:5405:13::47]/hls/hls185a416.m3u8
 #EXTINF:-1 tvg-name="辽宁公共" group-title="地方台",辽宁公共
 http://[2001:250:5405:13::47]/hls/hls185a541.m3u8
 #EXTINF:-1 tvg-name="辽宁影视剧" group-title="地方台",辽宁影视剧
@@ -5311,6 +5321,10 @@ http://[2001:250:5405:13::47]/hls/jlu_ccsm.m3u8
 http://[2001:250:5405:13::47]/hls/jlu_ccqc.m3u8
 #EXTINF:-1 tvg-name="长春经济" group-title="地方台",长春经济
 http://[2001:250:5405:13::47]/hls/jlu_ccjj.m3u8
+#EXTINF:-1 tvg-name="陕西体育休闲" group-title="地方台",陕西体育休闲
+http://[2409:8087:7000:20::4]:80/dbiptv.sn.chinamobile.com/PLTV/88888888/224/3221226363/index.m3u8
+#EXTINF:-1 tvg-name="陕西体育休闲" group-title="地方台",陕西体育休闲
+http://[2409:8087:7001:20:2::3]:80/dbiptv.sn.chinamobile.com/PLTV/88888888/224/3221226363/1.m3u8
 #EXTINF:-1 tvg-name="陕西公共频道" group-title="地方台",陕西公共频道
 http://[2409:8087:7000:20::4]:80/dbiptv.sn.chinamobile.com/PLTV/88888888/224/3221226361/index.m3u8
 #EXTINF:-1 tvg-name="陕西公共频道" group-title="地方台",陕西公共频道
@@ -6145,10 +6159,6 @@ http://[2409:8087:74F1:0021::0008]/PLTV/88888888/224/3221226622/1.m3u8
 http://[2409:8087:74F1:0021::0008]/PLTV/88888888/224/3221226691/1.m3u8
 #EXTINF:-1 tvg-name="上海东方购物" group-title="其他",上海东方购物
 http://[2409:8087:74F1:0021::0008]/PLTV/88888888/224/3221226711/1.m3u8
-#EXTINF:-1 tvg-name="上海五星体育" group-title="其他",上海五星体育
-http://[2409:8087:5e08:24::15]:6610/000000001000/2000000002000000007/index.m3u8?stbId=3&livemode=1&HlsProfileId=&channel-id=hnbblive&Contentid=2000000002000000007&IASHttpSessionId=OTT19594820240419041339000523
-#EXTINF:-1 tvg-name="上海五星体育" group-title="其他",上海五星体育
-http://[2409:8087:5e08:24::6]:6610/000000001000/2000000002000000007/index.m3u8?stbId=3&livemode=1&HlsProfileId=&channel-id=hnbblive&Contentid=2000000002000000007&IASHttpSessionId=OTT2283920240414160458001366
 #EXTINF:-1 tvg-name="上海哈哈炫动" group-title="其他",上海哈哈炫动
 http://[2409:8087:1a01:df::7005]/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221225657/index.m3u8
 #EXTINF:-1 tvg-name="上海哈哈炫动" group-title="其他",上海哈哈炫动
@@ -6451,10 +6461,6 @@ http://[2409:8087:5e08:24::12]:6610/000000001000/2000000002000000008/index.m3u8?
 http://[2409:8087:7001:20:3::6]:80/dbiptv.sn.chinamobile.com/PLTV/88888890/224/3221226239/index.m3u8
 #EXTINF:-1 tvg-name="北京IPTV萌宠TV" group-title="其他",北京IPTV萌宠TV
 http://[2409:8087:1:20:20::26]/otttv.bj.chinamobile.com/PLTV/88888888/224/3221226555/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7E_PpxWPtvSZRFtu_Ged_-vQ%7E_eNUbgU9sJGUcVVduOMKhafLvQUgE_zlz_7pvDimJNO0istnBuoA2R9ODSCqyIyS%2CEND
-#EXTINF:-1 tvg-name="北京体育" group-title="其他",北京体育
-http://[2001:da8:500d:4::102]/hls/btv6hd.m3u8
-#EXTINF:-1 tvg-name="北京体育休闲" group-title="其他",北京体育休闲
-http://[2409:8087:1:20:20::29]/otttv.bj.chinamobile.com/PLTV/88888888/224/3221226438/1.m3u8?GuardEncType=2&accountinfo=%7E%7EV2.0%7EeVAybrHg955d_IRT9e_uHQ%7E_eNUbgU9sJGUcVVduOMKhafLvQUgE_zlz_7pvDimJNMLCKqkSfuGOusJwBMwlCbz%2CEND
 #EXTINF:-1 tvg-name="北京卡酷少儿" group-title="其他",北京卡酷少儿
 http://[2409:8087:4400:20:1:a0f:11:9]/iptv.cdn.ha.chinamobile.com/PLTV/88888888/224/3221226640/index.m3u8?blog.ntnas.top
 #EXTINF:-1 tvg-name="北京卡酷少儿" group-title="其他",北京卡酷少儿
@@ -7641,8 +7647,6 @@ http://[2409:8087:74d6:22::7]:6410/270000001128/9900000022/index.m3u8?
 http://[2001:250:5405:13::47]/hls/zqhd.m3u8
 #EXTINF:-1 tvg-name="车迷频道" group-title="其他",车迷频道
 http://[2409:8087:4400:20:1:a0f:11:9]/iptv.cdn.ha.chinamobile.com/PLTV/88888888/224/3221226666/index.m3u8?blog.ntnas.top
-#EXTINF:-1 tvg-name="辽宁体育" group-title="其他",辽宁体育
-http://[2001:250:5405:13::47]/hls/hls185a416.m3u8
 #EXTINF:-1 tvg-name="辽宁北方" group-title="其他",辽宁北方
 http://[2001:250:5405:13::47]/hls/hls185a419.m3u8
 #EXTINF:-1 tvg-name="辽宁宜佳购物" group-title="其他",辽宁宜佳购物
@@ -7751,10 +7755,6 @@ http://[2409:8087:7000:20::4]:80/dbiptv.sn.chinamobile.com/PLTV/88888888/224/322
 http://[2001:250:5405:13::47]/hls/jlu_ccyl.m3u8
 #EXTINF:-1 tvg-name="长春娱乐" group-title="其他",长春娱乐
 http://[2001:250:5405:13::47]/hls/jlu_ccyl.m3u8CCTV-1综合-高清http://[2001:250:5405:13::47]/hls/hls74a1.m3u8
-#EXTINF:-1 tvg-name="陕西体育休闲" group-title="其他",陕西体育休闲
-http://[2409:8087:7000:20::4]:80/dbiptv.sn.chinamobile.com/PLTV/88888888/224/3221226363/index.m3u8
-#EXTINF:-1 tvg-name="陕西体育休闲" group-title="其他",陕西体育休闲
-http://[2409:8087:7001:20:2::3]:80/dbiptv.sn.chinamobile.com/PLTV/88888888/224/3221226363/1.m3u8
 #EXTINF:-1 tvg-name="陕西西部电影" group-title="其他",陕西西部电影
 http://[2409:8087:7000:20::4]:80/dbiptv.sn.chinamobile.com/PLTV/88888888/224/3221226364/index.m3u8
 #EXTINF:-1 tvg-name="陕西西部电影" group-title="其他",陕西西部电影

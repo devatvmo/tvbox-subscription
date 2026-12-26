@@ -110,8 +110,10 @@ if os.path.exists(RULES_FILE):
 _FILTER = RULES.get("filter", {})
 _NORMALIZE = RULES.get("normalize", {})
 _DEDUPE = RULES.get("dedupe", {})
+_CLASSIFY = RULES.get("classify", {})
 _SORT = RULES.get("sort", {})
 _SEEDS = RULES.get("seeds", {})
+LOCAL_EXTRA_SUFFIX = _CLASSIFY.get("local_extra_suffix", [])
 DEDUPE_CHANNEL_IP = _DEDUPE.get("channel_ip", True)
 DEDUPE_INCLUDE_PORT = _DEDUPE.get("include_port", True)
 DEDUPE_INCLUDE_PATH = _DEDUPE.get("include_path", True)
@@ -361,8 +363,9 @@ def classify(name, group=""):
     # 卫视：规范名称以「卫视」结尾，或在已知卫视表内
     if n.endswith("卫视") or any(w in n for w in WEISHI_EXTRA):
         return "卫视"
-    # 地方台：必须以省市地名开头，且含明确地方频道后缀
-    if any(p in n for p in PROVINCES) and any(k in n for k in LOCAL_GENERIC + ["新闻", "综合", "都市", "生活", "影视", "文艺", "财经", "经济", "公共", "科教", "旅游", "农业", "国际", "4K", "外语", "纪实", "文旅", "法治", "政法", "交通", "健康", "家居", "房产", "汽车", "时尚", "剧场", "台"]):
+    # 地方台：必须以省市地名开头，且含明确地方频道后缀（含规则可配置的额外后缀）
+    local_suffixes = LOCAL_GENERIC + ["新闻", "综合", "都市", "生活", "影视", "文艺", "财经", "经济", "公共", "科教", "旅游", "农业", "国际", "4K", "外语", "纪实", "文旅", "法治", "政法", "交通", "健康", "家居", "房产", "汽车", "时尚", "剧场", "台"] + list(LOCAL_EXTRA_SUFFIX)
+    if any(p in n for p in PROVINCES) and any(k in n for k in local_suffixes):
         return "地方台"
     if any(p in n for p in PROVINCES) and n.endswith("台"):
         return "地方台"
