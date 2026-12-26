@@ -204,8 +204,8 @@ def fetch_seed(repo, path):
     qpath = urllib.parse.quote(path)
     candidates = [
         (f"https://api.github.com/repos/{repo}/contents/{qpath}", "github"),
-        (f"https://cdn.jsdmirror.com/gh/{repo}@main/{qpath}", "cdn"),
-        (f"https://cdn.jsdmirror.com/gh/{repo}@master/{qpath}", "cdn-master"),
+        (f"https://gcore.jsdelivr.net/gh/{repo}@main/{qpath}", "cdn"),
+        (f"https://gcore.jsdelivr.net/gh/{repo}@master/{qpath}", "cdn-master"),
         (f"https://fastly.jsdelivr.net/gh/{repo}@main/{qpath}", "cdn2"),
         (f"https://fastly.jsdelivr.net/gh/{repo}@master/{qpath}", "cdn2-master"),
         (f"https://raw.githubusercontent.com/{repo}/main/{qpath}", "raw"),

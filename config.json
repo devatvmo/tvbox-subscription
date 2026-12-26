@@ -156,7 +156,7 @@
     "owner": "devatvmo",
     "repo": "tvbox-subscription",
     "cdn_prefixes": [
-      "https://cdn.jsdmirror.com/gh/devatvmo/tvbox-subscription@main/docs/",
+      "https://gcore.jsdelivr.net/gh/devatvmo/tvbox-subscription@main/docs/",
       "https://fastly.jsdelivr.net/gh/devatvmo/tvbox-subscription@main/docs/",
       "https://jsdelivr.b-cdn.net/gh/devatvmo/tvbox-subscription@main/docs/"
     ],
