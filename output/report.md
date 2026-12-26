@@ -1,6 +1,6 @@
 # TVBox 订阅源可用性报告
 
-- 生成时间：2026-12-26T04:57:58+08:00
+- 生成时间：2026-12-26T08:19:50+08:00
 - 配置源总数：18，可用：17，失效：1
 - 合并站点数（去重+过滤后）：220
 - 关键词过滤掉：108 个（过滤词：少儿、儿童、虎牙、斗鱼、教育、音乐、体育、看球、哔哩哔哩、b站、bilibili、电台、舞曲、戏曲、听书、儿歌、跳舞、小学、中学、预告片、课堂、有声、壁纸、ktv、音悦、酷狗、kugou、youtube、油管）
@@ -13,23 +13,23 @@
 
 | 源名称 | 状态 | 耗时 | 类型 | 地址 |
 | --- | --- | ---: | --- | --- |
-| OK影视 | OK影视 | 38ms | sites | `https://cdn.jsdelivr.net/gh/2hacc/TVBox@main/oktv.json` |
-| 老刘备 | 老刘备 | 137ms | unknown | `https://raw.liucn.cc/box/m.json` |
-| 高天流云 | 高天流云 | 178ms | sites | `https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/js.json` |
-| 无邪多仓 | 无邪多仓 | 109ms | unknown | `https://gh-proxy.com/https://raw.githubusercontent.com/wxrjck/-YSC-/refs/heads/main/wx.json` |
-| XYQTVBox | XYQTVBox | 193ms | unknown | `https://gh-proxy.com/https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQTVBox.json` |
-| 道长 | 道长 | 104ms | unknown | `https://gh.llkk.cc/https://gitlab.com/duomv/dzhipy/-/raw/main/index.json` |
-| 小盒子单仓 | 小盒子单仓 | 222ms | unknown | `http://xhztv.top/xhz/` |
-| 拾光多仓 | 拾光多仓 | 263ms | multi | `http://xmbjm.fh4u.org/dc.txt` |
-| Tomorrow 单仓 | Tomorrow 单仓 | 218ms | sites | `https://gh-proxy.com/https://raw.githubusercontent.com/tushen6/Tomorrow/master/tvbox.json` |
-| 小盒子多仓 | 小盒子多仓 | 309ms | multi | `http://xhztv.top/dc` |
-| 王二小 | 王二小 | 765ms | sites | `https://9280.kstore.vip/newwex.json` |
-| 肥猫 | 肥猫 | 789ms | sites | `http://xn--z7x900a.net/` |
-| 真心 FongMi | 真心 FongMi | 778ms | unknown | `https://tvbox.catvod.com/FongMi.json` |
-| 无名 fish | 无名 fish | 796ms | sites | `https://6800.kstore.vip/fish.json` |
-| jinenge | jinenge | 1095ms | sites | `https://jinenge.us.kg/app/tvbox/tvbox.json` |
-| 饭太硬 | 饭太硬 | 1458ms | unknown | `http://www.xn--sss604efuw.net/tv` |
-| 小马 | 小马 | 1540ms | sites | `https://szyyds.cn/tv/x.json` |
+| 道长 | 道长 | 85ms | unknown | `https://gh.llkk.cc/https://gitlab.com/duomv/dzhipy/-/raw/main/index.json` |
+| OK影视 | OK影视 | 117ms | sites | `https://cdn.jsdelivr.net/gh/2hacc/TVBox@main/oktv.json` |
+| 高天流云 | 高天流云 | 136ms | sites | `https://gh-proxy.com/https://raw.githubusercontent.com/gaotianliuyun/gao/master/js.json` |
+| 老刘备 | 老刘备 | 184ms | unknown | `https://raw.liucn.cc/box/m.json` |
+| 无邪多仓 | 无邪多仓 | 127ms | unknown | `https://gh-proxy.com/https://raw.githubusercontent.com/wxrjck/-YSC-/refs/heads/main/wx.json` |
+| XYQTVBox | XYQTVBox | 119ms | unknown | `https://gh-proxy.com/https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQTVBox.json` |
+| Tomorrow 单仓 | Tomorrow 单仓 | 249ms | sites | `https://gh-proxy.com/https://raw.githubusercontent.com/tushen6/Tomorrow/master/tvbox.json` |
+| 拾光多仓 | 拾光多仓 | 392ms | multi | `http://xmbjm.fh4u.org/dc.txt` |
+| 小盒子单仓 | 小盒子单仓 | 443ms | unknown | `http://xhztv.top/xhz/` |
+| 肥猫 | 肥猫 | 459ms | sites | `http://xn--z7x900a.net/` |
+| 小盒子多仓 | 小盒子多仓 | 525ms | multi | `http://xhztv.top/dc` |
+| 王二小 | 王二小 | 554ms | sites | `https://9280.kstore.vip/newwex.json` |
+| 真心 FongMi | 真心 FongMi | 721ms | unknown | `https://tvbox.catvod.com/FongMi.json` |
+| 无名 fish | 无名 fish | 735ms | sites | `https://6800.kstore.vip/fish.json` |
+| jinenge | jinenge | 1090ms | sites | `https://jinenge.us.kg/app/tvbox/tvbox.json` |
+| 饭太硬 | 饭太硬 | 1425ms | unknown | `http://www.xn--sss604efuw.net/tv` |
+| 小马 | 小马 | 1607ms | sites | `https://szyyds.cn/tv/x.json` |
 | FM影视 | 失效 | - | unknown | `http://fmys.top/fmys.json` |
 
 ## 失效原因
