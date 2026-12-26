@@ -21,6 +21,7 @@ import os
 import re
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -30,17 +31,29 @@ TIMEOUT = 8
 WORKERS = 24
 
 
+def direct_opener():
+    """IPv6 字面量地址直连，不经过系统 HTTP 代理（IPv4 代理通常无法转发 IPv6）。"""
+    return urllib.request.build_opener(urllib.request.ProxyHandler({}))
+
+
 def log(msg):
     print(f"[{time.strftime('%H:%M:%S')}] {msg}", flush=True)
 
 
 def has_ipv6():
-    try:
-        req = urllib.request.Request("https://ipv6.google.com", headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=6):
+    opener = direct_opener()
+    # 用纯 IPv6 字面量优先探测，避免 ipv6.google.com 在国内不可达导致误判
+    for url in ("http://[2400:3200::1]/", "https://ipv6.google.com"):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with opener.open(req, timeout=6):
+                return True
+        except urllib.error.HTTPError:
+            # 能收到 HTTP 响应即说明 IPv6 TCP 已连通
             return True
-    except Exception:
-        return False
+        except Exception:
+            continue
+    return False
 
 
 def parse_m3u(path):
@@ -64,11 +77,19 @@ def parse_m3u(path):
 
 
 def fetch(url, timeout):
+    # URL 中可能含中文等未转义字符，先做 percent-encode 避免 UnicodeEncodeError
+    parts = urllib.parse.urlsplit(url)
+    url = urllib.parse.urlunsplit((
+        parts.scheme, parts.netloc,
+        urllib.parse.quote(parts.path, safe="/:@!$&'()*+,;=-._~%"),
+        urllib.parse.quote(parts.query, safe="=&:@!$'()*+,;/-._~%"),
+        parts.fragment,
+    ))
     req = urllib.request.Request(url, headers={
         "User-Agent": "Mozilla/5.0 (Linux; Android 11) AppleWebKit/537.36",
         "Accept": "*/*",
     })
-    with urllib.request.urlopen(req, timeout=timeout) as r:
+    with direct_opener().open(req, timeout=timeout) as r:
         return r.status, r.headers.get("Content-Type", ""), r.read(65536)
 
 

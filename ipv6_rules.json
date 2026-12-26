@@ -1,6 +1,6 @@
 {
-  "_说明": "IPv6 直播源规则，每日采集自动读取。主列表 ipv6.m3u 默认保留全部「其他」频道（沿用『先留一下』）；ipv6_clean.m3u 是按 exclude_keywords 过滤后的干净版，央视/卫视/地方台三类不受过滤影响（避免误杀 CCTV-5 体育、CCTV-14 少儿）。把 filter.apply_to_main 改为 true 即可让主列表也按规则过滤。",
-  "version": 1,
+  "_说明": "IPv6 直播源规则，每日采集自动读取。主列表 ipv6.m3u 默认保留全部「其他」频道（沿用『先留一下』）；ipv6_clean.m3u 是按 exclude_keywords 过滤后的干净版，央视/卫视/地方台三类不受过滤影响（避免误杀 CCTV-5 体育、CCTV-14 少儿）。把 filter.apply_to_main 改为 true 即可让主列表也按规则过滤。dedupe.channel_ip=true 表示同一频道同一 IPv6 地址只保留首条，避免同 IP 重复线路进入整理后的直播源。",
+  "version": 2,
   "filter": {
     "apply_to_main": false,
     "apply_to_core_categories": false,
@@ -129,6 +129,10 @@
     ],
     "max_per_channel": 0,
     "_说明": "exclude_keywords 命中频道名时仅从「其他」类剔除；core_categories 默认豁免。ad_channel_words 仅计入统计不直接删除；ad_url_words 命中 URL 一律不收录。max_per_channel=0 表示不限制每频道线路数，不同网段全留，只按 URL 去重。"
+  },
+  "dedupe": {
+    "channel_ip": true,
+    "_说明": "channel_ip=true 时，同一频道（频道名归一后）匹配同一 IPv6 地址（规范化后，忽略端口/路径差异）的线路仅保留首次出现的那一条，其余不再添加到整理后的直播源；不同 IPv6 地址的线路仍全部保留，不同频道可共用同一 IP。设为 false 可退回仅按 URL 去重。"
   },
   "normalize": {
     "strip_quality_and_ipv6_tags": true,

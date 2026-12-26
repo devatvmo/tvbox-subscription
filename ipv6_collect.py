@@ -109,8 +109,10 @@ if os.path.exists(RULES_FILE):
         RULES = json.load(f)
 _FILTER = RULES.get("filter", {})
 _NORMALIZE = RULES.get("normalize", {})
+_DEDUPE = RULES.get("dedupe", {})
 _SORT = RULES.get("sort", {})
 _SEEDS = RULES.get("seeds", {})
+DEDUPE_CHANNEL_IP = _DEDUPE.get("channel_ip", True)
 _WEISHI_PROVINCE_ORDER = _SORT.get("weishi_province_order", [])
 _WEISHI_CHANNEL_PROVINCE = _SORT.get("weishi_channel_province", {})
 _WEISHI_PROVINCE_IDX = {p: i for i, p in enumerate(_WEISHI_PROVINCE_ORDER)}
@@ -418,15 +420,18 @@ def collect_all():
 
 
 def process_sites(raw_items):
-    """分类、去重；不同网段/不同线路全部保留，不限制每频道条数。"""
-    stats = {"raw": len(raw_items), "invalid": 0, "uncat": 0, "dup": 0, "other_ad": 0}
+    """分类、去重；按 URL 去重，并可启用「同频道 + 同 IPv6 地址只留首条」。"""
+    stats = {"raw": len(raw_items), "invalid": 0, "uncat": 0, "dup": 0, "dup_channel_ip": 0, "other_ad": 0}
     seen_url = set()
+    seen_channel_ip = set()
     final = []
     prefixes = set()
     for name, url, group, src in raw_items:
-        if not is_valid_ipv6_stream(url):
+        parsed = is_valid_ipv6_stream(url)
+        if not parsed:
             stats["invalid"] += 1
             continue
+        _, host, _, _ = parsed  # host 为规范化后的 IPv6 地址
         cat = classify(name, group)
         key = clean_channel_name(name)
         if cat is None or not key:
@@ -439,6 +444,13 @@ def process_sites(raw_items):
             stats["dup"] += 1
             continue
         seen_url.add(norm_url)
+        # 同一频道同一 IPv6 地址只保留首条，后续同 IP 线路不再添加
+        if DEDUPE_CHANNEL_IP:
+            ip_key = (key, host)
+            if ip_key in seen_channel_ip:
+                stats["dup_channel_ip"] += 1
+                continue
+            seen_channel_ip.add(ip_key)
         prefix = prefix_of(url)
         prefixes.add(prefix)
         final.append({
@@ -459,11 +471,12 @@ def process_sites(raw_items):
 # ---------------------------------------------------------------- 实际取流测试
 def check_stream(entry, timeout=8):
     """实际播放级测试：取 m3u8 内容 + 取一个分片，确认是真实视频流而非广告页。"""
-    url = entry["url"]
+    url = encode_url(entry["url"])
     headers = {"User-Agent": "Mozilla/5.0 (Linux; Android 11) AppleWebKit/537.36"}
+    opener = direct_opener()
     try:
         req = urllib.request.Request(url, headers=headers)
-        with urllib.request.urlopen(req, timeout=timeout) as r:
+        with opener.open(req, timeout=timeout) as r:
             ctype = r.headers.get("Content-Type", "").lower()
             body = r.read(65536)
             code = r.status
@@ -488,9 +501,9 @@ def check_stream(entry, timeout=8):
     sub = next((l.strip() for l in text.splitlines()
                 if l.strip() and not l.startswith("#") and ("m3u8" in l or ".php" in l)), "")
     if sub:
-        sub_url = urllib.parse.urljoin(url, sub)
+        sub_url = encode_url(urllib.parse.urljoin(url, sub))
         try:
-            with urllib.request.urlopen(urllib.request.Request(sub_url, headers=headers), timeout=timeout) as r:
+            with opener.open(urllib.request.Request(sub_url, headers=headers), timeout=timeout) as r:
                 body = r.read(65536)
             text = body.decode("utf-8", "replace")
         except Exception as e:
@@ -503,9 +516,9 @@ def check_stream(entry, timeout=8):
         entry["status"] = "fail"
         entry["reason"] = "无媒体分片"
         return entry
-    seg_url = urllib.parse.urljoin(url, seg)
+    seg_url = encode_url(urllib.parse.urljoin(url, seg))
     try:
-        with urllib.request.urlopen(urllib.request.Request(seg_url, headers=headers), timeout=timeout) as r:
+        with opener.open(urllib.request.Request(seg_url, headers=headers), timeout=timeout) as r:
             chunk = r.read(4096)
         if not chunk:
             entry["status"] = "fail"
@@ -524,14 +537,39 @@ def check_stream(entry, timeout=8):
     return entry
 
 
+def has_ipv6():
+    """探测 IPv6 出口：优先纯 IPv6 字面量（国内可达），再退回 ipv6.google.com；直连不走系统代理。"""
+    opener = direct_opener()
+    for url in ("http://[2400:3200::1]/", "https://ipv6.google.com"):
+        try:
+            with opener.open(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=6):
+                return True
+        except urllib.error.HTTPError:
+            # 能收到 HTTP 响应即说明 IPv6 TCP 已连通
+            return True
+        except Exception:
+            continue
+    return False
+
+
+def direct_opener():
+    """IPv6 字面量地址直连，不经过系统 HTTP 代理（IPv4 代理通常无法转发 IPv6）。"""
+    return urllib.request.build_opener(urllib.request.ProxyHandler({}))
+
+
+def encode_url(url):
+    """对 URL 中未转义的非 ASCII 字符做 percent-encode，避免 UnicodeEncodeError。"""
+    parts = urllib.parse.urlsplit(url)
+    return urllib.parse.urlunsplit((
+        parts.scheme, parts.netloc,
+        urllib.parse.quote(parts.path, safe="/:@!$&'()*+,;=-._~%"),
+        urllib.parse.quote(parts.query, safe="=&:@!$'()*+,;/-._~%"),
+        parts.fragment,
+    ))
+
+
 def run_check(entries):
-    # 先探测本机 IPv6 出口
-    try:
-        urllib.request.urlopen("https://ipv6.google.com", timeout=6)
-        has_v6 = True
-    except Exception:
-        has_v6 = False
-    if not has_v6:
+    if not has_ipv6():
         log("!! 当前环境无 IPv6 出口，跳过取流实测（结果标记为 untested）")
         return entries, False
     log(f"开始实际取流测试 {len(entries)} 条...")
@@ -576,7 +614,7 @@ def write_outputs(entries, stats, tested):
     rep = [
         "# IPv6 直播源汇总报告", "",
         f"- 生成时间：{time.strftime('%Y-%m-%d %H:%M:%S')}",
-        f"- 采集原始条目：{stats['raw']}，无效/非IPv6：{stats['invalid']}，无效频道名：{stats['uncat']}，重复：{stats['dup']}",
+        f"- 采集原始条目：{stats['raw']}，无效/非IPv6：{stats['invalid']}，无效频道名：{stats['uncat']}，重复URL：{stats['dup']}，同频道同IP去重：{stats.get('dup_channel_ip', 0)}",
         f"- 最终条目：{len(main_entries)} 条，频道：{sum(len(v) for v in cats.values())} 个，不同 IPv6 网段：{segments} 个",
         f"- 干净版（ipv6_clean.m3u）：{len(clean_entries)} 条，频道：{sum(len(v) for v in clean_cats.values())} 个",
         f"- 实际取流测试：{'已完成，可用 ' + str(ok_cnt) + ' 条' if tested else '未执行（当前环境无 IPv6 出口）'}",
@@ -594,7 +632,7 @@ def write_outputs(entries, stats, tested):
         "",
         f"- 主列表按规则过滤：{'开启' if apply_main else '关闭（保留全部「其他」频道）'}",
         f"- 过滤词数量：{len(_FILTER.get('exclude_keywords', []))} 个；核心分类（央视/卫视/地方台）豁免：{'是' if not _FILTER.get('apply_to_core_categories', False) else '否'}",
-        "- 不同网段的线路全部保留，不做每频道条数上限；仅按 URL 去重，广告/跳转域名链接不收录。",
+        "- 不同网段的线路全部保留，不做每频道条数上限；按 URL 去重，且同一频道同一 IPv6 地址只保留首条（同 IP 的其余线路不再添加）。广告/跳转域名链接不收录。",
         "- 央视数字频道按 1/2/3/4... 自然数升序，变体紧跟主频道；同频道线路连续排列。",
         "- 卫视频道按省级行政区顺序排列（北京→天津→河北→…→新疆），同省主卫视优先、子频道紧跟，未匹配省份的排在卫视末尾；省份与频道归属见 `ipv6_rules.json` 的 `sort.weishi_province_order` / `weishi_channel_province`。",
         "- 所有地址均为 `http(s)://[IPv6]/...` 格式，仅支持 IPv6 网络播放。",
