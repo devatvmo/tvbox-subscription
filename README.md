@@ -36,9 +36,9 @@ CDN 直接读仓库文件，盒子无需访问 GitHub；首页每个地址下也
 
 ## IPv6 直播源
 
-要直接播放请用 **`ipv6_verified.m3u`（实测可播版）**：由本机在中国移动 IPv6 网络下逐条实际取 m3u8 + 连续 3 个视频分片、严格校验 TS/fMP4 真实媒体流，并经多轮稳定性复测筛出，URL 已转义规范化，可直接导入盒子。当前 83 条 / 65 个频道，全部来自中国移动 IPv6 网段并带 `accountinfo` 时效鉴权，仅在中国移动 IPv6 网络 + token 有效期内可看；换网络或过期后需重新实测。实测方法与报告见 `docs/ipv6_test_report.md`。
+要直接播放请用 **`ipv6_verified.m3u`（实测可播版）**：由本机在中国移动 IPv6 网络下逐条实际取 m3u8 + 连续 2 个视频分片、严格校验 TS/fMP4 真实媒体流（防广告页/错误响应假阳性），URL 已转义规范化，可直接导入盒子。当前 158 条 / 73 个频道，全部来自中国移动 IPv6 网段（含 6610 与 80 端口，多数带 `accountinfo` 时效鉴权），仅在中国移动 IPv6 网络 + token 有效期内可看；换网络或过期后需重新实测。实测方法与报告见 `docs/ipv6_test_report.md`。
 
-`ipv6.m3u` 是**采集候选清单**（`http(s)://[IPv6]/...` 公开源，按「央视 / 卫视 / 地方台 / 其他」分组，同频道同 IP 去重，每月自动更新），含大量未经实测或已失效的线路，不建议直接用于播放，仅供自己下载实测工具包筛选用：`https://devatvmo.github.io/tvbox-subscription/ipv6_test_kit.zip`，解压后在支持 IPv6 的电脑上双击 `一键测IPv6直播源.bat`（或 `python ipv6_check.py`），会生成新的 `docs/ipv6_verified.m3u` 与实测报告。
+`ipv6.m3u` 是**采集候选清单**（`http(s)://[IPv6]/...` 公开源，按「央视 / 卫视 / 地方台 / 其他」分组，仅对「同频道 + 同 IPv6 + 同端口 + 同路径」的完全重复去重，同 IP 不同端口、不同频道、不同路径全部保留，每月自动更新），含大量未经实测或已失效的线路，不建议直接用于播放，仅供自己下载实测工具包筛选用：`https://devatvmo.github.io/tvbox-subscription/ipv6_test_kit.zip`，解压后在支持 IPv6 的电脑上双击 `一键测IPv6直播源.bat`（或 `python ipv6_check.py`），会生成新的 `docs/ipv6_verified.m3u` 与实测报告。
 
 ## 筛选规则
 

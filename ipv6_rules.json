@@ -132,7 +132,9 @@
   },
   "dedupe": {
     "channel_ip": true,
-    "_说明": "channel_ip=true 时，同一频道（频道名归一后）匹配同一 IPv6 地址（规范化后，忽略端口/路径差异）的线路仅保留首次出现的那一条，其余不再添加到整理后的直播源；不同 IPv6 地址的线路仍全部保留，不同频道可共用同一 IP。设为 false 可退回仅按 URL 去重。"
+    "include_port": true,
+    "include_path": true,
+    "_说明": "channel_ip=true 时，同一频道（频道名归一后）匹配同一 IPv6 地址时，只有端口与路径也相同（include_port / include_path 默认 true）才算重复、仅保留首条；相同 IP 但不同端口、不同频道、不同路径的线路全部保留，不作裁剪。把 include_port 或 include_path 设为 false 可让去重更激进（更偏向「同 IP 只留一条」），把 channel_ip 设为 false 则退回仅按 URL 去重。"
   },
   "normalize": {
     "strip_quality_and_ipv6_tags": true,

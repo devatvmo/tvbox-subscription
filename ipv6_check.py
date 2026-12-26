@@ -31,7 +31,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DOCS_DIR = os.path.join(BASE_DIR, "docs")
 TIMEOUT = 8
 WORKERS = 24
-SEGMENTS = 3  # 每个源连续验证的分片数（默认 3），避免「首个分片能取、后续鉴权失效」的假阳性
+SEGMENTS = 2  # 每个源连续验证的分片数（默认 2，--segments 可调），避免「首个分片能取、后续鉴权失效」的假阳性
 
 
 def direct_opener():

@@ -113,6 +113,8 @@ _DEDUPE = RULES.get("dedupe", {})
 _SORT = RULES.get("sort", {})
 _SEEDS = RULES.get("seeds", {})
 DEDUPE_CHANNEL_IP = _DEDUPE.get("channel_ip", True)
+DEDUPE_INCLUDE_PORT = _DEDUPE.get("include_port", True)
+DEDUPE_INCLUDE_PATH = _DEDUPE.get("include_path", True)
 _WEISHI_PROVINCE_ORDER = _SORT.get("weishi_province_order", [])
 _WEISHI_CHANNEL_PROVINCE = _SORT.get("weishi_channel_province", {})
 _WEISHI_PROVINCE_IDX = {p: i for i, p in enumerate(_WEISHI_PROVINCE_ORDER)}
@@ -420,7 +422,7 @@ def collect_all():
 
 
 def process_sites(raw_items):
-    """分类、去重；按 URL 去重，并可启用「同频道 + 同 IPv6 地址只留首条」。"""
+    """分类、去重；按 URL 去重，并可启用「同频道 + 同 IPv6 + 同端口（+ 可选同路径）」去重。"""
     stats = {"raw": len(raw_items), "invalid": 0, "uncat": 0, "dup": 0, "dup_channel_ip": 0, "other_ad": 0}
     seen_url = set()
     seen_channel_ip = set()
@@ -431,7 +433,7 @@ def process_sites(raw_items):
         if not parsed:
             stats["invalid"] += 1
             continue
-        _, host, _, _ = parsed  # host 为规范化后的 IPv6 地址
+        scheme, host, port, path = parsed  # host 为规范化后的 IPv6 地址
         cat = classify(name, group)
         key = clean_channel_name(name)
         if cat is None or not key:
@@ -444,9 +446,15 @@ def process_sites(raw_items):
             stats["dup"] += 1
             continue
         seen_url.add(norm_url)
-        # 同一频道同一 IPv6 地址只保留首条，后续同 IP 线路不再添加
+        # 「同频道 + 同 IPv6 + 同端口（+ 同路径）」才算重复；
+        # 同 IP 不同端口、不同频道、不同路径的线路全部保留。
         if DEDUPE_CHANNEL_IP:
-            ip_key = (key, host)
+            ip_key = [key, host]
+            if DEDUPE_INCLUDE_PORT:
+                ip_key.append(port)
+            if DEDUPE_INCLUDE_PATH:
+                ip_key.append(path)
+            ip_key = tuple(ip_key)
             if ip_key in seen_channel_ip:
                 stats["dup_channel_ip"] += 1
                 continue
