@@ -1,12 +1,34 @@
 @echo off
-chcp 65001 >nul
+chcp 936 >nul
+set PYTHONIOENCODING=gbk
 cd /d "%~dp0"
+title IPv6 Ö±²¥Ô´Êµ²â
 echo ==========================================
-echo   IPv6 ç›´æ’­æºå®é™…æ’­æ”¾æµ‹è¯•
-echo   è¯·åœ¨æ”¯æŒ IPv6 çš„ç½‘ç»œä¸‹è¿è¡Œï¼ˆå®¶é‡Œå®½å¸¦ / æ‰‹æœºçƒ­ç‚¹ï¼‰
+echo   IPv6 Ö±²¥Ô´Êµ¼Ê²¥·Å²âÊÔ
+echo   ÇëÔÚÖ§³Ö IPv6 µÄÍøÂçÏÂÔËĞĞ£¨¼ÒÀï¿í´ø/ÊÖ»úÈÈµã£©
 echo ==========================================
 echo.
+where python >nul 2>nul
+if errorlevel 1 (
+  echo [´íÎó] Î´ÕÒµ½ Python 3£¬ÇëÏÈ°²×°²¢¹´Ñ¡ Add Python to PATH
+  echo µ±Ç°Ä¿Â¼£º%cd%
+  pause
+  exit /b 1
+)
+if not exist "ipv6_check.py" (
+  echo [´íÎó] µ±Ç°Ä¿Â¼È±ÉÙ ipv6_check.py
+  echo Çë°Ñ zip ÍêÕû½âÑ¹µ½Í¬Ò»¸öÎÄ¼ş¼ĞºóÔÙË«»÷±¾ÎÄ¼ş
+  echo µ±Ç°Ä¿Â¼£º%cd%
+  pause
+  exit /b 1
+)
+if not exist "docs\ipv6.m3u" (
+  echo [´íÎó] È±ÉÙ docs\ipv6.m3u£¬ÇëÍêÕû½âÑ¹ zip
+  echo µ±Ç°Ä¿Â¼£º%cd%
+  pause
+  exit /b 1
+)
 python ipv6_check.py --timeout 8 --workers 32
 echo.
-echo æµ‹è¯•ç»“æŸã€‚ç”Ÿæˆçš„æ–‡ä»¶åœ¨ docs æ–‡ä»¶å¤¹é‡Œã€‚
+echo ²âÊÔ½áÊø¡£Éú³ÉµÄÎÄ¼şÔÚ docs ÎÄ¼ş¼ĞÀï¡£
 pause
