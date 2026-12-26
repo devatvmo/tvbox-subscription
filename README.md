@@ -16,8 +16,9 @@
 | 常规苹果CMS 接口（纯影视，跨客户端通用） | `https://devatvmo.github.io/tvbox-subscription/cms.json` |
 | 苹果CMS 接口集合 | `https://devatvmo.github.io/tvbox-subscription/adult_cms.json` |
 | MoonTV 静态配置（手机端导出的完整单仓） | `https://devatvmo.github.io/tvbox-subscription/moontv.json` |
-| IPv6 直播源（仅 IPv6，按央视/卫视/地方台/其他分类） | `https://devatvmo.github.io/tvbox-subscription/ipv6.m3u` |
-| IPv6 干净版（按规则过滤「其他」类） | `https://devatvmo.github.io/tvbox-subscription/ipv6_clean.m3u` |
+| IPv6 直播源（实测可播版，推荐） | `https://devatvmo.github.io/tvbox-subscription/ipv6_verified.m3u` |
+| IPv6 候选清单（采集原始整理，含大量失效线路，仅供自行实测） | `https://devatvmo.github.io/tvbox-subscription/ipv6.m3u` |
+| IPv6 候选干净版（按规则过滤「其他」类） | `https://devatvmo.github.io/tvbox-subscription/ipv6_clean.m3u` |
 
 访问首页可查看并复制全部地址：
 
@@ -35,11 +36,9 @@ CDN 直接读仓库文件，盒子无需访问 GitHub；首页每个地址下也
 
 ## IPv6 直播源
 
-`ipv6.m3u` 只收录 `http(s)://[IPv6]/...` 格式的公开源，按「央视 / 卫视 / 地方台 / 其他」分组，央视数字频道按 1/2/3/4… 排序，卫视按省级行政区顺序排列（同省主卫视优先）。不同网段的线路全部保留，广告/跳转域名链接不收录。杂项频道先全部归入「其他」；`ipv6_clean.m3u` 为按 `ipv6_rules.json` 过滤后的干净版。每月自动更新一次。
+要直接播放请用 **`ipv6_verified.m3u`（实测可播版）**：由本机在中国移动 IPv6 网络下逐条实际取 m3u8 + 连续 3 个视频分片、严格校验 TS/fMP4 真实媒体流，并经多轮稳定性复测筛出，URL 已转义规范化，可直接导入盒子。当前 83 条 / 65 个频道，全部来自中国移动 IPv6 网段并带 `accountinfo` 时效鉴权，仅在中国移动 IPv6 网络 + token 有效期内可看；换网络或过期后需重新实测。实测方法与报告见 `docs/ipv6_test_report.md`。
 
-IPv6 采集、过滤、归一、排序、去重与种子清单统一在 `ipv6_rules.json` 配置：`dedupe.channel_ip`（默认 `true`）表示**同一频道（频道名归一后）匹配同一 IPv6 地址（规范化后，忽略端口/路径差异）的线路只保留首次出现的那一条，同 IP 的其余线路不再添加到整理后的直播源**；不同 IPv6 地址的线路仍全部保留，不同频道可共用同一 IP，置为 `false` 可退回仅按 URL 去重。`filter.apply_to_main` 设为 `true` 可让主列表直接应用过滤；`filter.exclude_keywords` 只作用于「其他」类，央视/卫视/地方台默认豁免，避免误删 CCTV-5、CCTV-14 等。需在有 IPv6 的网络（家里宽带、手机 5G）播放；国内运营商 IPv6 源通常仅在本运营商网络内可用。
-
-想筛出自己网络实际能播的线路：下载实测工具包 `https://devatvmo.github.io/tvbox-subscription/ipv6_test_kit.zip`，解压后在支持 IPv6 的电脑上双击 `一键测IPv6直播源.bat`（或 `python ipv6_check.py`），会实际取 m3u8 和视频分片验证，生成 `docs/ipv6_verified.m3u` 和实测报告。
+`ipv6.m3u` 是**采集候选清单**（`http(s)://[IPv6]/...` 公开源，按「央视 / 卫视 / 地方台 / 其他」分组，同频道同 IP 去重，每月自动更新），含大量未经实测或已失效的线路，不建议直接用于播放，仅供自己下载实测工具包筛选用：`https://devatvmo.github.io/tvbox-subscription/ipv6_test_kit.zip`，解压后在支持 IPv6 的电脑上双击 `一键测IPv6直播源.bat`（或 `python ipv6_check.py`），会生成新的 `docs/ipv6_verified.m3u` 与实测报告。
 
 ## 筛选规则
 
